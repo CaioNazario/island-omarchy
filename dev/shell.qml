@@ -322,9 +322,10 @@ ShellRoot {
         opened: widget.opened,
         popupY: widget.popupY,
         active: bar.pluginWidgets.activePopout === widget, // qmllint disable missing-property
-        // A margem que o QML pediu à janela da faixa (`stripX`): o smoke a compara
-        // com onde o compositor pôs a janela.
-        marginLeft: widget.anchorWindow.margins.left // qmllint disable missing-property unqualified unresolved-type
+        // O painel do Omarchy trata o `contentItem` da janela do botão como a
+        // tela: só abre sob o ícone se essa janela cobre o monitor inteiro.
+        spansScreen: widget.anchorWindow.width === widget.anchorWindow.screen.width,
+        centerX: Math.round(widget.anchorCenterX)
       });
     }
 

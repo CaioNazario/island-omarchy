@@ -93,50 +93,6 @@ notifications_owned() {
     org.freedesktop.DBus NameHasOwner s org.freedesktop.Notifications 2>/dev/null | awk '{print $2}'
 }
 
-# Onde o compositor pôs a janela da faixa do widget de plugin, em pixels do
-# monitor virtual (o `hyprctl layers` dá coordenadas globais).
-strip_window_x() {
-  # shellcheck source=/dev/null
-  source "$STATE"
-  local offset
-  offset="$(HYPRLAND_INSTANCE_SIGNATURE="$NESTED_INSTANCE" hyprctl monitors -j | jq -r '.[] | select(.name=="HEADLESS-ISLAND") | .x')"
-  HYPRLAND_INSTANCE_SIGNATURE="$NESTED_INSTANCE" hyprctl layers -j |
-    jq -r --argjson offset "$offset" '.["HEADLESS-ISLAND"].levels | to_entries[] | .value[] | select(.namespace == "island-plugin-widget") | .x - $offset'
-}
-
-# Faixas de widget de plugin mapeadas no monitor virtual.
-strip_count() {
-  # shellcheck source=/dev/null
-  source "$STATE"
-  HYPRLAND_INSTANCE_SIGNATURE="$NESTED_INSTANCE" hyprctl layers -j |
-    jq -r '[.["HEADLESS-ISLAND"].levels | to_entries[] | .value[] | select(.namespace == "island-plugin-widget")] | length'
-}
-
-# Regressão: sob uma janela em tela cheia, uma notificação muda a largura da
-# ilha, a faixa do widget de plugin se remapeia (#39) e o Hyprland 0.56 desenha
-# a camada recém-mapeada acima da tela cheia (`m_aboveFullscreen`): o widget
-# aparecia por cima do vídeo. Sob tela cheia a faixa fica desmapeada.
-fullscreen_check() {
-  command -v foot >/dev/null || {
-    echo "smoke: foot missing, skipping the fullscreen check" >&2
-    return 0
-  }
-  # shellcheck source=/dev/null
-  source "$STATE"
-  wait_for '[[ "$(strip_count)" == 1 ]]' "the plugin widget strip before fullscreen"
-  WAYLAND_DISPLAY="$NESTED_SOCKET" foot --fullscreen >/dev/null 2>&1 &
-  local foot_pid=$!
-  wait_for '[[ "$(strip_count)" == 0 ]]' "the plugin widget strip to unmap under a fullscreen window"
-  notify -t 3000 "during fullscreen" >/dev/null
-  timeout 2 tail -f /dev/null || true
-  [[ "$(strip_count)" == 0 ]] || {
-    echo "smoke: a notification brought the plugin widget above the fullscreen window" >&2
-    kill "$foot_pid"
-    exit 1
-  }
-  kill "$foot_pid"
-  wait_for '[[ "$(strip_count)" == 1 ]]' "the plugin widget strip back after fullscreen"
-}
 
 # Janelas da tela de pausa do Pomodoro (spec 20) no monitor virtual.
 break_layers() {
@@ -267,28 +223,6 @@ smoke() {
   }
   notify "after second takeover" >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"entries\":2"* ]]' "one entry per notification after taking over again"
-  # Regressão: a janela da faixa de um widget de plugin ficava onde a primeira
-  # mudança de margem de uma rajada a deixou. Com a música entrando à direita
-  # dele, a largura do slot muda duas vezes em 12ms; a janela aceitava a
-  # primeira, perdia a segunda e o widget era desenhado por cima do título. O
-  # QML sempre calculou a posição certa (`marginLeft`): quem erra é a janela.
-  # Vem antes da aparência de vidro (o blur repinta a janela o tempo todo e
-  # esconde o problema) e depois do bloco de notificações, cujos tempos (o
-  # aviso de 5s) não aceitam um passo longo no meio.
-  harness_ipc editorDo switch 1 >/dev/null
-  wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":false"* ]]' "the plugin widget on the environment with music"
-  # A janela recém-criada ainda recebe mudanças de margem: o problema aparece
-  # com ela parada, como na barra de quem abre um vídeo depois de um tempo.
-  timeout 3 tail -f /dev/null || true
-  DBUS_SESSION_BUS_ADDRESS="$(cat "$DIST/bus")" python3 "$ROOT/dev/fake-mpris.py" >/dev/null 2>&1 &
-  local mpris_pid=$!
-  timeout 2 tail -f /dev/null || true
-  wait_for '[[ "$(strip_window_x)" == "$(harness_ipc pluginWidget status | jq -r .marginLeft)" ]]' "the plugin widget window to follow its slot when the music starts"
-  kill "$mpris_pid"
-  timeout 2 tail -f /dev/null || true
-  wait_for '[[ "$(strip_window_x)" == "$(harness_ipc pluginWidget status | jq -r .marginLeft)" ]]' "the plugin widget window to follow its slot when the music stops"
-  fullscreen_check
-  harness_ipc editorDo switch 0 >/dev/null
   # Aparência fora do padrão nos hot-reloads (spec 19): os shaders de
   # gradiente e grão, os cantos quadrados e as regiões de blur.
   harness_ipc editorDo preset glass >/dev/null
@@ -296,10 +230,11 @@ smoke() {
   harness_ipc editorDo appearance 'blur true' >/dev/null
   wait_for '[[ "$(harness_ipc appearance)" == *"\"fill\":\"gradient\""*"\"shape\":\"square\""*"\"blur\":true"* ]]' "the glass preset with square corners and blur"
   # Widget de plugin (spec 16): o painel abre logo abaixo da barra (28px +
-  # 5), e um modo fixo da ilha o fecha.
+  # 5) e sob o ícone (a janela do widget cobre o monitor), e um modo fixo da
+  # ilha o fecha.
   wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":false"* ]]' "the plugin widget to load"
   harness_ipc pluginWidget toggle >/dev/null
-  wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":true,\"popupY\":33,\"active\":true"* ]]' "the plugin popout below the bar"
+  wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":true,\"popupY\":33,\"active\":true,\"spansScreen\":true"* ]]' "the plugin popout below the bar and under its icon"
   harness_ipc open quick >/dev/null
   wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":false"*"\"active\":false"* ]]' "a fixed island mode to close the plugin popout"
   # Regressão: o componente do catálogo sumia depois que as instâncias dele

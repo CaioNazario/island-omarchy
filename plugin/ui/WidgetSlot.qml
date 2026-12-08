@@ -19,10 +19,6 @@ Item {
   property real budget: 100000
   property string side: ""
   property var dragProxy: null
-  // Deslocamento e opacidade do conteúdo na troca de ambiente: o widget de
-  // plugin, desenhado em outra janela, segue os dois (PluginWidget.qml).
-  property real shift: 0
-  property real fade: 1
 
   readonly property var system: bar.system
   readonly property var service: bar.service
@@ -91,9 +87,6 @@ Item {
     PluginWidget {
       widgetId: slot.widgetId
       host: slot.bar.pluginWidgets
-      editing: slot.bar.editingOn(slot.screenName)
-      shift: slot.shift
-      fade: slot.fade
     }
   }
 
