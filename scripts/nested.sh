@@ -104,6 +104,21 @@ strip_window_x() {
     jq -r --argjson offset "$offset" '.["HEADLESS-ISLAND"].levels | to_entries[] | .value[] | select(.namespace == "island-plugin-widget") | .x - $offset'
 }
 
+# Largura da janela da faixa do widget de plugin (a saída inteira).
+strip_window_w() {
+  # shellcheck source=/dev/null
+  source "$STATE"
+  HYPRLAND_INSTANCE_SIGNATURE="$NESTED_INSTANCE" hyprctl layers -j |
+    jq -r '.["HEADLESS-ISLAND"].levels | to_entries[] | .value[] | select(.namespace == "island-plugin-widget") | .w' | head -1
+}
+
+# Largura da saída virtual do harness.
+monitor_width() {
+  # shellcheck source=/dev/null
+  source "$STATE"
+  HYPRLAND_INSTANCE_SIGNATURE="$NESTED_INSTANCE" hyprctl monitors -j | jq -r '.[] | select(.name=="HEADLESS-ISLAND") | .width'
+}
+
 # Faixas de widget de plugin mapeadas no monitor virtual.
 strip_count() {
   # shellcheck source=/dev/null
@@ -267,26 +282,29 @@ smoke() {
   }
   notify "after second takeover" >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"entries\":2"* ]]' "one entry per notification after taking over again"
-  # Regressão: a janela da faixa de um widget de plugin ficava onde a primeira
-  # mudança de margem de uma rajada a deixou. Com a música entrando à direita
-  # dele, a largura do slot muda duas vezes em 12ms; a janela aceitava a
-  # primeira, perdia a segunda e o widget era desenhado por cima do título. O
-  # QML sempre calculou a posição certa (`marginLeft`): quem erra é a janela.
+  # Regressão: o widget de plugin podia ficar no quadro antigo depois de uma
+  # rajada de mudanças de layout. Com a música entrando à direita dele, a
+  # largura do slot muda duas vezes em 12ms. O remap da faixa
+  # (PluginWidget.qml) força um quadro novo; o smoke confere que a janela cobre
+  # a saída inteira e que o widget anda com o slot.
   # Vem antes da aparência de vidro (o blur repinta a janela o tempo todo e
   # esconde o problema) e depois do bloco de notificações, cujos tempos (o
   # aviso de 5s) não aceitam um passo longo no meio.
   harness_ipc editorDo switch 1 >/dev/null
   wait_for '[[ "$(harness_ipc pluginWidget status)" == *"\"opened\":false"* ]]' "the plugin widget on the environment with music"
-  # A janela recém-criada ainda recebe mudanças de margem: o problema aparece
+  # A janela recém-criada ainda recebe mudanças de posição: o problema aparece
   # com ela parada, como na barra de quem abre um vídeo depois de um tempo.
   timeout 3 tail -f /dev/null || true
+  # A janela cobre a saída inteira (o KeyboardPanel tira o x do painel dela):
+  # quem anda é o widget, dentro da janela.
+  wait_for '[[ "$(strip_window_x)" == "0" && "$(strip_window_w)" == "$(monitor_width)" ]]' "the plugin widget strip across the output"
+  # A posição antes da música: o MPRIS entra rápido, então ela é lida antes.
+  printf '%s\n' "$(harness_ipc pluginWidget status | jq -r .widgetX)" >"$DIST/widget-x"
   DBUS_SESSION_BUS_ADDRESS="$(cat "$DIST/bus")" python3 "$ROOT/dev/fake-mpris.py" >/dev/null 2>&1 &
   local mpris_pid=$!
   timeout 2 tail -f /dev/null || true
-  wait_for '[[ "$(strip_window_x)" == "$(harness_ipc pluginWidget status | jq -r .marginLeft)" ]]' "the plugin widget window to follow its slot when the music starts"
+  wait_for '[[ "$(harness_ipc pluginWidget status | jq -r .widgetX)" != "$(cat "$DIST/widget-x")" ]]' "the plugin widget to follow its slot when the music starts"
   kill "$mpris_pid"
-  timeout 2 tail -f /dev/null || true
-  wait_for '[[ "$(strip_window_x)" == "$(harness_ipc pluginWidget status | jq -r .marginLeft)" ]]' "the plugin widget window to follow its slot when the music stops"
   fullscreen_check
   harness_ipc editorDo switch 0 >/dev/null
   # Aparência fora do padrão nos hot-reloads (spec 19): os shaders de

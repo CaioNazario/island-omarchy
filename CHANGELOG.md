@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+
+- The panel of a plugin widget in the bar opens under the widget instead of at the left edge of the screen. The widget strip now spans the whole output, so Omarchy's `KeyboardPanel` gets the widget's real position on screen.
+
 ## [0.11.3] - 2026-11-22
 
 ### Changed

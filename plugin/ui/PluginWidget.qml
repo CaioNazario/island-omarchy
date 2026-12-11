@@ -41,17 +41,14 @@ Item {
     return place.mapToItem(null, 0, 0);
   }
 
-  // Posição inteira da faixa; o resto da fração fica no item dentro dela.
+  // Posição inteira do slot no eixo x: chave do remap da faixa (abaixo).
   readonly property int stripX: Math.floor(origin.x)
 
-  // A janela da faixa fica onde a primeira mudança de margem de uma rajada a
-  // deixou: quando o slot de um irmão muda de largura duas vezes em poucos
-  // milissegundos (a música entrando), `margins.left` vai para o valor
-  // intermediário e o final nunca chega ao compositor, nem com repintura,
-  // mudança de tamanho ou reenvio da margem (medido no harness: o QML calcula
-  // o `stripX` certo, `hyprctl layers` mostra a janela no intermediário). Uma
-  // janela recém-mapeada já nasce na margem certa, então, depois que a
-  // posição assenta, a faixa é desmapeada e mapeada de novo. Durante isso o
+  // A faixa ocupa a largura toda da saída: o KeyboardPanel do Omarchy tira o
+  // x do painel do item âncora dentro da janela da barra e assume que ela
+  // cobre a tela nesse eixo. O widget anda dentro da faixa: quando a posição
+  // muda, a faixa é desmapeada e mapeada de novo para forçar um quadro novo
+  // (issue #39: o compositor podia manter o quadro antigo). Durante isso o
   // slot segura a largura: sem ela o widget some com a janela, o layout muda
   // e a posição nunca assenta.
   property bool remapping: false
@@ -108,19 +105,14 @@ Item {
 
     screen: place.overlay ? place.overlay.screen : null
     visible: place.visible && place.widgetComponent !== null && !place.remapping
-    // A faixa acompanha o lugar movendo a própria janela (margem), não o
-    // item dentro dela: uma janela movida é recomitada, já o item movido
-    // por uma troca de largura de irmão ficava com o quadro antigo na
-    // tela (issue #39).
+    // A faixa cobre a saída inteira e o widget anda dentro dela. Depois de
+    // uma mudança de posição a faixa é remapeada (acima), porque o quadro
+    // antigo podia ficar na tela (issue #39).
     anchors {
       top: true
       left: true
+      right: true
     }
-    // O qmllint não resolve o tipo de valor `Margins` do Quickshell.
-    // qmllint disable unqualified unresolved-type
-    margins.left: place.stripX
-    // qmllint enable unqualified unresolved-type
-    implicitWidth: Math.ceil(frame.width * place.zoom) + 1
     implicitHeight: Math.ceil(Tokens.barReserved * place.zoom)
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
@@ -145,7 +137,9 @@ Item {
     Item {
       id: frame
 
-      x: place.origin.x - place.stripX
+      // A faixa e a camada da Island começam na mesma borda da saída (sem
+      // margem), então `origin` (coordenadas da barra) vale direto aqui.
+      x: place.origin.x
       y: place.origin.y + (place.height - height) * place.zoom / 2
       width: place.widget ? place.widget.implicitWidth : 0
       height: place.widget ? place.widget.implicitHeight : 0

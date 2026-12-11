@@ -322,9 +322,9 @@ ShellRoot {
         opened: widget.opened,
         popupY: widget.popupY,
         active: bar.pluginWidgets.activePopout === widget, // qmllint disable missing-property
-        // A margem que o QML pediu à janela da faixa (`stripX`): o smoke a compara
-        // com onde o compositor pôs a janela.
-        marginLeft: widget.anchorWindow.margins.left // qmllint disable missing-property unqualified unresolved-type
+        // O x do widget dentro da faixa: o smoke confere que ele segue o slot
+        // (a janela fica parada, cobrindo a saída inteira).
+        widgetX: widget.anchorWindow ? widget.mapToItem(widget.anchorWindow.contentItem, 0, 0).x : -1
       });
     }
 
