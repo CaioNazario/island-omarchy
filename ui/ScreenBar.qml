@@ -26,8 +26,7 @@ Scope {
   readonly property real zoom: screen ? Tokens.zoomFor(screen.width, screen.height) : 1
   readonly property int reserved: Math.ceil(Tokens.barReserved * zoom)
   // Janela em tela cheia neste monitor (specs/02-barra.md "Tela cheia e
-  // lock"): a camada some e não pega clique. Escondida, ela desmapeia junto as
-  // faixas dos widgets de plugin (`place.visible` em PluginWidget.qml).
+  // lock"): a camada some e não pega clique.
   readonly property bool underFullscreen: bar.fullscreenOn(screenName)
 
   // Tela de pausa do Pomodoro (spec 20): uma janela por monitor, só enquanto

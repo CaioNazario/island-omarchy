@@ -23,7 +23,8 @@ QtObject {
   readonly property string fontFamily: "monospace"
   readonly property string position: "top"
   readonly property bool vertical: false
-  // Altura da faixa onde o widget é desenhado: o painel dele abre logo abaixo.
+  // Faixa que a barra reserva no topo: o painel do widget abre logo abaixo
+  // (`qs.Ui/KeyboardPanel.qml` `barThickness`). Com zoom, vale `barSizeFor`.
   readonly property int barSize: Tokens.barReserved
   readonly property bool transparent: false
   readonly property bool foregroundAnimationEnabled: true
@@ -65,6 +66,15 @@ QtObject {
   // Sem setas entre painéis vizinhos: a Island não tem a fila de ícones.
   function switchPanelFrom(owner, direction) {
     return false;
+  }
+
+  // A faixa reservada no monitor, com o zoom dele (specs/02-barra.md "Tamanho").
+  function barSizeFor(screenName) {
+    const screens = Quickshell.screens;
+    for (let i = 0; i < screens.length; i++) {
+      if (screens[i].name === screenName) return Math.ceil(Tokens.barReserved * Tokens.zoomFor(screens[i].width, screens[i].height));
+    }
+    return barSize;
   }
 
   function targetBelongsToWindow(target, window) {
