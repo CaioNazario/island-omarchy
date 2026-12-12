@@ -4,6 +4,11 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+
+- The panel of a widget from another plugin (OmaStats, for example) opens under the widget instead of at the left edge of the screen.
+- Widgets from other plugins move with their pill in the same frame when the Island opens or the environment changes, instead of lagging behind and blinking.
+
 ## [0.11.3] - 2026-11-22
 
 ### Changed
