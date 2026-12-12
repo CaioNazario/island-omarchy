@@ -4,6 +4,8 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.11.4] - 2026-12-12
+
 ### Changed
 
 - The battery in the bar has a black outline and number again. It keeps the larger size from 0.11.3.
