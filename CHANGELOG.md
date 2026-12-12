@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Changed
+
+- The battery in the bar has a black outline and number again. It keeps the larger size from 0.11.3.
+
 ### Fixed
 
 - The panel of a widget from another plugin (OmaStats, for example) opens under the widget instead of at the left edge of the screen.
