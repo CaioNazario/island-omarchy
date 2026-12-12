@@ -21,7 +21,10 @@ Item {
   property Item registered: null
 
   // Widget que se esconde sozinho (o do QCY sem fone conectado) não ocupa lugar.
-  implicitWidth: widget && widget.visible ? widget.implicitWidth : 0
+  // `widget.visible` também cai quando a área esconde o slot por falta de
+  // espaço: aí vale a largura do widget, senão ela zeraria, a área o mostraria
+  // de novo e o esconderia de novo, sem parar.
+  implicitWidth: widget && (widget.visible || !visible) ? widget.implicitWidth : 0
   implicitHeight: 22
 
   Loader {
