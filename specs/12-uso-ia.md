@@ -15,7 +15,7 @@ Código: formatação e faixas em `src/core/aiUsage.ts`, leitura dos registros e
 | Registro | `$XDG_STATE_HOME/omarchy/agents/usage/claude.json` | `…/codex.json` |
 | Plano | `tierLabel` ("Pro", "Max 20x") | `tierLabel` |
 
-- **Limites**: `limits[{label, percent, resetsAt}]`, `percent` de 0 a 1 e `resetsAt` ISO. Sessão é o rótulo com "Session"/"5-hour", semanal o com "Weekly"/"7-day", nunca pela posição. O coletor do Claude consulta o endpoint OAuth de uso com a credencial do CLI; o do Codex, o app-server dele.
+- **Limites**: `limits[{label, percent, resetsAt}]`, `percent` de 0 a 1 e `resetsAt` ISO. A Island reconhece a sessão pelos rótulos com "Session"/"5-hour" ou pelo rótulo "5h window" do Codex. Ela reconhece a janela semanal pelos rótulos com "Weekly"/"7-day". O coletor do Claude consulta o endpoint OAuth de uso com a credencial do CLI. O do Codex consulta o app-server.
 - **Sem limites** (CLI sem login, coletor sem resposta): o provedor sai do widget e o cartão mostra o aviso no lugar das barras: `usageStatusText` como veio, ou "Faça login no CLI para ver os limites" quando o registro traz `authHelpText`; sem registro, "Sem dados do Omarchy ainda".
 - **Com limites e aviso** (`usageStatusText`, ex.: limite de requisições): as barras e o aviso à direita do topo do cartão.
 

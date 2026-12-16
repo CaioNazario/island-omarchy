@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+
+- The AI widget and Codex card show the 5-hour usage limit when Omarchy labels it `5h window`.
+
 ## [0.11.4] - 2026-12-12
 
 ### Changed

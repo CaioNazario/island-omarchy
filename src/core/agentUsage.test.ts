@@ -99,6 +99,30 @@ describe('limites', () => {
     expect(record?.session?.percent).toBeCloseTo(10);
   });
 
+  it('lê os limites do Codex e exibe o total de tokens do dia informado pelo Omarchy', () => {
+    const record = parseAgentRecord(
+      JSON.stringify({
+        id: 'codex',
+        limits: [
+          { label: 'Weekly (7-day)', percent: 0.36, resetsAt: '2026-12-20T22:26:17+00:00' },
+          { label: '5h window', percent: 0.2, resetsAt: '2026-12-17T01:44:56+00:00' },
+        ],
+        recentDays: [{ date: '2026-12-16', messageCount: 12_500 }],
+      }),
+    );
+    expect(record?.weekly).toEqual({
+      percent: 36,
+      resetsAt: Date.parse('2026-12-20T22:26:17Z'),
+    });
+    expect(record?.session).toEqual({
+      percent: 20,
+      resetsAt: Date.parse('2026-12-17T01:44:56Z'),
+    });
+    expect(dayRows(record?.days ?? [], '2026-12-16', 'en')).toEqual([
+      { label: 'Today', value: '12.5K', fraction: 1, today: true },
+    ]);
+  });
+
   it('sem limites (sem login), o aviso do coletor vira texto em português', () => {
     const record = parseAgentRecord(
       JSON.stringify({ limits: [], authHelpText: 'Run `codex login` to authenticate.' }),
