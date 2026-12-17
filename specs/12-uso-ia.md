@@ -23,6 +23,8 @@ Código: formatação e faixas em `src/core/aiUsage.ts`, leitura dos registros e
 
 Os tokens por dia e por modelo do design v5 vêm dos mesmos registros (o coletor lê as transcrições locais do Claude Code e as sessões do Codex).
 
+O coletor do Omarchy filtra as sessões que atribui ao Codex. Sessões com um provedor personalizado como `caveman` ficam fora dessa contagem, então o registro pode trazer zero tokens por dia mesmo com consumo nas janelas da assinatura.
+
 - Campos usados: `updatedAt`, `recentDays[{date, messageCount}]` (`messageCount` são os tokens do dia, como o painel do Omarchy lê) e `modelUsage{modelo: {inputTokens, outputTokens, cacheReadInputTokens, cacheCreationInputTokens}}`, somados por modelo.
 - `FileView` com `watchChanges` em cada registro; como ele não percebe o arquivo nascer, os registros são relidos quando o coletor termina. Registro ausente ou inválido: o cartão mostra só o aviso.
 - Com a Island no lugar da barra, o widget do Omarchy não roda e ninguém mais regenera os registros. A Island roda `omarchy-agent-usage-update <provedores ligados>` a cada 900s (o padrão do Omarchy) e, só os limites (`--limits-only`, barato), a cada 180s, ambos com o widget `ai` no ambiente ativo. Abrir o modo `ai` sempre roda `--limits-only` (o coletor reaproveita a sondagem por 15s e a varredura das transcrições dos últimos 900s). O botão de atualizar do cabeçalho roda `--force`. Um registro com `retryAdvised: true` (o coletor não alcançou os limites, ex.: logo após o login) repete `--limits-only` em 30s, só para os provedores que avisaram. Pedidos durante uma rodada viram uma só depois, e a forçada vale mais. O coletor grava o cache dele em `~/.cache/omarchy/agent-usage/`, como quando o widget do Omarchy o roda.
