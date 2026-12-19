@@ -153,6 +153,8 @@ Problema já encontrado e sua solução. Adicione aqui toda vez que algo custar 
 
 - No Lua do Hyprland 0.57.2, `hl.dsp.*(...)` devolve um objeto dispatcher, não uma função: chamá-lo com `()` dentro de um callback falha com "dispatcher objects cannot be called directly". Execute com `hl.dispatch(hl.dsp.event(...))` (LuaBindingsToplevel.cpp / LuaBindingsDispatcherUtils.cpp). Para observar clique fora sem bloquear rolagem, use bind `non_consuming` e a máscara restrita às superfícies; `HyprlandFocusGrab` captura também o ponteiro (`InputManager.cpp`, `mouseMoveUnified`) e não serve para esse comportamento.
 
+- Os testes de desempenho de ICS medem tempo de parede, no Vitest e no V4. Rodar `make lint`, `make test` e `make smoke` juntos, ou disputar CPU com builds externos (carga 10–12 numa máquina de 8 CPUs), pode estourar os tetos sem mudança no parser. Rode os gates em sequência e confira a carga antes de atribuir a falha a uma regressão; não aumente os limites para contornar a máquina ocupada. A CI limpa também precisa passar antes do release.
+
 ## Antes de dizer que terminou
 
 - [ ] `make lint`, `make test`, `make build` e `make smoke` verdes
