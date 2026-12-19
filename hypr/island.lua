@@ -7,6 +7,17 @@
 hl.unbind("SUPER + S")
 o.bind("SUPER + S", "Island: controles", "omarchy-shell island toggleQuick")
 
+-- A máscara da Island cobre só as superfícies: capturar a tela inteira
+-- bloqueia a rolagem das janelas. `event` publica no socket do Hyprland sem
+-- subprocesso; `non_consuming` preserva o clique original (Hyprland 0.57.2,
+-- LuaBindingsToplevel.cpp e LuaBindingsDispatchers.cpp).
+for _, button in ipairs({ 272, 273, 274 }) do
+  hl.bind("mouse:" .. button, function()
+    local pos = hl.get_cursor_pos()
+    hl.dispatch(hl.dsp.event(string.format("island-pointer-press,%.3f,%.3f", pos.x, pos.y)))
+  end, { non_consuming = true, ignore_mods = true, description = "Island: clique fora" })
+end
+
 -- `Super+Ctrl+Alt+←/→` não tem bind padrão no Omarchy (spec 15).
 o.bind("SUPER + CTRL + ALT + RIGHT", "Island: próximo ambiente", "omarchy-shell island nextEnvironment")
 o.bind("SUPER + CTRL + ALT + LEFT", "Island: ambiente anterior", "omarchy-shell island previousEnvironment")

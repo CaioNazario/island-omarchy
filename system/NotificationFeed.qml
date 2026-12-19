@@ -91,7 +91,7 @@ Scope {
    * Notificação da própria Island (pomodoro, dica do clima): sem app no
    * D-Bus, entra pelo mesmo roteamento, com glifo Phosphor. `action`, se
    * houver, roda ao clicar nela (`actionRequested`). `holdMs`, se vier, é
-   * quanto tempo o card fica aberto (padrão da ilha: 2500 ms; a pergunta de
+   * quanto tempo o card fica aberto (padrão da ilha: 2450 ms; a pergunta de
    * quem cuida das notificações pede 5000).
    */
   function pushInternal(title, body, glyph, action, holdMs) {

@@ -4,7 +4,7 @@ import QtQuick
 
 // Banner (specs/04-notificacoes.md "Banner"): 380×58, raio 22, `bg` com anel
 // `neutral-800`, 8px abaixo da ilha (acompanha a mola dela). Entra de
-// `translateY(-16px)`; fica 2600ms (o timer é do Bar.qml). Clique abre
+// `translateY(-16px)`; fica 2548ms (o timer é do NotificationRouter.qml). Clique abre
 // `stack`; × dispensa só o banner. Fundo, gradiente, grão, cantos e borda
 // seguem a aparência da ilha (specs/19-aparencia.md "Banner"); no padrão,
 // o design.

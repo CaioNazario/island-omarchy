@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Hyprland
+import "../core/barPointer.mjs" as BarPointerCore
 
 // Barra de um monitor (specs/02-barra.md). Duas superfícies: uma faixa
 // invisível que reserva os 28px do topo (vezes o zoom), e uma camada transparente de tela
@@ -28,6 +30,26 @@ Scope {
   // Janela em tela cheia neste monitor (specs/02-barra.md "Tela cheia e
   // lock"): a camada some e não pega clique.
   readonly property bool underFullscreen: bar.fullscreenOn(screenName)
+
+  function surfaceRect(item) {
+    const pos = item.mapToItem(overlay.contentItem, 0, 0);
+    return { x: screen.x + pos.x, y: screen.y + pos.y, width: item.width * zoom, height: item.height * zoom };
+  }
+
+  function outsidePress(event) {
+    if (!isTarget || underFullscreen || editing || event.name !== "custom") return;
+    const surfaces = [barRow.leftPill, barRow.island, barRow.rightPill];
+    if (barRow.banner.visible) surfaces.push(barRow.banner);
+    if (!BarPointerCore.outsideBarPress(event.data, surfaces.map(item => surfaceRect(item)))) return;
+    bar.hideBanner();
+    bar.closeAll();
+  }
+
+  Connections {
+    target: Hyprland
+    enabled: screenBar.isTarget && (screenBar.holdsFocus || screenBar.mode === "notif" || screenBar.bar.bannerEntry !== null)
+    function onRawEvent(event) { screenBar.outsidePress(event); }
+  }
 
   // Tela de pausa do Pomodoro (spec 20): uma janela por monitor, só enquanto
   // há pausa com bloqueio ou a pré-visualização.
@@ -71,11 +93,11 @@ Scope {
     WlrLayershell.namespace: "island"
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: screenBar.holdsFocus && !screenBar.underFullscreen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    // Com modo fixo aberto, a camada inteira recebe o clique fora e o consome
-    // (specs/02-barra.md "Clique fora"); senão, só pílulas e ilha. Sob tela
+    // Só o editor é modal; os painéis deixam a rolagem chegar às janelas.
+    // O clique fora vem do evento não consumidor em hypr/island.lua. Sob tela
     // cheia, nada: o Hyprland pode levantar a camada acima da janela, e ela
     // pegaria os cliques do topo do vídeo.
-    mask: screenBar.underFullscreen ? noInput : screenBar.holdsFocus ? null : barRegion
+    mask: screenBar.underFullscreen ? noInput : screenBar.editing ? null : barRegion
     // Blur do compositor só sob as superfícies (specs/14-spikes.md, S9;
     // spec 19 "Blur"): uma regra de camada borraria a camada de tela cheia
     // inteira, sombras incluídas.
@@ -123,12 +145,6 @@ Scope {
       Region {
         item: barRow.banner.visible ? barRow.banner : null
       }
-    }
-
-    MouseArea {
-      anchors.fill: parent
-      enabled: screenBar.holdsFocus
-      onPressed: screenBar.bar.closeAll()
     }
 
     // Editor de ambientes (spec 17): fundo `bg` 50% que fecha o editor; a

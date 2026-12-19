@@ -66,7 +66,7 @@ export function parseAgentRecord(text) {
     if (!isObject(data))
         return null;
     const updatedAt = typeof data.updatedAt === 'string' ? Date.parse(data.updatedAt) : NaN;
-    const session = findWindow(data.limits, /session|5-hour/i);
+    const session = findWindow(data.limits, /session|5-hour|^5h window$/i);
     const weekly = findWindow(data.limits, /weekly|7-day/i);
     return {
         plan: typeof data.tierLabel === 'string' ? data.tierLabel : '',

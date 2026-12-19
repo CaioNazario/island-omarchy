@@ -366,6 +366,8 @@ dofile(os.getenv("HOME") .. "/.config/omarchy/plugins/caionazario.island/hypr/is
 
 Since the file lives inside the plugin, `omarchy plugin update` updates the shortcuts too. Don't repeat these binds in your `bindings.lua`: Hyprland would run both.
 
+The same module lets outside clicks dismiss Island panels and notifications without blocking scrolling in other windows. After updating the plugin, reload Hyprland to load new bindings. For a source installation, run `./install.sh` again to update the copied module.
+
 ### Settings
 
 Most settings are in the editor's tabs: environments, appearance, the weather city, and who handles notifications and the OSD. The rest live in `~/.config/island/settings.json`, and changes to the file apply right away.

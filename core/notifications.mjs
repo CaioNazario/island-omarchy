@@ -1,6 +1,10 @@
 // Roteamento de notificação nova e tempo relativo (specs/04-notificacoes.md;
 // design/logic.js `pushNotif`, ~136).
 import { tr } from './i18n.mjs';
+/** Durações padrão 2% menores; `holdMs` explícito continua sendo respeitado. */
+export const NOTIFICATION_MS = 2450;
+export const BROWSER_NOTIFICATION_MS = 2058;
+export const BANNER_MS = 2548;
 // Urgência baixa nunca mostra banner.
 function onlyInList(notification) {
     if (notification.low)

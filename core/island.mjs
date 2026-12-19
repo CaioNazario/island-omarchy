@@ -2,17 +2,16 @@
 // semântica de transição replica design/logic.js (setMode/arm/closeAll/
 // openFromBar/islandClick, linhas 94-104, 230-250, 384-392).
 import { MIXER_MAX_HEIGHT } from './mixer.mjs';
+import { BROWSER_NOTIFICATION_MS, NOTIFICATION_MS } from './notifications.mjs';
 import { POMODORO_COMPACT_HEIGHT, pomodoroPanelWidth } from './pomodoroPanel.mjs';
 const TRANSIENT_MS = {
-    notif: 2500,
+    notif: NOTIFICATION_MS,
     music: 2500,
     volume: 1500,
     brightness: 1500,
     env: 1500,
     osd: 1500,
 };
-/** `notif` de notificação de navegador (specs/04-notificacoes.md). */
-const BROWSER_NOTIF_MS = 2100;
 /** Modos com a linha de controles, onde fica o botão Energia (specs/09-sessao-energia.md). */
 const POWER_MODES = new Set(['quick', 'wifi', 'bt']);
 function isTransient(mode) {
@@ -156,7 +155,7 @@ export class IslandState {
     /**
      * Notificação roteada para `notif` (specs/04-notificacoes.md): abre ou
      * troca o conteúdo e rearma o timer. Crítica não fecha sozinha; a de
-     * navegador fecha em 2100ms. `holdMs` é a duração que o próprio aviso pede
+     * navegador fecha em 2058ms. `holdMs` é a duração que o próprio aviso pede
      * (a pergunta "a Island cuida das notificações?" fica 5000ms, para dar
      * tempo de ler e clicar) e vale só para ele.
      */
@@ -287,7 +286,7 @@ export class IslandState {
         if (mode === 'notif' && this.notifHoldMs !== null)
             return this.notifHoldMs;
         if (mode === 'notif' && this.notifFromBrowser)
-            return BROWSER_NOTIF_MS;
+            return BROWSER_NOTIFICATION_MS;
         if (mode === 'osd' && this.osdMs !== null)
             return this.osdMs;
         return TRANSIENT_MS[mode];
