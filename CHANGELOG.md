@@ -6,6 +6,7 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ### Changed
 
+- The marketplace cover shows the full Island bar on a vivid violet and teal background.
 - Notifications and banners stay on screen for 2% less time by default.
 
 ### Fixed
