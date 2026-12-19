@@ -27,6 +27,10 @@ hl.config({
   misc = { disable_hyprland_logo = true, disable_splash_rendering = true },
   debug = { suppress_errors = true },
 })
+-- O harness não tem o helper o.bind do Omarchy; só os binds de ponteiro
+-- usam hl.bind diretamente e são exercitados aqui sem alterar a sessão.
+o = { bind = function() end }
+dofile("$ROOT/hypr/island.lua")
 -- Saída virtual com tamanho e escala fixos: a janela do aninhado tem o
 -- tamanho que o tiling da sessão do usuário der, e escala automática.
 hl.monitor({ output = "HEADLESS-ISLAND", mode = "1600x900@60", position = "auto", scale = 1 })
@@ -178,6 +182,15 @@ smoke() {
   # Um aviso de crash do Omarchy: `critical` e sem expiração, não some sozinho.
   notify -u critical -t 0 "crash-like notice" >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"entries\":3"* ]]' "a critical notification to reach the Island"
+  # Clique fora fecha só a apresentação: a crítica continua no histórico.
+  # O evento é o mesmo que os binds não consumidores publicam no compositor.
+  wait_for '[[ "$(harness_ipc mode)" == notif ]]' "the critical notification to open"
+  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.event("island-pointer-press,-10000,-10000")' >/dev/null
+  wait_for '[[ "$(harness_ipc mode)" == compact ]]' "an outside press to hide the notification"
+  [[ "$(harness_ipc takeover status)" == *"\"entries\":3"* ]]
+  harness_ipc open quick >/dev/null
+  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.event("island-pointer-press,-10000,-10000")' >/dev/null
+  wait_for '[[ "$(harness_ipc mode)" == compact ]]' "an outside press to close a fixed panel"
   harness_ipc takeover handback >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"status\":\"builtin\""*"\"claimsNotifications\":false"*"\"claimsOsd\":false"* ]]' "the Island to give the targets back"
   # Ao devolver, o servidor que nasce no lugar (o do Omarchy) não pode receber de

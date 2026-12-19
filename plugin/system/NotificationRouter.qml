@@ -41,7 +41,7 @@ Scope {
 
   function showBanner(entry) {
     bannerEntry = entry;
-    bannerTimer.interval = entry.holdMs ? entry.holdMs : 2600;
+    bannerTimer.interval = entry.holdMs ? entry.holdMs : NotificationsCore.BANNER_MS;
     bannerTimer.restart();
   }
 
@@ -59,7 +59,7 @@ Scope {
   Timer {
     id: bannerTimer
 
-    interval: 2600
+    interval: NotificationsCore.BANNER_MS
     onTriggered: router.hideBanner()
   }
 

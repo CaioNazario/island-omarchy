@@ -4,8 +4,13 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Changed
+
+- Notifications and banners stay on screen for 2% less time by default.
+
 ### Fixed
 
+- Open Island panels no longer block scrolling in other windows. Clicking outside closes panels and notifications while allowing the click to reach the window underneath.
 - The AI widget and Codex card show the 5-hour usage limit when Omarchy labels it `5h window`.
 
 ## [0.11.4] - 2026-12-12

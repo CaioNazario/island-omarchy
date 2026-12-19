@@ -151,6 +151,8 @@ Problema já encontrado e sua solução. Adicione aqui toda vez que algo custar 
 - O `visible` de um item dentro de uma `PanelWindow` desmapeada é `false`: não condicione o mapeamento da janela ao `visible` do conteúdo dela, senão ela nunca volta.
 - Senha ou lista de servidores para um comando vai pela entrada padrão (`stdinEnabled`, `write()` no `onStarted`, depois `stdinEnabled = false` fecha a entrada), nunca pela linha de comando.
 
+- No Lua do Hyprland 0.57.2, `hl.dsp.*(...)` devolve um objeto dispatcher, não uma função: chamá-lo com `()` dentro de um callback falha com "dispatcher objects cannot be called directly". Execute com `hl.dispatch(hl.dsp.event(...))` (LuaBindingsToplevel.cpp / LuaBindingsDispatcherUtils.cpp). Para observar clique fora sem bloquear rolagem, use bind `non_consuming` e a máscara restrita às superfícies; `HyprlandFocusGrab` captura também o ponteiro (`InputManager.cpp`, `mouseMoveUnified`) e não serve para esse comportamento.
+
 ## Antes de dizer que terminou
 
 - [ ] `make lint`, `make test`, `make build` e `make smoke` verdes

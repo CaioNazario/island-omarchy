@@ -4,6 +4,11 @@
 import { tr, type Language } from './i18n.js';
 import type { Mode } from './island.js';
 
+/** Durações padrão 2% menores; `holdMs` explícito continua sendo respeitado. */
+export const NOTIFICATION_MS = 2450;
+export const BROWSER_NOTIFICATION_MS = 2058;
+export const BANNER_MS = 2548;
+
 /** `list`: só entra na lista, sem abrir `notif` nem banner. */
 export type NotificationRoute = 'notif' | 'stack' | 'banner' | 'list';
 

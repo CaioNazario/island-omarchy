@@ -23,7 +23,7 @@ A Island substitui `omarchy.notifications` e `omarchy.osd`, mas só assume o que
 - **Estado**: `omarchy plugin list --json` diz quais dos dois built-ins estão ligados (`enabledBuiltins`). `builtin` = algum ligado, o Omarchy cuida e a Island é só barra. `island` = os dois desligados, ela cuida. `unknown` = lista ainda não lida (o shell pode não ter o IPC pronto quando o serviço sobe): não assume nada e tenta de novo a cada 3 s. Depois de lida, a lista é conferida a cada minuto, para largar o alvo se alguém religar um built-in à mão.
 - **Cada alvo é reivindicado separadamente**: `NotificationServer` e o IPC `notifications` só existem com `omarchy.notifications` desligado; o IPC `osd`, com `omarchy.osd` desligado. Um liga/desliga que falhou no meio deixa a Island com o que sobrou, nunca com um alvo sem dono.
 - **Quem já desligou os built-ins** (`install.sh`, à mão) não é perguntado: a Island cuida desde o início.
-- **Pergunta (uma vez)**: com `builtin` e `takeoverPromptShown` falso no `state.json`, 4 s depois de a lista chegar (a barra precisa ter carregado), uma notificação interna ("Island can show your notifications and volume. Click to review.", glifo `bell-fill`) é empurrada e o flag é gravado. O card fica aberto **5 s** (`holdMs` do aviso; os comuns ficam 2500 ms), tempo de ler e clicar, também quando ela vira banner. Clicar abre o editor na aba **Ajustes**; ligar nunca acontece só pelo clique, porque mexe na configuração do Omarchy. A pergunta não volta, mesmo apagada sem querer: o caminho de volta são os Ajustes.
+- **Pergunta (uma vez)**: com `builtin` e `takeoverPromptShown` falso no `state.json`, 4 s depois de a lista chegar (a barra precisa ter carregado), uma notificação interna ("Island can show your notifications and volume. Click to review.", glifo `bell-fill`) é empurrada e o flag é gravado. O card fica aberto **5 s** (`holdMs` do aviso; os comuns ficam 2450 ms), tempo de ler e clicar, também quando ela vira banner. Clicar abre o editor na aba **Ajustes**; ligar nunca acontece só pelo clique, porque mexe na configuração do Omarchy. A pergunta não volta, mesmo apagada sem querer: o caminho de volta são os Ajustes.
 - **Aba Ajustes** (spec 17): um interruptor "Island handles notifications and OSD". Ligar roda `omarchy plugin disable` para cada built-in ligado, um comando por plugin (o script lê só o primeiro id e sai com 0 ignorando o resto), e a Island passa a cuidar assim que o último termina, sem esperar outra leitura da lista. Desligar faz a Island largar os alvos primeiro e só depois roda `omarchy plugin enable` nos dois (equivale ao `./install.sh --uninstall`, sem remover a barra). Os comandos passam pelo `omarchy-shell`, que grava o `shell.json` sozinho: a Island nunca escreve nele. O código de saída não manda: cada `enable|disable` faz o shell reconstruir os painéis de todos os plugins e ele fica sem responder por vários segundos (medido: ~11 s por troca, com o `omaplug` e o `radio-atlas` instalados; são duas trocas), e o wrapper `omarchy-shell` desiste do IPC em 2 s com a troca já aplicada e sai com 1. Por isso os comandos rodam com `OMARCHY_SHELL_IPC_TIMEOUT=60s`, a fila vai até o fim mesmo com um código diferente de 0, e o resultado só vale se a lista lida depois confere com o esperado (`matchesExpected`): troca aplicada com `exit 1` é sucesso, `exit 0` sem aplicar é falha. Enquanto isso o interruptor fica travado e a aba avisa "Switching… the shell can freeze for a few seconds while Omarchy reloads its plugins." (o travamento é do shell, não da Island). Falha: o interruptor volta ao estado lido e aparece "Couldn't change the Omarchy plugins. Try again.".
 - **Perda no meio da troca**: o nome D-Bus fica com o processo do shell, não com o servidor (spec 14, S7); uma notificação enviada quando nenhum servidor existe é descartada. A janela é o intervalo entre o `disable` do Omarchy e a Island criar o dela, e vale o mesmo na volta.
 - **Só barra**: sem notificações próprias na lista (só as internas: pomodoro, dicas), e o "não perturbe", o histórico e o OSD do Omarchy seguem valendo, porque a Island não registra os alvos IPC.
@@ -53,9 +53,11 @@ Regra pura em `src/core/notificationSource.ts`, com a tabela como constante no m
 
 ## Roteamento de uma notificação nova
 
+Os tempos padrão de `notif` e banner foram reduzidos em 2% por decisão do usuário: 2450ms (antes 2500), 2058ms para navegador (antes 2100), 2548ms para banner (antes 2600). `holdMs` explícito, hover e a persistência de `notif` crítico continuam valendo. Clique fora da barra esconde `notif` e banner sem apagar a notificação do histórico; no banner, fecha também o painel aberto, como os demais cliques fora (spec 02).
+
 | Estado da ilha | Resultado |
 |---|---|
-| `compact` sem cartão aberto | abre `notif` (2500ms; 2100ms se o app for navegador: Brave, Google Chrome, Chromium ou Firefox) |
+| `compact` sem cartão aberto | abre `notif` (2450ms; 2058ms se o app for navegador: Brave, Google Chrome, Chromium ou Firefox) |
 | `notif` | troca o conteúdo pela nova e rearma o timer |
 | `stack` | entra no topo da lista com fundo `accent-900` por 2500ms (transição 600ms) |
 | qualquer outro modo, ou cartão central aberto | **banner** abaixo da ilha; nada aberto é substituído |
@@ -98,7 +100,7 @@ Regra pura em `src/core/stackScroll.ts` (`StackScroll`); a ligação é `Bar.whe
 
 - 380px de largura, centralizado, `top` = altura atual da ilha + 8px (acompanha a ilha com a mesma mola). 58px de altura, raio 22, fundo `bg`, anel `neutral-800`, sem a sombra escura e o brilho do design (spec 03, "Animação"). Fundo, gradiente, grão, cantos e borda seguem a aparência da ilha (spec 19 "Banner").
 - Mesmo conteúdo do `notif` (bloco 34×34, ícone 19px, × 24×24).
-- Entra de `translateY(-16px)`, fica 2600ms. Clique abre `stack`; × dispensa só o banner.
+- Entra de `translateY(-16px)`, fica 2548ms. Clique abre `stack`; × dispensa só o banner.
 
 ## Tempo relativo
 
@@ -119,4 +121,4 @@ Regra pura em `src/core/stackScroll.ts` (`StackScroll`); a ligação é `Bar.whe
 - [ ] Lock/unlock e hot-reload da barra mantêm a lista de notificações.
 - [x] Testes de `stackScroll.ts`: roda e touchpad, modos que não reagem, lista fora do topo, gesto horizontal, inversão de sentido, trava até a pausa.
 - [ ] Com o mouse sobre a pílula esquerda, a central e a direita, rolar para baixo abre o `stack` e para cima o fecha; sobre o botão de volume a roda continua mudando o volume (conferir na sessão real: o harness não injeta ponteiro).
-- [x] Notificação do Brave com `web.whatsapp.com` abre `notif` com "WhatsApp" e o ícone dele, e fecha em 2100ms (captura no `make dev`).
+- [x] Notificação do Brave com `web.whatsapp.com` abre `notif` com "WhatsApp" e o ícone dele, e fecha em 2058ms (tempo reduzido 2% após a captura no `make dev`).

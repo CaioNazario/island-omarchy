@@ -77,7 +77,9 @@ A faixa reserva 28px no topo de cada monitor (2px de margem + 26px) no tamanho m
 
 ## Clique fora
 
-Com modo fixo (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `music` fixado) ou cartão central aberto, a camada do monitor-alvo troca a `mask` pela tela inteira e pega o foco de teclado (`WlrKeyboardFocus.Exclusive`). Um clique em qualquer ponto fora da ilha/cartão fecha tudo e é **consumido** (não chega à janela embaixo).
+Com modo fixo, cartão central, `notif` ou banner aberto, um clique fora das três pílulas e do banner fecha o conteúdo aberto e esconde o banner, sem apagar as notificações do histórico. O clique continua chegando à janela embaixo. A máscara da camada cobre somente as superfícies visíveis: a rolagem fora delas chega normalmente às janelas, inclusive com painel fixo aberto. Só o editor de ambientes mantém a máscara de tela inteira e o fundo modal.
+
+Os cliques esquerdo, direito e do meio são observados por binds `non_consuming` + `ignore_mods` em `hypr/island.lua`. O compositor publica `custom>>island-pointer-press,x,y` pelo dispatcher `event`, sem subprocesso. A barra compara o ponto global com as superfícies animadas e com zoom (`src/core/barPointer.ts`), apenas no monitor-alvo. Modos fixos e cartão continuam com foco de teclado exclusivo; `notif` e banner não tomam teclado. Os binds fazem parte da instalação, também no harness aninhado.
 
 ## Critérios de aceite
 
@@ -88,7 +90,7 @@ Com modo fixo (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `music`
 - [ ] Uma janela em tela cheia esconde a barra só no monitor dela.
 - [x] Sob uma janela em tela cheia, uma notificação não traz a faixa de um widget de plugin para cima dela (`make smoke`, com `foot --fullscreen`).
 - [x] Testes de `fullscreen`: monitor com tela cheia no workspace ativo, maximizada (1) ignorada, bit 2, workspace inativo, toplevel sem workspace/objeto IPC e listas do Quickshell que não são `Array`.
-- [ ] Clique fora de um modo fixo fecha a ilha e não ativa a janela clicada.
+- [ ] Clique fora de um modo fixo ou notificação fecha a ilha e o clique chega à janela; rolagem fora continua funcionando.
 - [x] Testes de `barZoom`: fator de cada tamanho, Automático por monitor, corte para caber em 1280×720 e passo de 0.05.
 - [x] Pequena e grande mudam barra, ilha aberta e editor na hora, com ícones nítidos (capturas no aninhado de 1600×900).
 - [ ] Com a grande, cliques nas pílulas e na ilha caem no lugar certo, e o arraste do editor solta na pílula certa (o aninhado não simula ponteiro: conferir na sessão).

@@ -9,7 +9,7 @@ A máquina de estados vive em `src/core/island.ts` (pura, testada). A UI só ren
 | Modo | L × A (px) | Raio | Tipo | Spec |
 |---|---|---|---|---|
 | `compact` | 240 × 26 | 13 | — | abaixo |
-| `notif` | 400 × 48 | 24 | transitório 2500ms (navegador 2100ms) | 04 |
+| `notif` | 400 × 48 | 24 | transitório 2450ms (navegador 2058ms) | 04 |
 | `stack` | 400 × (56 + min(6, n)·52), vazia 56 + 72 | 24 | fixo | 04 |
 | `music` | 500 × 58 | 29 | transitório 2500ms; fixo quando aberto pelo widget Música | 05, 16 |
 | `volume` | 320 × 36 | 18 | transitório 1500ms | 08 |
@@ -85,7 +85,7 @@ Modos fixos (inclusive `note`, `pomodoro` e `music` fixado) e o cartão central 
 - [ ] Uma notificação chegando com `wifi` aberto não altera a ilha (vira banner, spec 04).
 - [ ] Trocar de faixa com `calendar` aberto não abre `music`.
 - [ ] Segurar `Super+S` não faz a ilha piscar.
-- [ ] Com o mouse sobre a ilha em `notif`, ela não fecha; ao sair, fecha 2500ms depois.
+- [ ] Com o mouse sobre a ilha em `notif`, ela não fecha; ao sair, fecha 2450ms depois (2058ms para navegador).
 - [ ] Esc com o campo de senha focado fecha só o painel de senha; um segundo Esc fecha a ilha.
 - [x] Testes de `island.ts` para `env` (só abre de `compact`/`env`, rearma), `note` como modo fixo e `music` fixado (sem timer, troca de faixa não fecha).
 - [ ] `env`, `note` e o cartão central (440) abrem com as medidas da tabela (±1px).

@@ -160,7 +160,7 @@ describe('IslandState', () => {
     expect(state.mode).toBe('notif');
 
     state.hoverEnd();
-    scheduler.advance(2499);
+    scheduler.advance(2449);
     expect(state.mode).toBe('notif');
     scheduler.advance(1);
     expect(state.mode).toBe('compact');
@@ -201,12 +201,14 @@ describe('IslandState', () => {
     expect(state.escape(false)).toBe('noop');
   });
 
-  it('spec 04: notificação abre notif e fecha em 2500ms', () => {
+  it('spec 04: notificação abre notif e fecha em 2450ms', () => {
     const scheduler = new FakeScheduler();
     const state = new IslandState(scheduler);
     state.openNotification(false);
     expect(state.mode).toBe('notif');
-    scheduler.advance(2500);
+    scheduler.advance(2449);
+    expect(state.mode).toBe('notif');
+    scheduler.advance(1);
     expect(state.mode).toBe('compact');
   });
 
@@ -244,28 +246,34 @@ describe('IslandState', () => {
     expect(state.mode).toBe('compact');
   });
 
-  it('spec 04: notificação de navegador fecha em 2100ms, também depois do hover', () => {
+  it('spec 04: notificação de navegador fecha em 2058ms, também depois do hover', () => {
     const scheduler = new FakeScheduler();
     const state = new IslandState(scheduler);
     state.openNotification(false, true);
-    scheduler.advance(2100);
+    scheduler.advance(2057);
+    expect(state.mode).toBe('notif');
+    scheduler.advance(1);
     expect(state.mode).toBe('compact');
 
     state.openNotification(false, true);
     state.hoverStart();
     state.hoverEnd();
-    scheduler.advance(2100);
+    scheduler.advance(2057);
+    expect(state.mode).toBe('notif');
+    scheduler.advance(1);
     expect(state.mode).toBe('compact');
   });
 
-  it('spec 04: nativa trocando uma de navegador volta aos 2500ms', () => {
+  it('spec 04: nativa trocando uma de navegador volta aos 2450ms', () => {
     const scheduler = new FakeScheduler();
     const state = new IslandState(scheduler);
     state.openNotification(false, true);
     state.openNotification(false);
     scheduler.advance(2100);
     expect(state.mode).toBe('notif');
-    scheduler.advance(400);
+    scheduler.advance(349);
+    expect(state.mode).toBe('notif');
+    scheduler.advance(1);
     expect(state.mode).toBe('compact');
   });
 
