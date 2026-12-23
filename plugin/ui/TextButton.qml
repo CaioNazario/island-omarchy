@@ -10,6 +10,7 @@ Rectangle {
 
   required property string label
   property bool primary: false
+  property color restingColor: "transparent"
 
   signal clicked
 
@@ -20,7 +21,7 @@ Rectangle {
   border.color: Tokens.accent
   color: pointer.pressed ? (primary ? Tokens.btnPrimaryActive : Tokens.btnGhostActive)
     : pointer.containsMouse ? (primary ? Tokens.btnPrimaryHover : Tokens.btnGhostHover)
-    : "transparent"
+    : restingColor
 
   IslandText {
     id: text

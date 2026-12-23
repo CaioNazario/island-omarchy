@@ -31,13 +31,13 @@ Cabeçalho do painel (não existe no design): quatro abas, **Ambientes** (as lin
 
 ## Linha 2: ambiente ativo
 
-- Nome: campo 240×34, raio 10, `neutral-900`, anel `neutral-800`, `ph ph-pencil-simple` 14px `neutral-400`, 12.5px, placeholder "Nome do ambiente", até 20 caracteres. Grava enquanto digita. Vazio aparece como "Sem nome".
-- Ícones: os 9 de `ENV_ICONS`, 32×32 raio 10. Escolhido: `accent-900`, anel `accent-700`, `accent-200`. Outros: transparente, `neutral-400`, hover `neutral-900`.
+- Nome: campo de 34px na largura livre (240px no design), raio 10, `neutral-900`, anel `neutral-800`, `ph ph-pencil-simple` 14px `neutral-400`, 12.5px, placeholder "Nome do ambiente", até 20 caracteres. Grava enquanto digita. Vazio aparece como "Sem nome".
+- Ícones, numa linha própria embaixo (ao lado do nome, no design; não cabe em 660px): os 9 de `ENV_ICONS`, 32×32 raio 10. Escolhido: `accent-900`, anel `accent-700`, `accent-200`. Outros: transparente, `neutral-300`, hover `neutral-900`.
 - **Excluir ambiente** à direita: `ph ph-trash` 14px + texto 12px `#ff958d`, hover `neutral-900`. Some no Padrão. Exclui na hora, sem confirmação, e vai para o ambiente anterior.
 
 ## Linha 3: seleção
 
-Faixa de 40px, raio 12, `neutral-900`, padding 0 8px 0 12px.
+Faixa de 40px (cresce se a dica quebrar em duas linhas), raio 12, `neutral-900`, padding 0 8px 0 12px.
 
 - **Sem seleção**: `ph ph-cursor-click` 15px + "Clique num widget da barra para mover ou remover. Arraste da lista para uma pílula, ou reordene arrastando na própria barra." 12px `neutral-400`.
 - **Com seleção**: ícone do widget 16px `accent-300` · nome 12.5px/500 · "Pílula esquerda · 2 de 3" 11.5px `neutral-500` · à direita:
@@ -47,10 +47,10 @@ Faixa de 40px, raio 12, `neutral-900`, padding 0 8px 0 12px.
 
 ## Linha 4: catálogo
 
-- Cabeçalho: "Widgets" 13px/500 + chip "N em uso" (11px, padding 1 7, raio 9, `neutral-900`). À direita, "Adicionar em" 11.5px `neutral-400` + seletor de duas opções **Esquerda | Direita** (22px, raio 11; escolhida `accent-800`/`accent-100`, outra `neutral-400`) que define a **pílula-alvo**.
-- Grade de 3 colunas (4 no design), gap 6px, um cartão por widget do catálogo (spec 16):
+- Cabeçalho: "Widgets" 13px/500 + chip "N em uso" (11px, padding 1 7, raio 9, `neutral-900`). À direita, "Adicionar em" 11.5px `neutral-300` + seletor de duas opções **Esquerda | Direita** (22px, raio 11; escolhida `accent-800`/`accent-100`, outra `neutral-400`) que define a **pílula-alvo**.
+- Grade de 2 colunas (4 no design), gap 6px, um cartão por widget do catálogo (spec 16):
   - Cartão: padding 9px 10px, raio 12, `neutral-900`, hover `neutral-800`.
-  - Conteúdo: bloco 30×30 raio 9 `accent-900` com ícone 16px `accent-300` · nome 12.5px/500 e descrição 11px `neutral-500`, ambos com reticências · marca 13px.
+  - Conteúdo: bloco 30×30 raio 9 `accent-900` com ícone 16px `accent-300` · nome 12.5px/500 e descrição 11px `neutral-500` em até 2 linhas, ambos com reticências; cartões da mesma linha têm a mesma altura · marca 13px.
   - Fora do ambiente: marca `ph ph-plus` `neutral-400`, arrastável. Clique adiciona ao fim da pílula-alvo.
   - Já no ambiente: marca `ph-fill ph-check-circle` `accent-400`, opacidade .45, sem clique nem arraste.
 - Abaixo, com algum widget de outro plugin carregado (spec 16 "Widgets de plugins"), o título "Plugins do Omarchy" 13px/500 (4px a mais de espaço acima) e outra grade igual, com os widgets de terceiros do catálogo do omarchy-shell em ordem de nome: ícone `ph-puzzle-piece`, nome `displayName` do manifesto (ou o id) e a descrição dele. Sem nenhum, título e grade somem. Não é do design.

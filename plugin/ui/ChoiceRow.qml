@@ -10,6 +10,9 @@ SettingRow {
   property var options: []
   property string current: ""
 
+  // A dica não cabe ao lado dos botões na meia coluna.
+  stacked: hint !== ""
+
   signal chosen(string id)
 
   Repeater {
@@ -18,6 +21,7 @@ SettingRow {
     ChoiceButton {
       required property var modelData
 
+      Layout.fillWidth: row.stacked
       Layout.preferredWidth: 88
       label: modelData.label
       active: row.current === modelData.id

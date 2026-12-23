@@ -17,7 +17,9 @@ Rectangle {
 
   Layout.fillWidth: true
   Layout.preferredWidth: 1
-  implicitHeight: 48
+  // Cartões da mesma linha têm a altura do maior.
+  Layout.fillHeight: true
+  implicitHeight: Math.max(48, texts.implicitHeight + 16)
   radius: 12
   opacity: inUse ? 0.45 : 1
   color: dragArea.containsMouse && !inUse ? Tokens.neutral800 : Tokens.neutral900
@@ -42,6 +44,8 @@ Rectangle {
     }
 
     ColumnLayout {
+      id: texts
+
       Layout.fillWidth: true
       spacing: 1
 
@@ -58,6 +62,8 @@ Rectangle {
         px: 11
         font.weight: Tokens.weightBody
         color: Tokens.neutral500
+        wrapMode: Text.WordWrap
+        maximumLineCount: 2
         elide: Text.ElideRight
       }
     }

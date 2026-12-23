@@ -150,6 +150,7 @@ O `Service.qml` lê `settings.json` `appearance` com `sanitizeAppearance` a cada
   - `SwitchRow`: `ToggleSwitch`.
   - `SliderRow`: `IslandSlider` de 150px + valor 12px `neutral-300` (porcentagem ou `px`). O slider vai de 0 a 100, e a linha converte para a faixa da opção.
   - `ChoiceRow`: `ChoiceButton` de 88px.
+  - `SliderRow` e `ChoiceRow` com dica põem o controle embaixo, na largura toda (`stacked`): ao lado, a dica ficava espremida na meia coluna. Quatro opções vão em grade 2×2.
 - **Cor** (`ColorSwatch`): círculo de 24px, anel `neutral-700` (hover `neutral-400`); escolhida, anel de 2px `accent`.
 - **Paleta** (`GradientTile`): faixa 64×30, raio 8, com as 3 cores em 0/50/100%, e o nome 11px embaixo. Escolhida: anel de 2px e nome `accent`.
 

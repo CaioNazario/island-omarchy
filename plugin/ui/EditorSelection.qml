@@ -58,8 +58,10 @@ Rectangle {
     }
 
     IslandText {
+      Layout.maximumWidth: 150
       text: strip.info ? I18n.tr(strip.info.name) : ""
       px: 12.5
+      elide: Text.ElideRight
     }
 
     IslandText {
@@ -68,6 +70,7 @@ Rectangle {
       px: 11.5
       font.weight: Tokens.weightBody
       color: Tokens.neutral500
+      elide: Text.ElideRight
     }
 
     StepButton {

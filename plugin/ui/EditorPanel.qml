@@ -43,6 +43,8 @@ Item {
         implicitHeight: 30
         label: I18n.tr("Done")
         primary: true
+        // A ilha pode ter gradiente: sem fundo próprio o texto some.
+        restingColor: Tokens.neutral900
         onClicked: panel.bar.closeAll()
       }
     }

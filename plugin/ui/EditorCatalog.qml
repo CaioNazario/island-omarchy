@@ -6,7 +6,7 @@ import "../core/environments.mjs" as EnvironmentsCore
 import "../core/environmentEditor.mjs" as EditorCore
 
 // Linha 4 do editor (specs/17 "Linha 4: catálogo"): cabeçalho com "N em uso"
-// e o seletor da pílula-alvo; grade de 3 colunas com um cartão por widget
+// e o seletor da pílula-alvo; grade de 2 colunas com um cartão por widget
 // (`CatalogCard`), e outra com os widgets de outros plugins.
 ColumnLayout {
   id: catalog
@@ -14,7 +14,7 @@ ColumnLayout {
   required property var bar
   property var dragProxy: null
   readonly property var env: bar.environment
-  readonly property int columns: 3
+  readonly property int columns: 2
 
   spacing: 10
 
@@ -51,7 +51,7 @@ ColumnLayout {
       text: I18n.tr("Add to")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral400
+      color: Tokens.neutral300
     }
 
     SegmentedSwitch {

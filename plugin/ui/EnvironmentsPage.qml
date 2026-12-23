@@ -19,8 +19,8 @@ ColumnLayout {
 
   spacing: 14
 
-  // Linha 1: ambientes.
-  RowLayout {
+  // Linha 1: ambientes; seis nomes longos quebram em outra linha.
+  Flow {
     Layout.fillWidth: true
     spacing: 6
 
@@ -101,14 +101,13 @@ ColumnLayout {
     }
   }
 
-  // Linha 2: nome, ícone e excluir.
+  // Linha 2: nome e excluir; ícones embaixo.
   RowLayout {
     Layout.fillWidth: true
     spacing: 6
 
     Rectangle {
-      Layout.rightMargin: 8
-      implicitWidth: 240
+      Layout.fillWidth: true
       implicitHeight: 34
       radius: 10
       color: Tokens.neutral900
@@ -152,43 +151,6 @@ ColumnLayout {
       }
     }
 
-    Repeater {
-      model: EnvironmentsCore.ENV_ICONS
-
-      Rectangle {
-        id: iconChoice
-
-        required property string modelData
-        readonly property bool chosen: page.env.icon === modelData
-
-        implicitWidth: 32
-        implicitHeight: 32
-        radius: 10
-        color: chosen ? Tokens.accent900 : iconPointer.containsMouse ? Tokens.neutral900 : "transparent"
-        border.width: chosen ? 1 : 0
-        border.color: Tokens.accent700
-
-        PhIcon {
-          anchors.centerIn: parent
-          glyph: iconChoice.modelData
-          color: iconChoice.chosen ? Tokens.accent200 : Tokens.neutral400
-        }
-
-        MouseArea {
-          id: iconPointer
-
-          anchors.fill: parent
-          hoverEnabled: true
-          cursorShape: Qt.PointingHandCursor
-          onClicked: page.bar.editorSetIcon(iconChoice.modelData)
-        }
-      }
-    }
-
-    Item {
-      Layout.fillWidth: true
-    }
-
     // Some no Padrão; exclui na hora, sem confirmação.
     Rectangle {
       visible: page.index > 0
@@ -230,6 +192,44 @@ ColumnLayout {
     }
   }
 
+  // Linha própria: com o "Excluir ambiente" não cabe nos 660px da ilha.
+  RowLayout {
+    spacing: 6
+
+    Repeater {
+      model: EnvironmentsCore.ENV_ICONS
+
+      Rectangle {
+        id: iconChoice
+
+        required property string modelData
+        readonly property bool chosen: page.env.icon === modelData
+
+        implicitWidth: 32
+        implicitHeight: 32
+        radius: 10
+        color: chosen ? Tokens.accent900 : iconPointer.containsMouse ? Tokens.neutral900 : "transparent"
+        border.width: chosen ? 1 : 0
+        border.color: Tokens.accent700
+
+        PhIcon {
+          anchors.centerIn: parent
+          glyph: iconChoice.modelData
+          color: iconChoice.chosen ? Tokens.accent200 : Tokens.neutral300
+        }
+
+        MouseArea {
+          id: iconPointer
+
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked: page.bar.editorSetIcon(iconChoice.modelData)
+        }
+      }
+    }
+  }
+
   EditorSelection {
     Layout.fillWidth: true
     bar: page.bar
@@ -248,7 +248,7 @@ ColumnLayout {
     PhIcon {
       glyph: "hand-swipe-left"
       size: 15
-      color: Tokens.neutral500
+      color: Tokens.neutral300
     }
 
     IslandText {
@@ -256,7 +256,7 @@ ColumnLayout {
       text: I18n.tr("Swipe with two fingers on the bar to switch environments. On the keyboard: Super+Ctrl+Alt+← / Super+Ctrl+Alt+→.")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral500
+      color: Tokens.neutral300
       wrapMode: Text.WordWrap
     }
 
@@ -267,7 +267,7 @@ ColumnLayout {
       text: I18n.tr("Language")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral400
+      color: Tokens.neutral300
     }
 
     SegmentedSwitch {

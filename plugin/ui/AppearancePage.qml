@@ -251,9 +251,11 @@ RowLayout {
         hint: I18n.tr("Scales the bar, the island and the panels. Automatic picks by the size of each monitor.")
       }
 
-      RowLayout {
+      GridLayout {
         Layout.fillWidth: true
-        spacing: 6
+        columns: 2
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
           model: [{ id: "auto", label: I18n.tr("Automatic") }, { id: "small", label: I18n.tr("Small") }, { id: "medium", label: I18n.tr("Medium") }, { id: "large", label: I18n.tr("Large") }]
@@ -262,6 +264,7 @@ RowLayout {
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.preferredWidth: 1
             label: modelData.label
             active: Tokens.barSize === modelData.id
             onClicked: page.bar.setBarSize(modelData.id)
@@ -295,10 +298,12 @@ RowLayout {
         hint: I18n.tr("Default uses the design's; Theme follows the Hyprland window rounding.")
       }
 
-      // Quatro opções não cabem ao lado do rótulo na meia coluna.
-      RowLayout {
+      // Quatro opções não cabem numa linha só da meia coluna.
+      GridLayout {
         Layout.fillWidth: true
-        spacing: 6
+        columns: 2
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
           model: [{ id: "default", label: I18n.tr("Default") }, { id: "rounded", label: I18n.tr("Rounded") }, { id: "square", label: I18n.tr("Square") }, { id: "theme", label: I18n.tr("Theme") }]
@@ -307,6 +312,7 @@ RowLayout {
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.preferredWidth: 1
             label: modelData.label
             active: page.look.shape === modelData.id
             onClicked: page.set("shape", modelData.id)
