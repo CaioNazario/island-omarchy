@@ -19,6 +19,7 @@ Item {
   property var dragProxy: null
 
   signal clicked
+  signal settingsClicked
 
   readonly property var size: sizeOf(displayMode)
   // Altura do cartão central: a do conteúdo (specs/05 "Cartão central").
@@ -115,8 +116,21 @@ Item {
       // o conteúdo fica centralizado nele.
       Item {
         CompactContent {
-          anchors.centerIn: parent
+          anchors.verticalCenter: parent.verticalCenter
+          x: (settingsButton.x - width) / 2
           weather: root.bar.system.weather
+        }
+
+        SmallButton {
+          id: settingsButton
+
+          anchors.right: parent.right
+          anchors.rightMargin: 4
+          anchors.verticalCenter: parent.verticalCenter
+          glyph: "gear-six"
+          iconSize: 14
+          restingColor: Tokens.neutral300
+          onClicked: root.settingsClicked()
         }
       }
     }

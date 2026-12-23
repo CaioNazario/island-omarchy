@@ -143,6 +143,15 @@ Item {
         showNav: false
         toggleHeight: 24
       }
+
+      SmallButton {
+        implicitWidth: 24
+        implicitHeight: 24
+        glyph: "gear-six"
+        iconSize: 15
+        restingColor: Tokens.neutral300
+        onClicked: card.bar.toggleEditor(card.bar.targetScreen)
+      }
     }
 
     RowLayout {

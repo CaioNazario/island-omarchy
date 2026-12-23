@@ -40,7 +40,7 @@ Aberto quando "Clique na ilha abre" = **Calendário compacto**, ou pelo clique n
 
 ## Seção no cartão central
 
-- Cabeçalho: `ph ph-calendar-blank` 16px `neutral-300` + "Calendário" 14px/500 + botão Mês/Semana (24px, raio 12).
+- Cabeçalho: `ph ph-calendar-blank` 16px `neutral-300` + "Calendário" 14px/500 + botão Mês/Semana (24px, raio 12) + engrenagem 24×24 (`ph ph-gear-six` 15px) que troca o cartão pelo editor (spec 17; não existe no design).
 - Linha do mês: título 13px + `‹` `›` 26×26.
 - Dias 11px `neutral-500`; células 26px de altura, número 12.5px em pílula 26×22 raio 11.
 - Eventos (margin-top 12px, gap 9px): ponto 8px + nome 12.5px + horário 11px `neutral-500` à direita.

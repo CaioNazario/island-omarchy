@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+
+- A gear on the compact island, and another next to the calendar in the center card, open the editor without a trip to the left end of the bar.
+
 ### Changed
 
 - The environment editor opens inside the island instead of in a separate window over a dimmed screen. It grows to fit each tab, and long tabs scroll.

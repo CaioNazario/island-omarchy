@@ -101,6 +101,7 @@ Item {
     displayMode: row.mode
     dragProxy: row.dragProxy
     onClicked: row.bar.islandClick(row.screenName)
+    onSettingsClicked: row.bar.toggleEditor(row.screenName)
 
     // Em `stack` a lista de notificações cuida da rolagem (StackView.qml).
     WheelHandler {

@@ -36,7 +36,7 @@ O cartão central (spec 05) também é um estado da ilha: 440 × altura do conte
 
 ## Modo compacto
 
-240×26, conteúdo centralizado, gap 10px, 13px/500 (a hora em 600):
+240×26. À direita, a engrenagem (não existe no design; `ph ph-gear-six` 14px `neutral-300`, `SmallButton` a 4px da borda) abre o editor (spec 17), sem abrir o cartão. No espaço que sobra, conteúdo centralizado, gap 10px, 13px/500 (a hora em 600):
 
 `[clima] · [hora] · [dia]`
 
