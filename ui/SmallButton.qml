@@ -3,7 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 // Botão redondo pequeno, só ícone (Wi-Fi: testar de novo, AI: atualizar).
-// 22×22 redondo, ícone 13px, hover `neutral-800`/`text`.
+// 22×22 redondo, ícone 13px, hover com o seletor de vidro
+// (spec 19) e ícone `text`.
 Rectangle {
   id: small
 
@@ -16,7 +17,12 @@ Rectangle {
   implicitWidth: 22
   implicitHeight: 22
   radius: width / 2
-  color: smallPointer.containsMouse ? Tokens.neutral800 : "transparent"
+  color: "transparent"
+
+  GlassSelector {
+    shown: smallPointer.containsMouse
+    radius: small.radius
+  }
 
   PhIcon {
     anchors.centerIn: parent

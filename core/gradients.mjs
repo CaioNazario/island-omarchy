@@ -1,20 +1,59 @@
-// Paletas do fundo em gradiente (specs/19-aparencia.md "Gradiente"). As 9
-// fixas e a regra da paleta Tema vêm do omadock (MIT, thepathless, `Dock.qml`
-// `gradientPresets` e `DockStyleLogic.themeGradientColors` @ 16492e5). A
-// paleta Tema sai do `colors.toml` do tema do Omarchy; sem ele, dos tons do
-// realce da Island.
+// Paletas do fundo em gradiente (specs/19-aparencia.md "Gradiente"). Aurora,
+// Floresta e a regra da paleta Tema vêm do omadock (MIT, thepathless,
+// `Dock.qml` `gradientPresets` e `DockStyleLogic.themeGradientColors` @
+// 16492e5). As de 5 cores são da Island, no clima dos wallpapers abstratos do
+// Rik Oostenbroek. A paleta Tema sai do `colors.toml` do tema do Omarchy; sem
+// ele, dos tons do realce da Island.
 import { hslOf, parseHex } from './color.mjs';
 import { msg } from './i18n.mjs';
 export const GRADIENT_PRESETS = [
     { id: 'aurora', name: msg('Aurora'), colors: ['#5dffb0', '#7fc4ff', '#c99cff'] },
-    { id: 'sunset', name: msg('Sunset'), colors: ['#ff7a59', '#ff4f8b', '#ffc15e'] },
-    { id: 'ocean', name: msg('Ocean'), colors: ['#1e90ff', '#00c2c7', '#6a5cff'] },
     { id: 'forest', name: msg('Forest'), colors: ['#2e8b57', '#a3c95a', '#1f6f5c'] },
-    { id: 'rose', name: msg('Rose'), colors: ['#ff9ac1', '#c86bfa', '#ffd1dc'] },
-    { id: 'lavender', name: msg('Lavender'), colors: ['#b8a1ff', '#7aa2ff', '#f0b3ff'] },
-    { id: 'ember', name: msg('Ember'), colors: ['#ff5e3a', '#ff9f1c', '#8b1e3f'] },
-    { id: 'citrus', name: msg('Citrus'), colors: ['#ffd43b', '#94d82d', '#ff922b'] },
-    { id: 'mono', name: msg('Mono'), colors: ['#9aa0a6', '#5f6368', '#d0d4d8'] },
+    {
+        id: 'coral',
+        name: msg('Coral'),
+        colors: ['#3ebbef', '#f05a09', '#f92e0d', '#fa3694', '#777af4'],
+    },
+    {
+        id: 'flare',
+        name: msg('Flare'),
+        colors: ['#f4680f', '#fc6684', '#fb64ce', '#bb64ed', '#0e49cb'],
+    },
+    {
+        id: 'neon',
+        name: msg('Neon'),
+        colors: ['#351bc0', '#b13bea', '#e82cce', '#f55a53', '#ec9a4e'],
+    },
+    {
+        id: 'horizon',
+        name: msg('Horizon'),
+        colors: ['#ea3706', '#f36f09', '#f29318', '#6ba2e6', '#0b7be8'],
+    },
+    {
+        id: 'prism',
+        name: msg('Prism'),
+        colors: ['#0446c7', '#0392f0', '#71cfc3', '#c6c72a', '#f8a228'],
+    },
+    {
+        id: 'lagoon',
+        name: msg('Lagoon'),
+        colors: ['#031678', '#0672d5', '#6ab4e7', '#74cab2', '#8fa303'],
+    },
+    {
+        id: 'orchid',
+        name: msg('Orchid'),
+        colors: ['#1d24c5', '#595df3', '#a191f4', '#e2ace1', '#f89c50'],
+    },
+    {
+        id: 'halo',
+        name: msg('Halo'),
+        colors: ['#4958e5', '#ac84ef', '#eba884', '#9ec48d', '#80b6f2'],
+    },
+    {
+        id: 'dune',
+        name: msg('Dune'),
+        colors: ['#5289d0', '#d0a3b7', '#d9925e', '#d97408', '#7d61cc'],
+    },
 ];
 /** `theme` primeiro: a paleta tirada do tema do Omarchy. */
 export const GRADIENT_IDS = [

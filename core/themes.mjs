@@ -8,7 +8,7 @@ import { msg } from './i18n.mjs';
 // mostrado sai de `THEME_NAMES`/`ACCENT_NAMES`, traduzido na UI.
 export const THEME_IDS = ['Nocturne', 'Alto contraste'];
 export const THEME_NAMES = {
-    Nocturne: msg('Nocturne'),
+    Nocturne: msg('Default'),
     'Alto contraste': msg('High contrast'),
 };
 export const ACCENT_IDS = ['Roxo', 'Branco'];

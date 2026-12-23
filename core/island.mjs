@@ -17,14 +17,14 @@ const POWER_MODES = new Set(['quick', 'wifi', 'bt']);
 function isTransient(mode) {
     return mode in TRANSIENT_MS;
 }
-/** Modos fixos (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `pomodoro`, `mixer`, `display`, `battery`) tomam o foco de teclado (specs/03-ilha.md). */
+/** Modos fixos (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `pomodoro`, `mixer`, `display`, `battery`, `editor`) tomam o foco de teclado (specs/03-ilha.md). */
 export function isFixedMode(mode) {
     return mode !== 'compact' && !isTransient(mode);
 }
 /** Largura do maior modo; a barra mede o espaço das laterais com ela. */
 export const MAX_ISLAND_WIDTH = 660;
 export function getSize(mode, ctx = {}) {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f;
     switch (mode) {
         case 'compact':
             return { width: 240, height: 26, radius: 13 };
@@ -73,6 +73,8 @@ export function getSize(mode, ctx = {}) {
             return { width: 440, height: ctx.batteryProfiles === false ? 142 : 225, radius: 24 };
         case 'ai':
             return { width: 480, height: (_e = ctx.aiHeight) !== null && _e !== void 0 ? _e : 56, radius: 24 };
+        case 'editor':
+            return { width: MAX_ISLAND_WIDTH, height: (_f = ctx.editorHeight) !== null && _f !== void 0 ? _f : 480, radius: 24 };
     }
 }
 /**

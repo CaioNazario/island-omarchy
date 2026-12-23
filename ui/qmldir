@@ -2,6 +2,7 @@ AiProviderCard 1.0 AiProviderCard.qml
 AiView 1.0 AiView.qml
 AiWidget 1.0 AiWidget.qml
 AlbumArt 1.0 AlbumArt.qml
+AppearanceBorder 1.0 AppearanceBorder.qml
 AppearancePage 1.0 AppearancePage.qml
 Banner 1.0 Banner.qml
 BarButton 1.0 BarButton.qml
@@ -32,6 +33,8 @@ EnvDots 1.0 EnvDots.qml
 EnvRow 1.0 EnvRow.qml
 EnvironmentsPage 1.0 EnvironmentsPage.qml
 FadeDivider 1.0 FadeDivider.qml
+GlassLayer 1.0 GlassLayer.qml
+GlassSelector 1.0 GlassSelector.qml
 GradientTile 1.0 GradientTile.qml
 HwWidget 1.0 HwWidget.qml
 singleton I18n 1.0 I18n.qml
@@ -81,6 +84,7 @@ RadioHeader 1.0 RadioHeader.qml
 RadioOffArea 1.0 RadioOffArea.qml
 RightButtons 1.0 RightButtons.qml
 RoundButton 1.0 RoundButton.qml
+RoundClip 1.0 RoundClip.qml
 ScreenBar 1.0 ScreenBar.qml
 SegmentedSwitch 1.0 SegmentedSwitch.qml
 SettingRow 1.0 SettingRow.qml

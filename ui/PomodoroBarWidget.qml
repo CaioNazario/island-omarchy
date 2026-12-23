@@ -140,7 +140,7 @@ WidgetFrame {
           width: 2
           height: 2
           radius: 1
-          color: Tokens.neutral400
+          color: Tokens.barMuted
         }
       }
     }
@@ -162,7 +162,7 @@ WidgetFrame {
           text: PomodoroCore.cycleLabel(widget.snapshot, widget.config, I18n.language)
           px: 11.5
           font.weight: Tokens.weightBody
-          color: Tokens.neutral400
+          color: Tokens.barMuted
         }
 
         PomodoroClock {
@@ -267,7 +267,7 @@ WidgetFrame {
           anchors.centerIn: parent
           glyph: "gear-six"
           size: 10
-          color: Tokens.neutral300
+          color: Tokens.barIcon
         }
       }
 
@@ -281,7 +281,7 @@ WidgetFrame {
           width: 7
           height: 1.5
           radius: 1
-          color: Tokens.neutral300
+          color: Tokens.barIcon
         }
       }
     }

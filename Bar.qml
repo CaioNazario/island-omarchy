@@ -59,8 +59,9 @@ Item {
   property bool pomodoroSettingsOpen: false
   // Altura que a lista de configurações pede, medida por ela mesma.
   property real pomodoroListHeight: 0
-  // Altura de tela do alvo, no tamanho do design: limita a lista de configurações.
-  readonly property real pomodoroAvailableHeight: {
+  // Altura de tela do alvo, no tamanho do design: limita a lista de
+  // configurações do Pomodoro e o editor.
+  readonly property real availableHeight: {
     for (const screen of Quickshell.screens) {
       if (screen.name === targetScreen) return screen.height / Tokens.zoomFor(screen.width, screen.height);
     }
@@ -91,13 +92,15 @@ Item {
   property var envScroll: new EnvironmentsCore.EnvironmentScroll()
   // Rolagem vertical sobre a barra abre/fecha o `stack` (specs/04 "Rolagem"); uma só para as três pílulas e a lista.
   property var stackScroll: new StackScrollCore.StackScroll()
-  // Editor de ambientes (specs/17): aberto no monitor-alvo, com a pílula onde
-  // o catálogo adiciona e o widget selecionado na barra.
-  property bool editorOpen: false
+  // Editor de ambientes (specs/17): um modo da ilha, com a pílula onde o
+  // catálogo adiciona e o widget selecionado na barra.
+  readonly property bool editorOpen: mode === "editor"
   // Aba do editor: `environments`, `appearance`, `weather` ou `settings` (specs 17, 19, 07 e 04).
   property string editorPage: "environments"
   property string editorTarget: "left"
   property string editorSelected: ""
+  // Altura que a aba aberta pede, medida por ela mesma.
+  property real editorPageHeight: 0
 
   // Monitores sob janela em tela cheia de verdade (specs/02-barra.md "Tela
   // cheia e lock"). O Hyprland 0.56 desenha acima da tela cheia toda camada
@@ -127,7 +130,8 @@ Item {
       btOn: sources.bluetooth.radioOn,
       calendarView: calendarView,
       pomodoroSettingsOpen: pomodoroSettingsOpen,
-      pomodoroHeight: PomodoroPanelCore.pomodoroPanelHeight(pomodoroSettingsOpen, pomodoroAvailableHeight, pomodoroListHeight),
+      pomodoroHeight: PomodoroPanelCore.pomodoroPanelHeight(pomodoroSettingsOpen, availableHeight, pomodoroListHeight),
+      editorHeight: EditorCore.editorPanelHeight(editorPageHeight, availableHeight),
       aiHeight: AgentCore.aiPanelHeight({
         providers: sources.ai.providers.length,
         days: sources.ai.current !== null && sources.ai.current.record !== null && sources.ai.current.record.days.length > 0,
@@ -254,6 +258,7 @@ Item {
     fixed = islandState.fixed || islandState.cardOpen;
     powerOpen = islandState.powerOpen;
     if (mode !== "pomodoro") pomodoroSettingsOpen = false;
+    if (mode !== "editor") editorSelected = "";
     // Regra 1 da spec 03: sair de `wifi` fecha o painel de senha; a vista e o
     // DNS personalizado voltam ao início e o teste de velocidade para.
     if (mode !== "wifi") {
@@ -284,7 +289,7 @@ Item {
     shell: root.shell
     layout: root.shell && root.shell.barConfig ? root.shell.barConfig.layout : root.barConfig.layout
     onPopoutOpened: {
-      if (root.fixed || root.editorOpen) root.closeAll();
+      if (root.fixed) root.closeAll();
     }
   }
 
@@ -334,15 +339,10 @@ Item {
 
   function closeAll() {
     islandState.closeAll();
-    editorOpen = false;
   }
 
   /** Regra 9 da spec 03: com o painel de senha aberto, Esc fecha só ele. */
   function pressEscape() {
-    if (editorOpen && mode === "compact" && !cardOpen) {
-      closeEditor();
-      return;
-    }
     if (islandState.escape(wifiPasswordFor !== "") === "closed-password") closePassword();
   }
 
@@ -538,18 +538,10 @@ Item {
     onTriggered: root.stackScroll.reset()
   }
 
-  // O editor de ambientes é a spec 17; até lá o botão não abre nada.
-  /** Botão de ambiente (spec 17 "Abrir e fechar"): a ilha volta a `compact`. */
+  /** Botão de ambiente (spec 17 "Abrir e fechar"): abre ou fecha o modo `editor`. */
   function toggleEditor(screenName) {
-    if (editorOpen) {
-      closeEditor();
-      return;
-    }
-    if (screenName) targetScreen = screenName;
-    islandState.closeAll();
-    editorTarget = "left";
-    editorSelected = "";
-    editorOpen = true;
+    if (!editorOpen) editorTarget = "left";
+    openFromBar(screenName, "editor");
   }
 
   /** Este monitor tem uma janela em tela cheia: a barra dele some. */
@@ -565,7 +557,7 @@ Item {
   /** Abre o editor já numa aba (a dica do clima abre `weather`). */
   function openEditorPage(page) {
     editorPage = page;
-    if (!editorOpen) toggleEditor("");
+    if (!editorOpen) toggleEditor(targetScreen);
   }
 
   /** Clique numa notificação da ilha: roda a ação dela e a tira da lista. */
@@ -573,11 +565,6 @@ Item {
     hideBanner();
     closeAll();
     if (service && entry) service.notifications.activate(entry.key);
-  }
-
-  function closeEditor() {
-    editorOpen = false;
-    editorSelected = "";
   }
 
   function saveEnvironments(list) {
@@ -720,6 +707,11 @@ Item {
       root.wifiPasswordFor = ssid;
       root.wifiPasswordError = message;
     }
+  }
+
+  // Um clique fora fecha: painel fixo, cartão, notificação ou banner.
+  readonly property OutsideClickSource outsideClick: OutsideClickSource {
+    watching: root.fixed || root.mode === "notif" || root.bannerEntry !== null
   }
 
   Variants {

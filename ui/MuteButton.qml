@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Botão de mudo do `mixer` (specs/08 "Modo `mixer`"): redondo, hover
-// `neutral-800`; mudo com fundo `neutral-800` e ícone vermelho claro.
+// Botão de mudo do `mixer` (specs/08 "Modo `mixer`"): redondo, com o
+// seletor de vidro (spec 19) no hover e no mudo, que tem ícone vermelho claro.
 Rectangle {
   id: button
 
@@ -17,12 +17,11 @@ Rectangle {
   implicitWidth: 26
   implicitHeight: 26
   radius: width / 2
-  color: muted || pointer.containsMouse ? Tokens.neutral800 : "transparent"
+  color: "transparent"
 
-  Behavior on color {
-    ColorAnimation {
-      duration: 180
-    }
+  GlassSelector {
+    shown: button.muted || pointer.containsMouse
+    radius: button.radius
   }
 
   PhIcon {

@@ -1,7 +1,7 @@
 import QtQuick
 
 // Moldura de widget (specs/16-widgets.md "Pílulas"): 22px, raio 11, padding
-// 0 9px, hover `neutral-900` (150ms), mão só se o widget tiver clique.
+// 0 9px, hover com o seletor de vidro, mão só se o widget tiver clique.
 Rectangle {
   id: frame
 
@@ -14,12 +14,11 @@ Rectangle {
   implicitWidth: row.implicitWidth + 18
   implicitHeight: 22
   radius: 11
-  color: pointer.containsMouse && clickable ? Tokens.neutral900 : "transparent"
+  color: "transparent"
 
-  Behavior on color {
-    ColorAnimation {
-      duration: 150
-    }
+  GlassSelector {
+    shown: pointer.containsMouse && frame.clickable
+    radius: frame.radius
   }
 
   Row {

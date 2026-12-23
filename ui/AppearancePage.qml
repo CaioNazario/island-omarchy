@@ -14,7 +14,8 @@ RowLayout {
 
   required property var bar
   readonly property var look: Tokens.look
-  readonly property bool solid: look.background && look.fill === "solid"
+  readonly property bool glass: look.background && look.fill === "glass"
+  readonly property bool solid: look.background && look.fill !== "gradient"
   readonly property bool gradient: look.background && look.fill === "gradient"
   // A paleta Tema primeiro, com as cores que ela tem agora.
   readonly property var palettes: [{
@@ -114,8 +115,8 @@ RowLayout {
         Layout.fillWidth: true
         visible: page.look.background
         label: I18n.tr("Fill")
-        hint: I18n.tr("One color, or colors that blend, like the Zen and Arc themes.")
-        options: [{ id: "solid", label: I18n.tr("Solid") }, { id: "gradient", label: I18n.tr("Gradient") }]
+        hint: I18n.tr("One color, colors that blend, or glass that blurs what is behind it.")
+        options: [{ id: "solid", label: I18n.tr("Solid") }, { id: "gradient", label: I18n.tr("Gradient") }, { id: "glass", label: I18n.tr("Glass") }]
         current: page.look.fill
         onChosen: id => page.set("fill", id)
       }
@@ -198,7 +199,7 @@ RowLayout {
         Layout.fillWidth: true
         visible: page.look.background && page.look.color !== "none"
         label: I18n.tr("Theme opacity")
-        hint: I18n.tr("Opaque, or 82% with blur on, as in the design.")
+        hint: I18n.tr("Opaque, 82% with blur on, or the clear tint of glass.")
         on: page.look.opacityFromTheme
         onToggled: on => page.set("opacityFromTheme", on)
       }
@@ -251,9 +252,11 @@ RowLayout {
         hint: I18n.tr("Scales the bar, the island and the panels. Automatic picks by the size of each monitor.")
       }
 
-      RowLayout {
+      GridLayout {
         Layout.fillWidth: true
-        spacing: 6
+        columns: 2
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
           model: [{ id: "auto", label: I18n.tr("Automatic") }, { id: "small", label: I18n.tr("Small") }, { id: "medium", label: I18n.tr("Medium") }, { id: "large", label: I18n.tr("Large") }]
@@ -262,6 +265,7 @@ RowLayout {
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.preferredWidth: 1
             label: modelData.label
             active: Tokens.barSize === modelData.id
             onClicked: page.bar.setBarSize(modelData.id)
@@ -278,7 +282,7 @@ RowLayout {
       ChoiceRow {
         Layout.fillWidth: true
         label: I18n.tr("Style")
-        hint: I18n.tr("Default undoes every tweak. Glass: Aurora with grain.")
+        hint: I18n.tr("Default undoes every tweak. Glass: clear, with light along the edges. Aurora: gradient with grain.")
         options: AppearanceCore.APPEARANCE_PRESETS.map(preset => ({ id: preset.id, label: I18n.tr(preset.name) }))
         current: AppearanceCore.matchingPreset(page.look)
         onChosen: id => page.applyPreset(id)
@@ -295,10 +299,12 @@ RowLayout {
         hint: I18n.tr("Default uses the design's; Theme follows the Hyprland window rounding.")
       }
 
-      // Quatro opções não cabem ao lado do rótulo na meia coluna.
-      RowLayout {
+      // Quatro opções não cabem numa linha só da meia coluna.
+      GridLayout {
         Layout.fillWidth: true
-        spacing: 6
+        columns: 2
+        columnSpacing: 6
+        rowSpacing: 6
 
         Repeater {
           model: [{ id: "default", label: I18n.tr("Default") }, { id: "rounded", label: I18n.tr("Rounded") }, { id: "square", label: I18n.tr("Square") }, { id: "theme", label: I18n.tr("Theme") }]
@@ -307,6 +313,7 @@ RowLayout {
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.preferredWidth: 1
             label: modelData.label
             active: page.look.shape === modelData.id
             onClicked: page.set("shape", modelData.id)
@@ -327,45 +334,10 @@ RowLayout {
       }
     }
 
-    SettingsSection {
+    AppearanceBorder {
       Layout.fillWidth: true
-      title: I18n.tr("Border")
-
-      SwitchRow {
-        Layout.fillWidth: true
-        label: I18n.tr("Border")
-        hint: I18n.tr("Thin outline around the pills and the island.")
-        on: page.look.border
-        onToggled: on => page.set("border", on)
-      }
-
-      SliderRow {
-        Layout.fillWidth: true
-        visible: page.look.border
-        label: I18n.tr("Width")
-        from: 1
-        to: 6
-        unit: "px"
-        value: page.look.borderWidth
-        onMoved: value => page.set("borderWidth", value)
-      }
-
-      SwitchRow {
-        Layout.fillWidth: true
-        visible: page.look.border
-        label: I18n.tr("Automatic opacity")
-        hint: I18n.tr("Subtle as in the design, and stronger when the background nearly fades.")
-        on: page.look.borderOpacityAuto
-        onToggled: on => page.set("borderOpacityAuto", on)
-      }
-
-      SliderRow {
-        Layout.fillWidth: true
-        visible: page.look.border && !page.look.borderOpacityAuto
-        label: I18n.tr("Border opacity")
-        value: page.look.borderOpacity
-        onMoved: value => page.set("borderOpacity", value)
-      }
+      visible: !page.glass
+      onChanged: (key, value) => page.set(key, value)
     }
 
     SettingsSection {
@@ -374,7 +346,7 @@ RowLayout {
 
       SwitchRow {
         Layout.fillWidth: true
-        visible: page.look.background
+        visible: page.look.background && !page.glass
         label: I18n.tr("Blur")
         hint: Tokens.blurAvailable ? I18n.tr("Frosted glass behind the bar. The strength is Hyprland's blur.") : I18n.tr("Hyprland blur is off (decoration:blur:enabled): no effect.")
         on: page.look.blur

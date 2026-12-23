@@ -11,7 +11,7 @@ BarButton {
   required property var battery
   readonly property var display: battery.display
   readonly property color tone: battery.saver ? Tokens.batterySaver : display.tone === "good" ? Tokens.batteryGreen
-    : display.tone === "low" ? Tokens.batteryRed : Tokens.neutral300
+    : display.tone === "low" ? Tokens.batteryRed : Tokens.barIcon
 
   visible: battery.available
   horizontalPadding: 10
@@ -30,7 +30,7 @@ BarButton {
         width: 28
         height: 14
         radius: 3
-        color: Tokens.neutral600
+        color: Tokens.barFaint
         border.width: 1
         border.color: Tokens.batteryInk
 
@@ -70,7 +70,7 @@ BarButton {
         height: 4
         topRightRadius: 1
         bottomRightRadius: 1
-        color: Tokens.neutral600
+        color: Tokens.barFaint
       }
     }
 

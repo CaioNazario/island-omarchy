@@ -10,7 +10,7 @@ WidgetFrame {
 
   property real ring: -1
   property string glyph: ""
-  property color glyphColor: Tokens.neutral300
+  property color glyphColor: Tokens.barIcon
   property string label: ""
   property color labelColor: Tokens.text
   property int labelMaxWidth: 140
@@ -75,7 +75,7 @@ WidgetFrame {
     text: widget.sub
     px: 12
     font.weight: Tokens.weightBody
-    color: Tokens.neutral400
+    color: Tokens.barMuted
   }
 
   // `Waves` de 4 barras 2×13 com gap 2 (design/logic.js `widgetData` `music`).
@@ -96,6 +96,6 @@ WidgetFrame {
     opacity: widget.compact ? 0 : 1
     glyph: widget.endGlyph || "info"
     size: 13
-    color: Tokens.neutral300
+    color: Tokens.barIcon
   }
 }

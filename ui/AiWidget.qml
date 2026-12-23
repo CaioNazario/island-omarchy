@@ -24,14 +24,14 @@ WidgetFrame {
       anchors.verticalCenter: parent.verticalCenter
       glyph: "sparkle"
       size: 14
-      color: Tokens.neutral400
+      color: Tokens.barMuted
     }
 
     IslandText {
       anchors.verticalCenter: parent.verticalCenter
       text: I18n.tr("AI")
       px: 12
-      color: Tokens.neutral400
+      color: Tokens.barMuted
     }
   }
 
@@ -52,7 +52,7 @@ WidgetFrame {
         anchors.verticalCenter: parent.verticalCenter
         glyph: provider.modelData.glyph
         size: 13
-        color: Tokens.neutral300
+        color: Tokens.barIcon
       }
 
       Rectangle {

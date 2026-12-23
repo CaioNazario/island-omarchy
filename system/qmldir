@@ -18,6 +18,7 @@ NotificationFeed 1.0 NotificationFeed.qml
 NotificationRouter 1.0 NotificationRouter.qml
 NotificationTakeover 1.0 NotificationTakeover.qml
 OmarchyThemeColors 1.0 OmarchyThemeColors.qml
+OutsideClickSource 1.0 OutsideClickSource.qml
 PomodoroSource 1.0 PomodoroSource.qml
 PrivateDir 1.0 PrivateDir.qml
 QmlScheduler 1.0 QmlScheduler.qml

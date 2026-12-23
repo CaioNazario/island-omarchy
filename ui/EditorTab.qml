@@ -4,7 +4,7 @@ import QtQuick
 
 // Aba do cabeçalho do editor (specs/17-editor-ambientes.md "Abas"), no estilo
 // das abas de ambiente: 30px, raio 15, padding 0 14px, 13px. Ativa
-// `accent-900` com anel `accent-700` e texto `accent-100`; inativa
+// no seletor de vidro (spec 19), texto `accent-100`; inativa
 // `neutral-900`, texto `neutral-300`, hover `neutral-800`.
 Rectangle {
   id: tab
@@ -17,9 +17,13 @@ Rectangle {
   implicitWidth: caption.implicitWidth + 28
   implicitHeight: 30
   radius: 15
-  color: active ? Tokens.accent900 : pointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
-  border.width: active ? 1 : 0
-  border.color: Tokens.accent700
+  color: active ? "transparent" : pointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
+
+  GlassSelector {
+    shown: tab.active
+    accented: true
+    radius: tab.radius
+  }
 
   IslandText {
     id: caption

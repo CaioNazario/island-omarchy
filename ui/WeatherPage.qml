@@ -80,7 +80,7 @@ SettingsSection {
       clip: true
       // Espera uma pausa na digitação para não consultar a cada tecla.
       onTextEdited: debounce.restart()
-      Keys.onEscapePressed: page.bar.closeEditor()
+      Keys.onEscapePressed: page.bar.closeAll()
 
       IslandText {
         visible: field.text === ""
@@ -126,7 +126,12 @@ SettingsSection {
       width: ListView.view.width
       height: 28
       radius: 8
-      color: pointer.containsMouse ? Tokens.neutral800 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: pointer.containsMouse
+        radius: row.radius
+      }
 
       IslandText {
         anchors.fill: parent

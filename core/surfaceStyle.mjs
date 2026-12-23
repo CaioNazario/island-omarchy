@@ -3,7 +3,7 @@
 // automática, a cor "Nenhuma" e o fundo atrás dos textos seguem o omadock (MIT,
 // thepathless, `Dock.qml` `rimAlpha`/`iconBackdropColor` @ 16492e5); o resto
 // reproduz o design quando as opções estão no padrão.
-import { contrastRatio, mix, parseHex, toHex } from './color.mjs';
+import { contrastRatio, fromHsl, hslOf, isLight, mix, parseHex, toHex } from './color.mjs';
 // `bg` 82% das pílulas no design, pensado para ficar sobre o blur.
 const TRANSLUCENT_THEME = 0.82;
 const NONE_ALPHA = 0.25;
@@ -11,6 +11,19 @@ const NONE_ALPHA = 0.25;
 const DESIGN_RIM = 0.05;
 const STRONG_RIM = 0.48;
 const WEAK_FILL = 0.25;
+// Vidro com os valores do Liquid Glass do omadock: a película da dock,
+// `opacity × (0.12 + 0.52 × glassTint)`, e a dos popups dela, `0.54 + 0.26 ×
+// glassTint` (`DockStyleLogic.surfaceBody` e `popupSurface`), com opacidade
+// 0.77 e tinta 0.34. A ilha aberta tem texto corrido: usa a dos popups.
+// A da dock daria 0.23, mas a barra tem texto pequeno: sobre um wallpaper claro
+// ele ficava abaixo do contraste mínimo.
+const GLASS_TINT = 0.45;
+const GLASS_TINT_EXPANDED = 0.63;
+/** Vidro escuro com a força da dock; o seletor (`GlassSelector`) usa sempre este. */
+export const LIQUID_GLASS = { strength: 0.9, refraction: 0.72, light: false };
+// Preto puro apaga o vidro: o omadock troca por este azul-escuro.
+const GLASS_NEAR_BLACK = 0.04;
+const GLASS_DARK_BASE = '#141822';
 // `--isl-drop` (0.6) sobre o `SOFT_OUT` (0.5) do design.
 const EXPANDED_SHADOW = 1.2;
 // O omadock estima a cor atrás dos ícones com 75% da força do gradiente.
@@ -22,11 +35,14 @@ function withAlphaOf(color, a) {
     return { r: color.r, g: color.g, b: color.b, a };
 }
 function blurOn(input) {
-    return input.look.blur && input.blurAvailable && input.look.background;
+    const wanted = input.look.blur || input.look.fill === 'glass';
+    return wanted && input.blurAvailable && input.look.background;
 }
-function fillOpacity(look, blur) {
+function fillOpacity(look, blur, expanded) {
     if (!look.opacityFromTheme)
         return look.opacity;
+    if (blur && look.fill === 'glass')
+        return expanded ? GLASS_TINT_EXPANDED : GLASS_TINT;
     return blur ? TRANSLUCENT_THEME : 1;
 }
 /** Cor do fundo com a opacidade; "Nenhuma" é preto 25% fixo. */
@@ -34,7 +50,18 @@ function fillColor(look, base, opacity) {
     if (look.color === 'none')
         return { r: 0, g: 0, b: 0, a: NONE_ALPHA };
     const rgb = parseHex(look.color === 'theme' ? base : look.color);
-    return withAlphaOf(rgb, look.background ? opacity : 0);
+    const nearBlack = Math.max(rgb.r, rgb.g, rgb.b) < GLASS_NEAR_BLACK;
+    const body = look.fill === 'glass' && nearBlack ? parseHex(GLASS_DARK_BASE) : rgb;
+    return withAlphaOf(body, look.background ? opacity : 0);
+}
+function glassOf(look, fill) {
+    if (look.fill !== 'glass' || !look.background)
+        return null;
+    return {
+        strength: LIQUID_GLASS.strength,
+        refraction: LIQUID_GLASS.refraction,
+        light: isLight(fill),
+    };
 }
 function rimAlpha(look, opacity) {
     if (!look.borderOpacityAuto)
@@ -69,12 +96,40 @@ export function cappedStrength(strength, colors, base, inks) {
         t = round2(t - 0.01);
     return Math.max(0, t);
 }
+/**
+ * Cor de uma paleta em faixas: cada uma cobre um trecho inteiro da superfície,
+ * então vale por si, e não a média. A luminosidade desce, com o matiz e a
+ * saturação intactos, até cada tinta ter o contraste mínimo sobre ela, com a
+ * mesma folga (`BACKDROP_SHARE`) das paletas de 3 cores.
+ */
+export function readableStop(color, strength, base, inks) {
+    const backdropBase = withAlphaOf(parseHex(base), 1);
+    const hsl = hslOf(parseHex(color));
+    let light = 1;
+    const stop = () => fromHsl(Object.assign(Object.assign({}, hsl), { l: hsl.l * light }));
+    const readable = () => {
+        const backdrop = mix(backdropBase, stop(), strength * BACKDROP_SHARE);
+        return inks.every((ink) => contrastRatio(parseHex(ink.color), backdrop) >= ink.min);
+    };
+    while (light > 0 && !readable())
+        light = round2(light - 0.01);
+    return toHex(stop());
+}
 function gradientOf(input, fill) {
     const look = input.look;
     if (look.fill !== 'gradient' || !look.background)
         return null;
-    const strength = cappedStrength(look.gradientStrength, input.gradientColors, input.base, input.inks);
-    return { base: toHex(fill), colors: input.gradientColors, strength };
+    const { base, inks, gradientColors } = input;
+    const strength = look.gradientStrength;
+    if (gradientColors.length > 3) {
+        const colors = gradientColors.map((color) => readableStop(color, strength, base, inks));
+        return { base: toHex(fill), colors, strength };
+    }
+    return {
+        base: toHex(fill),
+        colors: gradientColors,
+        strength: cappedStrength(strength, gradientColors, base, inks),
+    };
 }
 function shadowOf(look) {
     return look.shadow && look.background ? look.shadowStrength : 0;
@@ -82,16 +137,21 @@ function shadowOf(look) {
 export function surfaceStyle(input) {
     const look = input.look;
     const blur = blurOn(input);
-    const opacity = fillOpacity(look, blur);
+    const opacity = fillOpacity(look, blur, false);
     const fill = fillColor(look, input.base, opacity);
+    const fillExpanded = fillColor(look, input.base, fillOpacity(look, blur, true));
     const gradient = gradientOf(input, fill);
+    const glass = glassOf(look, fill);
     const shadow = shadowOf(look);
     return {
         visible: look.background,
         fill: toHex(gradient ? withAlphaOf(fill, 0) : fill),
-        finish: look.background && look.color !== 'none',
+        fillExpanded: toHex(gradient ? withAlphaOf(fill, 0) : fillExpanded),
+        // No vidro, o brilho da borda faz o papel do acabamento e do anel.
+        finish: look.background && look.color !== 'none' && !glass,
         gradient,
-        borderWidth: look.border ? look.borderWidth : 0,
+        glass,
+        borderWidth: look.border && !glass ? look.borderWidth : 0,
         borderColor: toHex({ r: 1, g: 1, b: 1, a: rimAlpha(look, opacity) }),
         shadow,
         shadowExpanded: round2(Math.min(1, shadow * EXPANDED_SHADOW)),

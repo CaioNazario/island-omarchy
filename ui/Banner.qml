@@ -49,7 +49,14 @@ Item {
   Rectangle {
     anchors.fill: parent
     radius: banner.surfaceRadius
-    color: banner.style.fill
+    color: "transparent"
+
+    Rectangle {
+      anchors.fill: parent
+      anchors.margins: Tokens.glassInset
+      radius: Math.max(0, banner.surfaceRadius - Tokens.glassInset)
+      color: banner.style.fillExpanded
+    }
 
     Loader {
       anchors.fill: parent
@@ -63,11 +70,12 @@ Item {
 
     Loader {
       anchors.fill: parent
+      anchors.margins: Tokens.glassInset
       active: banner.style.grain > 0
 
       sourceComponent: SurfaceGrain {
         strength: banner.style.grain
-        cornerRadius: banner.surfaceRadius
+        cornerRadius: Math.max(0, banner.surfaceRadius - Tokens.glassInset)
       }
     }
 
@@ -80,6 +88,17 @@ Item {
       color: "transparent"
       border.width: banner.style.borderWidth
       border.color: Tokens.look.borderOpacityAuto ? Tokens.neutral800 : banner.style.borderColor
+    }
+
+    Loader {
+      anchors.fill: parent
+      active: banner.style.glass !== null
+
+      sourceComponent: GlassLayer {
+        glass: banner.style.glass
+        radius: banner.surfaceRadius
+        interactive: true
+      }
     }
 
     MouseArea {

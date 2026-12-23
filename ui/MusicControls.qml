@@ -28,8 +28,13 @@ Row {
     width: height
     radius: height / 2
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-    color: pointer.containsMouse && enabledControl ? Tokens.neutral900 : "transparent"
+    color: "transparent"
     opacity: enabledControl ? 1 : 0.4
+
+    GlassSelector {
+      shown: pointer.containsMouse && control.enabledControl
+      radius: control.radius
+    }
 
     PhIcon {
       anchors.centerIn: parent

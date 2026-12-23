@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 // Paleta de gradiente na aba Aparência (specs/19-aparencia.md), como no
-// omadock: faixa 64×30 com as 3 cores em 0/50/100% e o nome embaixo.
+// omadock: faixa 64×30 com as cores em passos iguais e o nome embaixo.
 // Escolhida: anel de 2px `accent` e nome `accent`; as outras, anel `neutral-700`.
 Item {
   id: tile
@@ -13,6 +13,11 @@ Item {
   property bool chosen: false
 
   signal clicked
+
+  // 3 ou 5 cores: com 3, as paradas que sobram repetem a última.
+  function stopAt(index) {
+    return Math.min(index, colors.length - 1);
+  }
 
   implicitWidth: 64
   implicitHeight: 30 + 4 + caption.implicitHeight
@@ -29,16 +34,24 @@ Item {
       orientation: Gradient.Horizontal
 
       GradientStop {
-        position: 0
-        color: tile.colors[0]
+        position: tile.stopAt(0) / (tile.colors.length - 1)
+        color: tile.colors[tile.stopAt(0)]
       }
       GradientStop {
-        position: 0.5
-        color: tile.colors[1]
+        position: tile.stopAt(1) / (tile.colors.length - 1)
+        color: tile.colors[tile.stopAt(1)]
       }
       GradientStop {
-        position: 1
-        color: tile.colors[2]
+        position: tile.stopAt(2) / (tile.colors.length - 1)
+        color: tile.colors[tile.stopAt(2)]
+      }
+      GradientStop {
+        position: tile.stopAt(3) / (tile.colors.length - 1)
+        color: tile.colors[tile.stopAt(3)]
+      }
+      GradientStop {
+        position: tile.stopAt(4) / (tile.colors.length - 1)
+        color: tile.colors[tile.stopAt(4)]
       }
     }
   }

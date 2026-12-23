@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell.Widgets
 
 // Acabamento do design v5 (specs/01-design-tokens.md "Superfícies") das
 // pílulas e da ilha: brilho de cima para baixo, halo do acento embaixo,
@@ -21,7 +20,8 @@ Item {
   // pelo core.
   readonly property var style: island ? Tokens.islandStyle : Tokens.pillStyle
   // No gradiente o fundo é a base do shader, e não o retângulo.
-  readonly property color paint: style.gradient ? style.gradient.base : style.fill
+  readonly property color paint: style.gradient ? style.gradient.base : fill
+  readonly property color fill: expanded ? style.fillExpanded : style.fill
   readonly property bool opaqueFill: paint.a >= 1
 
   SurfaceShadow {
@@ -32,30 +32,30 @@ Item {
     expandedStrength: soft.style.shadowExpanded
   }
 
-  // `inset 0 1px 0 rgba(255,255,255,.07)`: o fundo deixa 1px do brilho à
-  // mostra no topo, acompanhando o raio. Com fundo translúcido o branco
-  // apareceria por trás dele inteiro: o brilho só fica sobre fundo opaco.
-  ClippingRectangle {
+  RoundClip {
     anchors.fill: parent
-    radius: soft.radius
-    color: soft.style.finish && soft.opaqueFill ? Qt.rgba(1, 1, 1, 0.07) : "transparent"
+    anchors.margins: Tokens.glassInset
+    radius: Math.max(0, soft.radius - Tokens.glassInset)
 
     Rectangle {
-      id: fillRect
-
       anchors.fill: parent
-      anchors.topMargin: soft.opaqueFill ? 1 : 0
-      radius: soft.radius
-      color: soft.style.fill
+      color: soft.fill
+
+      // A película do vidro fica mais densa quando a ilha abre.
+      Behavior on color {
+        enabled: soft.style.glass !== null
+        ColorAnimation {
+          duration: Tokens.chromeMs
+        }
+      }
     }
 
     Loader {
-      anchors.fill: fillRect
+      anchors.fill: parent
       active: soft.style.gradient !== null
 
       sourceComponent: SurfaceGradient {
         gradient: soft.style.gradient
-        cornerRadius: soft.radius
       }
     }
 
@@ -65,8 +65,16 @@ Item {
 
       sourceComponent: SurfaceGrain {
         strength: soft.style.grain
-        cornerRadius: soft.radius
       }
+    }
+
+    // `inset 0 1px 0 rgba(255,255,255,.07)`, por cima do fundo.
+    Rectangle {
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 1
+      visible: soft.style.finish && soft.opaqueFill
+      color: Qt.rgba(1, 1, 1, 0.07)
     }
 
     SurfaceHalo {
@@ -91,5 +99,16 @@ Item {
     color: "transparent"
     border.width: soft.style.borderWidth
     border.color: soft.style.borderColor
+  }
+
+  Loader {
+    anchors.fill: parent
+    active: soft.style.glass !== null
+
+    sourceComponent: GlassLayer {
+      glass: soft.style.glass
+      radius: soft.radius
+      interactive: true
+    }
   }
 }

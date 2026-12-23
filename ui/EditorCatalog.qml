@@ -6,7 +6,7 @@ import "../core/environments.mjs" as EnvironmentsCore
 import "../core/environmentEditor.mjs" as EditorCore
 
 // Linha 4 do editor (specs/17 "Linha 4: catálogo"): cabeçalho com "N em uso"
-// e o seletor da pílula-alvo; grade de 4 colunas com um cartão por widget
+// e o seletor da pílula-alvo; grade de 2 colunas com um cartão por widget
 // (`CatalogCard`), e outra com os widgets de outros plugins.
 ColumnLayout {
   id: catalog
@@ -14,6 +14,7 @@ ColumnLayout {
   required property var bar
   property var dragProxy: null
   readonly property var env: bar.environment
+  readonly property int columns: 2
 
   spacing: 10
 
@@ -50,7 +51,7 @@ ColumnLayout {
       text: I18n.tr("Add to")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral400
+      color: Tokens.neutral300
     }
 
     SegmentedSwitch {
@@ -62,7 +63,7 @@ ColumnLayout {
 
   GridLayout {
     Layout.fillWidth: true
-    columns: 4
+    columns: catalog.columns
     columnSpacing: 6
     rowSpacing: 6
 
@@ -90,24 +91,28 @@ ColumnLayout {
   GridLayout {
     Layout.fillWidth: true
     visible: catalog.bar.pluginWidgets.catalog.length > 0
-    columns: 4
+    columns: catalog.columns
     columnSpacing: 6
     rowSpacing: 6
 
     Repeater {
       model: catalog.bar.pluginWidgets.catalog
 
-      // Largura de uma coluna da grade de cima: com menos de 4 cartões, o
-      // `fillWidth` esticaria um só pela linha inteira.
       CatalogCard {
         required property var modelData
 
-        Layout.fillWidth: false
-        Layout.preferredWidth: (catalog.width - 3 * 6) / 4
         bar: catalog.bar
         widgetId: modelData.id
         dragProxy: catalog.dragProxy
       }
+    }
+
+    // Um cartão sozinho fica numa coluna só. A largura dele não pode sair de
+    // `catalog.width`: vira a largura mínima da página, que não encolhe mais.
+    Item {
+      Layout.fillWidth: true
+      Layout.preferredWidth: 1
+      visible: catalog.bar.pluginWidgets.catalog.length === 1
     }
   }
 }

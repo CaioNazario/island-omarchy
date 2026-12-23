@@ -17,7 +17,12 @@ Rectangle {
   implicitWidth: row.implicitWidth + 16
   implicitHeight: 22
   radius: 11
-  color: pointer.containsMouse || bar.editorOpen ? Tokens.neutral900 : "transparent"
+  color: "transparent"
+
+  GlassSelector {
+    shown: pointer.containsMouse || button.bar.editorOpen
+    radius: button.radius
+  }
 
   MouseArea {
     id: pointer

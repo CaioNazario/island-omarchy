@@ -25,7 +25,12 @@ Rectangle {
 
   implicitHeight: 42
   radius: 12
-  color: hover.hovered ? Tokens.neutral900 : "transparent"
+  color: "transparent"
+
+  GlassSelector {
+    shown: hover.hovered
+    radius: row.radius
+  }
 
   HoverHandler {
     id: hover

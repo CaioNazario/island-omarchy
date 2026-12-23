@@ -1,4 +1,4 @@
--- Atalhos e gestos da Island (specs 03, 04 e 15). O install.sh copia este
+-- Atalhos, gestos e regra de blur da Island (specs 03, 04, 15 e 19). O install.sh copia este
 -- arquivo para ~/.config/hypr/island.lua e liga com `require("hypr.island")`
 -- no fim do hyprland.lua; a próxima instalação sobrescreve. Ajustes pessoais
 -- vão em ~/.config/hypr/bindings.lua ou input.lua, não aqui.
@@ -8,15 +8,20 @@ hl.unbind("SUPER + S")
 o.bind("SUPER + S", "Island: controles", "omarchy-shell island toggleQuick")
 
 -- A máscara da Island cobre só as superfícies: capturar a tela inteira
--- bloqueia a rolagem das janelas. `event` publica no socket do Hyprland sem
--- subprocesso; `non_consuming` preserva o clique original (Hyprland 0.57.2,
--- LuaBindingsToplevel.cpp e LuaBindingsDispatchers.cpp).
+-- bloqueia a rolagem das janelas. `non_consuming` preserva o clique original
+-- (Hyprland 0.57.2, LuaBindingsToplevel.cpp). O evento sai no socket que toda a
+-- sessão lê: só enquanto há algo da Island aberto (ela liga e desliga a
+-- variável), e sem a posição do clique.
+_G.island_watch_clicks = false
 for _, button in ipairs({ 272, 273, 274 }) do
   hl.bind("mouse:" .. button, function()
-    local pos = hl.get_cursor_pos()
-    hl.dispatch(hl.dsp.event(string.format("island-pointer-press,%.3f,%.3f", pos.x, pos.y)))
+    if _G.island_watch_clicks then hl.dispatch(hl.dsp.event("island-pointer-press")) end
   end, { non_consuming = true, ignore_mods = true, description = "Island: clique fora" })
 end
+
+-- Vidro (spec 19): o blur da Island usa só o wallpaper. Sem o `xray`, a sombra da
+-- janela logo abaixo entrava no blur e a barra ficava com um esfumaçado escuro.
+hl.layer_rule({ match = { namespace = "^island$" }, xray = true })
 
 -- `Super+Ctrl+Alt+←/→` não tem bind padrão no Omarchy (spec 15).
 o.bind("SUPER + CTRL + ALT + RIGHT", "Island: próximo ambiente", "omarchy-shell island nextEnvironment")

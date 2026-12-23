@@ -67,7 +67,12 @@ Row {
       implicitWidth: controls.navSize
       implicitHeight: controls.navSize
       radius: width / 2
-      color: navArea.containsMouse ? Tokens.neutral900 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: navArea.containsMouse
+        radius: nav.radius
+      }
 
       PhIcon {
         anchors.centerIn: parent

@@ -29,7 +29,7 @@ Row {
       width: current ? 12 : 4
       height: 4
       radius: 2
-      color: current ? Tokens.accent : Tokens.neutral700
+      color: current ? Tokens.accent : Tokens.barDot
 
       Behavior on width {
         NumberAnimation {

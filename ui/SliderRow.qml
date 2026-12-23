@@ -14,9 +14,13 @@ SettingRow {
   property real to: 1
   property string unit: "%"
 
+  // A dica não cabe ao lado do slider na meia coluna.
+  stacked: hint !== ""
+
   signal moved(real value)
 
   IslandSlider {
+    Layout.fillWidth: row.stacked
     Layout.preferredWidth: 150
     value: Math.round((row.value - row.from) / (row.to - row.from) * 100)
     onMoved: position => row.moved(row.from + position / 100 * (row.to - row.from))

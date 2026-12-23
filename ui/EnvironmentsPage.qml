@@ -19,8 +19,8 @@ ColumnLayout {
 
   spacing: 14
 
-  // Linha 1: ambientes.
-  RowLayout {
+  // Linha 1: ambientes; seis nomes longos quebram em outra linha.
+  Flow {
     Layout.fillWidth: true
     spacing: 6
 
@@ -37,9 +37,13 @@ ColumnLayout {
         implicitWidth: tabRow.implicitWidth + 24
         implicitHeight: 30
         radius: 15
-        color: active ? Tokens.accent900 : tabPointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
-        border.width: active ? 1 : 0
-        border.color: Tokens.accent700
+        color: active ? "transparent" : tabPointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
+
+        GlassSelector {
+          shown: tab.active
+          accented: true
+          radius: tab.radius
+        }
 
         Row {
           id: tabRow
@@ -79,9 +83,14 @@ ColumnLayout {
       implicitWidth: 30
       implicitHeight: 30
       radius: 15
-      color: newPointer.containsMouse ? Tokens.neutral900 : "transparent"
-      border.width: 1
+      color: "transparent"
+      border.width: newPointer.containsMouse ? 0 : 1
       border.color: Tokens.neutral800
+
+      GlassSelector {
+        shown: newPointer.containsMouse
+        radius: 15
+      }
 
       PhIcon {
         anchors.centerIn: parent
@@ -101,14 +110,13 @@ ColumnLayout {
     }
   }
 
-  // Linha 2: nome, ícone e excluir.
+  // Linha 2: nome e excluir; ícones embaixo.
   RowLayout {
     Layout.fillWidth: true
     spacing: 6
 
     Rectangle {
-      Layout.rightMargin: 8
-      implicitWidth: 240
+      Layout.fillWidth: true
       implicitHeight: 34
       radius: 10
       color: Tokens.neutral900
@@ -139,7 +147,7 @@ ColumnLayout {
           text: page.env.name
           // Grava enquanto digita (spec 17).
           onTextEdited: page.bar.editorRename(text)
-          Keys.onEscapePressed: page.bar.closeEditor()
+          Keys.onEscapePressed: page.bar.closeAll()
 
           IslandText {
             visible: nameField.text === ""
@@ -152,50 +160,18 @@ ColumnLayout {
       }
     }
 
-    Repeater {
-      model: EnvironmentsCore.ENV_ICONS
-
-      Rectangle {
-        id: iconChoice
-
-        required property string modelData
-        readonly property bool chosen: page.env.icon === modelData
-
-        implicitWidth: 32
-        implicitHeight: 32
-        radius: 10
-        color: chosen ? Tokens.accent900 : iconPointer.containsMouse ? Tokens.neutral900 : "transparent"
-        border.width: chosen ? 1 : 0
-        border.color: Tokens.accent700
-
-        PhIcon {
-          anchors.centerIn: parent
-          glyph: iconChoice.modelData
-          color: iconChoice.chosen ? Tokens.accent200 : Tokens.neutral400
-        }
-
-        MouseArea {
-          id: iconPointer
-
-          anchors.fill: parent
-          hoverEnabled: true
-          cursorShape: Qt.PointingHandCursor
-          onClicked: page.bar.editorSetIcon(iconChoice.modelData)
-        }
-      }
-    }
-
-    Item {
-      Layout.fillWidth: true
-    }
-
     // Some no Padrão; exclui na hora, sem confirmação.
     Rectangle {
       visible: page.index > 0
       implicitWidth: deleteRow.implicitWidth + 20
       implicitHeight: 30
       radius: 9
-      color: deletePointer.containsMouse ? Tokens.neutral900 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: deletePointer.containsMouse
+        radius: 9
+      }
 
       Row {
         id: deleteRow
@@ -230,6 +206,48 @@ ColumnLayout {
     }
   }
 
+  // Linha própria: com o "Excluir ambiente" não cabe nos 660px da ilha.
+  RowLayout {
+    spacing: 6
+
+    Repeater {
+      model: EnvironmentsCore.ENV_ICONS
+
+      Rectangle {
+        id: iconChoice
+
+        required property string modelData
+        readonly property bool chosen: page.env.icon === modelData
+
+        implicitWidth: 32
+        implicitHeight: 32
+        radius: 10
+        color: "transparent"
+
+        GlassSelector {
+          shown: iconChoice.chosen || iconPointer.containsMouse
+          accented: iconChoice.chosen
+          radius: iconChoice.radius
+        }
+
+        PhIcon {
+          anchors.centerIn: parent
+          glyph: iconChoice.modelData
+          color: iconChoice.chosen ? Tokens.accent200 : Tokens.neutral300
+        }
+
+        MouseArea {
+          id: iconPointer
+
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked: page.bar.editorSetIcon(iconChoice.modelData)
+        }
+      }
+    }
+  }
+
   EditorSelection {
     Layout.fillWidth: true
     bar: page.bar
@@ -248,7 +266,7 @@ ColumnLayout {
     PhIcon {
       glyph: "hand-swipe-left"
       size: 15
-      color: Tokens.neutral500
+      color: Tokens.neutral300
     }
 
     IslandText {
@@ -256,8 +274,8 @@ ColumnLayout {
       text: I18n.tr("Swipe with two fingers on the bar to switch environments. On the keyboard: Super+Ctrl+Alt+← / Super+Ctrl+Alt+→.")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral500
-      elide: Text.ElideRight
+      color: Tokens.neutral300
+      wrapMode: Text.WordWrap
     }
 
     // Idioma da interface (specs/13 "Idioma"): vale para a Island inteira.
@@ -267,7 +285,7 @@ ColumnLayout {
       text: I18n.tr("Language")
       px: 11.5
       font.weight: Tokens.weightBody
-      color: Tokens.neutral400
+      color: Tokens.neutral300
     }
 
     SegmentedSwitch {

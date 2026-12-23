@@ -216,7 +216,7 @@ Item {
     }
   }
 
-  // Edição (spec 17): anel 1px `neutral-800` (selecionado `accent-900` + anel
+  // Edição (spec 17): anel 1px `neutral-800` (selecionado: seletor de vidro + anel
   // `accent`) e cursor de arrastar; clique seleciona em vez de executar.
   EditorDragArea {
     id: editArea
@@ -232,10 +232,16 @@ Item {
       slot.bar.editorTarget = slot.side;
     }
 
+    GlassSelector {
+      shown: editArea.selected
+      accented: true
+      radius: 11
+    }
+
     Rectangle {
       anchors.fill: parent
       radius: 11
-      color: editArea.selected ? Qt.alpha(Tokens.accent900, 0.55) : "transparent"
+      color: "transparent"
       border.width: 1
       border.color: editArea.selected ? Tokens.accent : Tokens.neutral800
     }
