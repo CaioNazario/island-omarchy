@@ -42,7 +42,7 @@ O coletor do Omarchy filtra as sessões que atribui ao Codex. Sessões com um pr
 
 O antigo botão da pílula esquerda virou o widget `ai` (spec 16). No ambiente Padrão ele fica na pílula esquerda.
 
-- Moldura e padding do widget (spec 16: 24px, padding 0 9px, hover `neutral-900`); gap 12px entre provedores. O fundo `neutral-900` com `ai` aberto do design antigo saiu.
+- Moldura e padding do widget (spec 16: 24px, padding 0 9px, hover de vidro (spec 19 "Seletor")); gap 12px entre provedores. O fundo `neutral-900` com `ai` aberto do design antigo saiu.
 - Por provedor com limites no registro (gap 6px): ícone 13px `neutral-300` · mini barra 26×4 raio 2 (`neutral-800` + preenchimento da **sessão**, transição 600ms) · `62%` 11.5px/500 alinhado à direita, largura mínima 3.2ch.
 - Nenhum provedor com limites (sem login no CLI, sem registro ou desligado nas preferências): `ph ph-sparkle` 14px + "IA" `neutral-400`.
 - Clique abre/fecha `ai`.
@@ -50,7 +50,7 @@ O antigo botão da pílula esquerda virou o widget `ai` (spec 16). No ambiente P
 ## Modo `ai` (480 × `aiPanelHeight`)
 
 - Padding 12px 14px, gap 6px. Cabeçalho 26px: `ph ph-sparkle` 14px `neutral-300`, "Uso de IA" 13px/500, resumo 11px `neutral-500` à direita ("2 conectados" / "1 conectado").
-- **Abas** (design v5, só com mais de um provedor ligado): 30px, gap 6, uma por provedor com ícone 13px + nome 12px (ativa `accent-900` com anel `accent-700`). Clicar escolhe o provedor do cartão; sem escolha, o primeiro. A escolha vive na fonte e se perde no hot-reload.
+- **Abas** (design v5, só com mais de um provedor ligado): 30px, gap 6, uma por provedor com ícone 13px + nome 12px (ativa seletor de vidro (spec 19 "Seletor")). Clicar escolhe o provedor do cartão; sem escolha, o primeiro. A escolha vive na fonte e se perde no hot-reload.
 - **Um cartão**, do provedor escolhido: padding 10px 10px 12px, raio 14, `neutral-900`.
   - Topo (margin-bottom 10px, gap 10px): bloco 28×28 raio 8 `accent-900` com ícone 16px `accent-300` · nome 13px/500 · chip do plano (10.5px, padding 1 7, raio 8, anel `neutral-700`, texto `neutral-300`).
   - Duas colunas (gap 14px): "Sessão · 5h" e "Semanal" (11px `neutral-400`) com o % à direita (500, cor da tabela) · barra 4px · "Reinicia {quando}" 10.5px `neutral-500` (margin-top 5px).

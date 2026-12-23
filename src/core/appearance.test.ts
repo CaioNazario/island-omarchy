@@ -102,12 +102,16 @@ describe('sanitizeAppearance', () => {
 
 describe('presets', () => {
   it('Padrão e Vidro', () => {
-    expect(APPEARANCE_PRESETS.map((preset) => preset.name)).toEqual(['Default', 'Glass']);
+    expect(APPEARANCE_PRESETS.map((preset) => preset.name)).toEqual(['Default', 'Glass', 'Aurora']);
   });
 
-  it('Padrão é o padrão; Vidro é o Glass do omadock', () => {
+  it('Padrão é o padrão; Vidro só troca o preenchimento', () => {
     expect(appearancePreset('default')).toEqual(DEFAULT_APPEARANCE);
-    expect(appearancePreset('glass')).toEqual({
+    expect(appearancePreset('glass')).toEqual({ ...DEFAULT_APPEARANCE, fill: 'glass' });
+  });
+
+  it('Aurora é o Glass antigo do omadock: gradiente com grão', () => {
+    expect(appearancePreset('aurora')).toEqual({
       ...DEFAULT_APPEARANCE,
       fill: 'gradient',
       gradient: 'aurora',

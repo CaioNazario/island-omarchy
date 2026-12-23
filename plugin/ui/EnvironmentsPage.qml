@@ -37,9 +37,13 @@ ColumnLayout {
         implicitWidth: tabRow.implicitWidth + 24
         implicitHeight: 30
         radius: 15
-        color: active ? Tokens.accent900 : tabPointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
-        border.width: active ? 1 : 0
-        border.color: Tokens.accent700
+        color: active ? "transparent" : tabPointer.containsMouse ? Tokens.neutral800 : Tokens.neutral900
+
+        GlassSelector {
+          shown: tab.active
+          accented: true
+          radius: tab.radius
+        }
 
         Row {
           id: tabRow
@@ -79,9 +83,14 @@ ColumnLayout {
       implicitWidth: 30
       implicitHeight: 30
       radius: 15
-      color: newPointer.containsMouse ? Tokens.neutral900 : "transparent"
-      border.width: 1
+      color: "transparent"
+      border.width: newPointer.containsMouse ? 0 : 1
       border.color: Tokens.neutral800
+
+      GlassSelector {
+        shown: newPointer.containsMouse
+        radius: 15
+      }
 
       PhIcon {
         anchors.centerIn: parent
@@ -157,7 +166,12 @@ ColumnLayout {
       implicitWidth: deleteRow.implicitWidth + 20
       implicitHeight: 30
       radius: 9
-      color: deletePointer.containsMouse ? Tokens.neutral900 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: deletePointer.containsMouse
+        radius: 9
+      }
 
       Row {
         id: deleteRow
@@ -208,9 +222,13 @@ ColumnLayout {
         implicitWidth: 32
         implicitHeight: 32
         radius: 10
-        color: chosen ? Tokens.accent900 : iconPointer.containsMouse ? Tokens.neutral900 : "transparent"
-        border.width: chosen ? 1 : 0
-        border.color: Tokens.accent700
+        color: "transparent"
+
+        GlassSelector {
+          shown: iconChoice.chosen || iconPointer.containsMouse
+          accented: iconChoice.chosen
+          radius: iconChoice.radius
+        }
 
         PhIcon {
           anchors.centerIn: parent

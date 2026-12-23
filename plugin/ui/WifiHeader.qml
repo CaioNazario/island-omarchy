@@ -67,7 +67,7 @@ RowLayout {
     onClicked: header.wifi.setRadio(!header.wifi.radioOn)
   }
 
-  // 30×30 redondo; ativo `accent-900`/`accent-200`, hover `neutral-800`.
+  // 30×30 redondo; ativo e hover com o seletor de vidro (spec 19).
   component ViewButton: Rectangle {
     id: button
 
@@ -78,7 +78,13 @@ RowLayout {
     implicitWidth: 30
     implicitHeight: 30
     radius: 15
-    color: active ? Tokens.accent900 : pointer.containsMouse ? Tokens.neutral800 : "transparent"
+    color: "transparent"
+
+    GlassSelector {
+      shown: button.active || pointer.containsMouse
+      accented: button.active
+      radius: button.radius
+    }
 
     PhIcon {
       anchors.centerIn: parent

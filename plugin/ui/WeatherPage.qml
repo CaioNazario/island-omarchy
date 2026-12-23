@@ -126,7 +126,12 @@ SettingsSection {
       width: ListView.view.width
       height: 28
       radius: 8
-      color: pointer.containsMouse ? Tokens.neutral800 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: pointer.containsMouse
+        radius: row.radius
+      }
 
       IslandText {
         anchors.fill: parent

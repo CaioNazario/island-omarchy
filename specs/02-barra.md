@@ -23,7 +23,7 @@ Da esquerda para a direita:
 5. Bateria (desenho com o nível dentro, spec 11). Abre `battery`.
 6. Seta `ph ph-caret-down` 12px `neutral-300`. Abre `quick`.
 
-Botões: 30×22, raio 11px, fundo transparente, hover `neutral-900`, gap 2px entre eles.
+Botões: 30×22, raio 11px, fundo transparente, hover de vidro (spec 19 "Seletor"), gap 2px entre eles.
 
 Clicar num gatilho cujo modo já está aberto fecha a ilha (`openFromBar`).
 

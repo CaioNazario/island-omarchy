@@ -119,6 +119,25 @@ QtObject {
   readonly property color pomodoroOnAccent: "#100b05"
   readonly property color pomodoroBreakBase: "#050506"
 
+  // Seletor de vidro (spec 19 "Seletor"): película clara sobre a superfície,
+  // ou do realce quando o item é a escolha.
+  readonly property var selectorGlass: SurfaceCore.LIQUID_GLASS
+  // Recuos do vidro (spec 19 "Vidro"): a película começa sob a linha de luz, e
+  // o blur, depois dela. O compositor recorta o blur sem suavizar: na borda, os
+  // degraus viravam riscos nas pontas das pílulas.
+  readonly property int glassInset: pillStyle.glass ? 1 : 0
+  readonly property int blurInset: pillStyle.glass ? 2 : 0
+  // Tons apagados da barra. No vidro o fundo pode ser claro, e os cinzas do
+  // design somem nele (spec 19 "Vidro").
+  readonly property bool barGlass: pillStyle.glass !== null
+  readonly property color barLabel: barGlass ? neutral100 : neutral500
+  readonly property color barMuted: barGlass ? neutral100 : neutral400
+  readonly property color barIcon: barGlass ? neutral100 : neutral300
+  readonly property color barFaint: barGlass ? Qt.alpha(text, 0.5) : neutral600
+  readonly property color barDot: barGlass ? Qt.alpha(text, 0.5) : neutral700
+  readonly property color selectorFill: Qt.alpha(text, 0.09)
+  readonly property color selectorAccentFill: Qt.alpha(accent, 0.22)
+
   readonly property color volumeThumbGlow: Qt.alpha(accent, 0.60)
   readonly property color btnPrimaryHover: Qt.alpha(accent, 0.12)
   readonly property color btnPrimaryActive: Qt.alpha(accent, 0.22)

@@ -153,12 +153,17 @@ Item {
     implicitHeight: 50
     radius: 12
     // Notificação nova com `stack` aberto: `accent-900` por 2500ms (600ms).
-    color: flashed ? Tokens.accent900 : pointer.containsMouse ? Tokens.neutral900 : "transparent"
+    color: flashed ? Tokens.accent900 : "transparent"
 
     Behavior on color {
       ColorAnimation {
         duration: 600
       }
+    }
+
+    GlassSelector {
+      shown: pointer.containsMouse && !item.flashed
+      radius: item.radius
     }
 
     MouseArea {

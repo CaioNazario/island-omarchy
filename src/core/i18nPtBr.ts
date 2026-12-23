@@ -193,8 +193,8 @@ export const PT_BR: Readonly<Record<string, string>> = {
   Background: 'Fundo',
   'Off leaves only the icons and the text.': 'Desligado, sobram só os ícones e o texto.',
   Fill: 'Preenchimento',
-  'One color, or colors that blend, like the Zen and Arc themes.':
-    'Uma cor, ou cores que se misturam, como nos temas do Zen e do Arc.',
+  'One color, colors that blend, or glass that blurs what is behind it.':
+    'Uma cor, cores que se misturam, ou vidro que borra o que está atrás.',
   Solid: 'Sólido',
   Gradient: 'Gradiente',
   Color: 'Cor',
@@ -207,8 +207,8 @@ export const PT_BR: Readonly<Record<string, string>> = {
   'How much the colors cover the background. Backs off as needed to keep text readable.':
     'Quanto as cores cobrem o fundo. Cede o necessário para os textos continuarem legíveis.',
   'Theme opacity': 'Opacidade do tema',
-  'Opaque, or 82% with blur on, as in the design.':
-    'Opaca, ou 82% com o blur ligado, como no design.',
+  'Opaque, 82% with blur on, or the clear tint of glass.':
+    'Opaca, 82% com o blur ligado, ou a película clara do vidro.',
   Opacity: 'Opacidade',
   Shadow: 'Sombra',
   'Under the pills and the island. No background, no shadow.':
@@ -222,8 +222,8 @@ export const PT_BR: Readonly<Record<string, string>> = {
   Medium: 'Média',
   Large: 'Grande',
   Style: 'Estilo',
-  'Default undoes every tweak. Glass: Aurora with grain.':
-    'Padrão desfaz todos os ajustes. Vidro: Aurora com grão.',
+  'Default undoes every tweak. Glass: clear, with light along the edges. Aurora: gradient with grain.':
+    'Padrão desfaz todos os ajustes. Vidro: transparente, com luz nas bordas. Aurora: gradiente com grão.',
   Shape: 'Forma',
   Corners: 'Cantos',
   "Default uses the design's; Theme follows the Hyprland window rounding.":

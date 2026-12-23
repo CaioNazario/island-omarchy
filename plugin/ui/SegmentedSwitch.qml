@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Trilho `neutral-900` raio 13 com opções de 22px; a escolhida em
-// `accent-800` com texto `accent-100` (o "Adicionar em" do catálogo do
+// Trilho `neutral-900` raio 13 com opções de 22px; a escolhida no
+// seletor de vidro (spec 19) com texto `accent-100` (o "Adicionar em" do catálogo do
 // editor, specs/17). `options`: `[{id, label}]`.
 Rectangle {
   id: segmented
@@ -35,7 +35,13 @@ Rectangle {
         implicitWidth: optionLabel.implicitWidth + 20
         implicitHeight: 22
         radius: 11
-        color: picked ? Tokens.accent800 : "transparent"
+        color: "transparent"
+
+        GlassSelector {
+          shown: option.picked
+          accented: true
+          radius: option.radius
+        }
 
         IslandText {
           id: optionLabel

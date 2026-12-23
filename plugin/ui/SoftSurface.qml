@@ -20,7 +20,8 @@ Item {
   // pelo core.
   readonly property var style: island ? Tokens.islandStyle : Tokens.pillStyle
   // No gradiente o fundo é a base do shader, e não o retângulo.
-  readonly property color paint: style.gradient ? style.gradient.base : style.fill
+  readonly property color paint: style.gradient ? style.gradient.base : fill
+  readonly property color fill: expanded ? style.fillExpanded : style.fill
   readonly property bool opaqueFill: paint.a >= 1
 
   SurfaceShadow {
@@ -33,11 +34,20 @@ Item {
 
   RoundClip {
     anchors.fill: parent
-    radius: soft.radius
+    anchors.margins: Tokens.glassInset
+    radius: Math.max(0, soft.radius - Tokens.glassInset)
 
     Rectangle {
       anchors.fill: parent
-      color: soft.style.fill
+      color: soft.fill
+
+      // A película do vidro fica mais densa quando a ilha abre.
+      Behavior on color {
+        enabled: soft.style.glass !== null
+        ColorAnimation {
+          duration: Tokens.chromeMs
+        }
+      }
     }
 
     Loader {
@@ -89,5 +99,16 @@ Item {
     color: "transparent"
     border.width: soft.style.borderWidth
     border.color: soft.style.borderColor
+  }
+
+  Loader {
+    anchors.fill: parent
+    active: soft.style.glass !== null
+
+    sourceComponent: GlassLayer {
+      glass: soft.style.glass
+      radius: soft.radius
+      interactive: true
+    }
   }
 }

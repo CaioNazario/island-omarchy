@@ -8,9 +8,11 @@ https://github.com/priard/omadock at commit 16492e5), under the MIT license
 below:
 
 - plugin/shaders/gradient.frag and grain.frag (and their compiled .qsb files)
+- plugin/shaders/liquidglass.frag (and its .qsb) and plugin/ui/GlassLayer.qml,
+  adapted from LiquidGlassLayer.qml, both at commit 16e4253
 - the formulas and constants in src/core/color.ts, gradients.ts,
   appearance.ts, surfaceStyle.ts, hyprOptions.ts and shapes.ts: contrast,
-  palettes, theme palette, solid colors, Glass preset, automatic border, the
+  palettes, theme palette, solid colors, glass tint, automatic border, the
   hyprctl getoption reading, and the Rounded and Theme corners
 
 ---

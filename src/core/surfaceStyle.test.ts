@@ -25,7 +25,9 @@ describe('surfaceStyle', () => {
     expect(surfaceStyle(input({}))).toEqual({
       visible: true,
       fill: '#161826',
+      fillExpanded: '#161826',
       finish: true,
+      glass: null,
       gradient: null,
       borderWidth: 1,
       borderColor: '#0dffffff',
@@ -117,6 +119,46 @@ describe('surfaceStyle', () => {
         expect(contrastRatio(parseHex(ink.color), backdrop)).toBeGreaterThanOrEqual(ink.min);
       }
     }
+  });
+});
+
+describe('vidro', () => {
+  const glass = (look: Partial<Appearance> = {}, extra: Partial<SurfaceInput> = {}) =>
+    surfaceStyle(input({ fill: 'glass', ...look }, extra));
+
+  it('liga o blur sozinho e pinta só uma película: 45% na barra, 63% na ilha aberta', () => {
+    expect(glass()).toMatchObject({
+      blur: true,
+      fill: '#73161826',
+      fillExpanded: '#a1161826',
+      gradient: null,
+      glass: { strength: 0.9, refraction: 0.72, light: false },
+    });
+  });
+
+  it('o brilho da borda substitui o acabamento e o anel do design', () => {
+    expect(glass()).toMatchObject({ finish: false, borderWidth: 0 });
+  });
+
+  it('sem o blur do sistema, o fundo volta a opaco e o brilho fica', () => {
+    const style = glass({}, { blurAvailable: false });
+    expect(style).toMatchObject({ blur: false, fill: '#161826', fillExpanded: '#161826' });
+    expect(style.glass).not.toBeNull();
+  });
+
+  it('opacidade manual vale nos dois tamanhos', () => {
+    const style = glass({ opacityFromTheme: false, opacity: 0.4 });
+    expect(style.fill).toBe('#66161826');
+    expect(style.fillExpanded).toBe('#66161826');
+  });
+
+  it('fundo quase preto vira o azul-escuro do omadock; cor clara usa o vidro claro', () => {
+    expect(glass({ color: '#000000' }).fill).toBe('#73141822');
+    expect(glass({ color: '#f2f2f2' }).glass!.light).toBe(true);
+  });
+
+  it('fundo desligado: sem vidro nem blur', () => {
+    expect(glass({ background: false })).toMatchObject({ glass: null, blur: false });
   });
 });
 

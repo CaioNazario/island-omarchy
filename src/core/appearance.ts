@@ -8,7 +8,8 @@ import { parseHex, toHex } from './color.js';
 import { GRADIENT_IDS } from './gradients.js';
 import { msg } from './i18n.js';
 
-export const FILL_IDS = ['solid', 'gradient'] as const;
+/** `glass` é o Liquid Glass do omadock (`liquidglass.frag`). */
+export const FILL_IDS = ['solid', 'gradient', 'glass'] as const;
 export type FillId = (typeof FILL_IDS)[number];
 
 /** `default` são os raios do design; `theme`, o `decoration:rounding` do Hyprland. */
@@ -174,10 +175,11 @@ export interface AppearancePreset {
 
 export const APPEARANCE_PRESETS: readonly AppearancePreset[] = [
   { id: 'default', name: msg('Default'), look: {} },
-  // O Glass do omadock (`DockPresets.js` `builtin_glass`), sem as chaves de dock.
+  { id: 'glass', name: msg('Glass'), look: { fill: 'glass' } },
+  // O Glass clássico do omadock (`DockPresets.js` `builtin_glass`), sem as chaves de dock.
   {
-    id: 'glass',
-    name: msg('Glass'),
+    id: 'aurora',
+    name: msg('Aurora'),
     look: { fill: 'gradient', gradient: 'aurora', gradientStrength: 0.55, grain: 0.18 },
   },
 ];

@@ -241,7 +241,7 @@ smoke() {
   harness_ipc editorDo preset glass >/dev/null
   harness_ipc editorDo appearance 'shape "square"' >/dev/null
   harness_ipc editorDo appearance 'blur true' >/dev/null
-  wait_for '[[ "$(harness_ipc appearance)" == *"\"fill\":\"gradient\""*"\"shape\":\"square\""*"\"blur\":true"* ]]' "the glass preset with square corners and blur"
+  wait_for '[[ "$(harness_ipc appearance)" == *"\"fill\":\"glass\""*"\"shape\":\"square\""*"\"blur\":true"* ]]' "the glass preset with square corners and blur"
   # Widget de plugin (spec 16): o painel abre logo abaixo da barra (28px +
   # 5) e sob o ícone (a janela do widget cobre o monitor), e um modo fixo da
   # ilha o fecha.

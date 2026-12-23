@@ -81,7 +81,7 @@ Padding 0 10px 0 8px, gap 10px:
 ## Modo `stack` (lista)
 
 - Padding 12px. Cabeçalho 28px: `ph-fill ph-bell` 14px `neutral-300`, "Notificações" 13px/500, chip com a contagem (11px, padding 1 7, raio 9, `neutral-900`), e "Limpar tudo" à direita (24px de altura, raio 12, `neutral-900`, 11px; some com a lista vazia).
-- Itens de 50px, raio 12, padding 0 6px, gap 2px entre itens, hover `neutral-900`. Bloco do ícone 32×32 raio 9, ícone 18px. × 22×22 transparente `neutral-500` (título "Dispensar").
+- Itens de 50px, raio 12, padding 0 6px, gap 2px entre itens, hover de vidro (spec 19 "Seletor"). Bloco do ícone 32×32 raio 9, ícone 18px. × 22×22 transparente `neutral-500` (título "Dispensar").
 - Mostra as **8 mais recentes**, 6 visíveis, com rolagem fina.
 - Vazia: 72px, `ph ph-bell-slash` 16px + "Nenhuma notificação" 12.5px `neutral-500`.
 - Abrir a lista (pelo sino, pelo `notif` ou pelo banner) marca tudo como lido.

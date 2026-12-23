@@ -35,7 +35,12 @@ Rectangle {
       implicitWidth: pill.glyphAction ? 24 : 16
       implicitHeight: pill.glyphAction ? 24 : 16
       radius: 12
-      color: pill.glyphAction && glyphPointer.containsMouse ? Tokens.neutral800 : "transparent"
+      color: "transparent"
+
+      GlassSelector {
+        shown: pill.glyphAction && glyphPointer.containsMouse
+        radius: 12
+      }
 
       PhIcon {
         anchors.centerIn: parent

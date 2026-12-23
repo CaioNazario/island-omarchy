@@ -35,7 +35,7 @@ Row {
     IslandText {
       anchors.verticalCenter: parent.verticalCenter
       text: compact.weather.temperature
-      color: Tokens.neutral300
+      color: Tokens.barIcon
     }
   }
 
@@ -61,6 +61,6 @@ Row {
     width: 3
     height: 3
     radius: 1.5
-    color: Tokens.neutral600
+    color: Tokens.barFaint
   }
 }

@@ -121,9 +121,9 @@ The **Appearance** tab of the editor styles the pills, the Island and the notifi
 ![The Appearance tab of the editor](https://raw.githubusercontent.com/CaioNazario/island-omarchy/dev/docs/screenshots/appearance.png)
 
 - **Size**: Automatic, Small, Medium or Large. It scales the whole Island UI (bar, open Island, panels and editor). On Automatic, each monitor gets its own size: small on laptops and fractional scaling, large on QHD and 4K at scale 1. On small monitors the size drops until everything fits.
-- **Style**: two presets. *Default* is the original design and undoes every tweak; *Glass* is a gradient with film grain.
+- **Style**: three presets. *Default* is the original design and undoes every tweak; *Glass* is clear glass: the desktop blurred behind a light tint, with light along the edges; *Aurora* is a gradient with film grain.
 - **Theme**: Default or High contrast, with a purple or white accent.
-- **Background**: on or off; solid (the theme color, none, or one of 10 dark colors) or a gradient (11 palettes, plus one taken from your Omarchy theme). The gradient strength backs off as needed to keep text readable. Opacity follows the theme or is set by hand.
+- **Background**: on or off; solid (the theme color, none, or one of 10 dark colors) a gradient (11 palettes, plus one taken from your Omarchy theme) or glass. The gradient strength backs off as needed to keep text readable. Opacity follows the theme or is set by hand.
 - **Shape**: the design's corners, rounded with a chosen radius, square, or the same rounding as your Hyprland windows.
 - **Shadow** and **border**: on or off, with strength, width and opacity.
 - **Effects**: compositor blur behind the bar and film grain over the background.
@@ -311,7 +311,7 @@ plugin/         The plugin: manifest.json, Bar.qml (one bar per monitor) and Ser
                 server, /proc and /sys, Open-Meteo and GitHub over HTTP, the AI usage records,
                 the ICS feed and Hyprland options
   ui/           QML components: pills, Island, modes, center card, widgets, editor
-  shaders/      Gradient and film grain shaders (.frag sources and compiled .qsb)
+  shaders/      Gradient, film grain and glass shaders (.frag sources and compiled .qsb)
 hypr/           Island shortcuts and gestures (island.lua)
 dev/            Harness that hosts the plugin in a nested Hyprland
 scripts/        Build, the nested Hyprland driver and the shader check

@@ -10,6 +10,8 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ### Changed
 
+- The Glass style is now real glass, the Liquid Glass look of omadock: the desktop blurred behind a clear tint, with light along the edges that follows the pointer. Glass is also a new Fill option. The previous Glass, the Aurora gradient with grain, is now the Aurora style: a bar already using it stays the same.
+- Selected and highlighted items (bar buttons, tabs, options, lists) wear a glass selector instead of a dark one, in every style.
 - New gradient palettes: Coral, Flare, Neon, Horizon, Prism, Lagoon, Orchid, Halo and Dune, each with five colors melting across the bar. They replace Sunset, Ocean, Rose, Lavender, Ember, Citrus and Mono; a bar using one of those falls back to the Theme palette.
 - The Nocturne theme is now called Default.
 - The environment editor opens inside the island instead of in a separate window over a dimmed screen. It grows to fit each tab, and long tabs scroll.

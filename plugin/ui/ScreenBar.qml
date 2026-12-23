@@ -102,26 +102,41 @@ Scope {
     // inteira, sombras incluídas.
     BackgroundEffect.blurRegion: Tokens.pillStyle.blur ? blurRegion : null
 
-    // As regiões com `item` saem em coordenadas da cena, com o zoom; os raios
-    // não (quickshell src/core/region.cpp `PendingRegion::build`, 0.3.2).
+    // Medidas explícitas, e não `item`, por causa do recuo do vidro. Arredonda
+    // para dentro: o blur nunca passa da borda desenhada.
+    component BlurRegion: Region {
+      required property Item surface
+      required property real surfaceRadius
+      readonly property real inset: Tokens.blurInset
+      readonly property real zoom: screenBar.zoom
+      readonly property real left: (barRow.x + surface.x + inset) * zoom
+      readonly property real top: (barRow.y + surface.y + inset) * zoom
+
+      x: Math.ceil(left)
+      y: Math.ceil(top)
+      width: surface.visible ? Math.max(0, Math.floor(left + (surface.width - 2 * inset) * zoom) - x) : 0
+      height: surface.visible ? Math.max(0, Math.floor(top + (surface.height - 2 * inset) * zoom) - y) : 0
+      radius: Math.max(0, surfaceRadius - inset) * zoom
+    }
+
     Region {
       id: blurRegion
 
-      Region {
-        item: barRow.leftPill
-        radius: barRow.leftPill.surfaceRadius * screenBar.zoom
+      BlurRegion {
+        surface: barRow.leftPill
+        surfaceRadius: barRow.leftPill.surfaceRadius
       }
-      Region {
-        item: barRow.island
-        radius: barRow.island.surfaceRadius * screenBar.zoom
+      BlurRegion {
+        surface: barRow.island
+        surfaceRadius: barRow.island.surfaceRadius
       }
-      Region {
-        item: barRow.rightPill
-        radius: barRow.rightPill.surfaceRadius * screenBar.zoom
+      BlurRegion {
+        surface: barRow.rightPill
+        surfaceRadius: barRow.rightPill.surfaceRadius
       }
-      Region {
-        item: barRow.banner.visible ? barRow.banner : null
-        radius: barRow.banner.surfaceRadius * screenBar.zoom
+      BlurRegion {
+        surface: barRow.banner
+        surfaceRadius: barRow.banner.surfaceRadius
       }
     }
 

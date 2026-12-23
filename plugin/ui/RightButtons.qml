@@ -89,7 +89,7 @@ Row {
       anchors.centerIn: parent
       glyph: "caret-down"
       size: 12
-      color: Tokens.neutral300
+      color: Tokens.barIcon
     }
   }
 }

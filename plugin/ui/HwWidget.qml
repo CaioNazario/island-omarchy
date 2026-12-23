@@ -76,7 +76,7 @@ WidgetFrame {
         text: block.modelData.label
         px: 8.5
         font.letterSpacing: 0.68
-        color: Tokens.neutral500
+        color: Tokens.barLabel
       }
 
       IslandText {

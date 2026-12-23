@@ -25,7 +25,7 @@ Decisões (2026-10-28):
 | Chave | Tipo e faixa | Padrão |
 |---|---|---|
 | `background` | bool | `true` |
-| `fill` | `solid` \| `gradient` | `solid` |
+| `fill` | `solid` \| `gradient` \| `glass` | `solid` |
 | `color` | `theme` \| `none` \| `#rrggbb` | `theme` |
 | `gradient` | `theme` ou id de paleta (abaixo) | `theme` |
 | `gradientStrength` | 0–1, passo 0.01 | 0.6 |
@@ -51,7 +51,8 @@ Decisões (2026-10-28):
 | Preset | O que muda do padrão |
 |---|---|
 | Padrão | nada |
-| Vidro | o Glass do omadock: gradiente Aurora a 0.55 e grão 0.18 |
+| Vidro | `fill` `glass` (seção "Vidro") |
+| Aurora | o Glass clássico do omadock: gradiente Aurora a 0.55 e grão 0.18 |
 
 `matchingPreset` diz qual preset a aparência atual é, ou vazio quando alguma opção foi ajustada à mão.
 
@@ -90,7 +91,7 @@ Leitura (`OmarchyThemeColors.qml`): `~/.local/state/omarchy/current/theme/colors
 
 `src/core/surfaceStyle.ts` calcula o estilo de cada superfície (pílula ou ilha) a partir das opções, do fundo do tema (`lane` ou `island`), da paleta e do blur do sistema. O QML só pinta.
 
-- **Blur** ativo só com `blur`, `decoration:blur:enabled` do Hyprland e fundo ligado.
+- **Blur** ativo só com `blur` (ou `fill` `glass`), `decoration:blur:enabled` do Hyprland e fundo ligado.
 - **Opacidade**: a do tema é 1 sem blur e 0.82 com blur (o `bg` 82% do design). Desligando "do tema", vale `opacity`.
 - **Fundo**: cor do tema ou a escolhida, com a opacidade. "Nenhuma" é preto 25% fixo. Fundo desligado: transparente, sem acabamento nem sombra.
 - **Acabamento** (brilho e halo do design): só com fundo ligado e cor diferente de "Nenhuma".
@@ -111,6 +112,23 @@ O grão é o `SurfaceGrain` (`grain.frag`), também num `Loader`, ativo só com 
 O fundo, o gradiente, o grão, o brilho e o halo entram sem raio próprio num `RoundClip`, que recorta tudo uma vez só com `roundclip.frag`: a curva suaviza em 1.4 pixel da tela, em qualquer escala de monitor e zoom. O `ClippingRectangle` do Quickshell serrilhava os cantos em escala fracionada, e arredondar também no shader endurecia a borda.
 
 O `Tokens.qml` calcula `pillStyle` e `islandStyle` com `surfaceStyle`. A `SoftSurface` escolhe o seu e pinta o fundo com `fill`, e o brilho e o halo só com `finish`. O 1px de brilho no topo (`inset 0 1px 0`) fica por cima do fundo e só aparece quando ele é opaco.
+
+## Vidro
+
+O Liquid Glass do omadock (MIT, @ `16e4253`), com os valores da dock do usuário. Duas partes:
+
+- **Película**: o fundo com 0.45 de opacidade na barra (a da dock daria 0.23, `0.77 × (0.12 + 0.52 × 0.34)`, mas o texto pequeno sumia sobre wallpaper claro; pelo mesmo motivo os cinzas da barra ficam mais claros no vidro, `Tokens.bar*`) e 0.63 na ilha aberta e no banner (`0.54 + 0.26 × 0.34`, a dos popups dela, porque ali há texto corrido); a troca anima em 300ms. Com "Opacidade do tema" desligada, vale `opacity` nos dois. Cor quase preta (canais abaixo de 0.04) vira `#141822`.
+- **Luz** (`GlassLayer`, `liquidglass.frag`): brilho de ~1.3px na borda, mais forte no canto superior esquerdo e com contrarreflexo no inferior direito, parede interna com leve prisma nos cantos e um reflexo que segue o ponteiro. Força 0.9, refração 0.72. A luz de dentro (faixa do topo, parede interna e mancha do ponteiro) fica em 30% da do omadock (`INNER_LIGHT`): nas pílulas baixas ela virava um esfumado branco (pedido do usuário). A linha da borda tem brilho mínimo de 0.5 em toda a volta (`RIM_FLOOR`): na do omadock ela quase some nas pontas da pílula, e o corte do blur aparecia como uma linha reta. O shader não lê o que está atrás: não há distorção do fundo.
+
+A película recua 1px (`Tokens.glassInset`), para baixo da linha de luz, e o blur 2px (`Tokens.blurInset`), para depois dela: o compositor recorta o blur em pixels inteiros, sem suavizar, e sob a linha os degraus viravam riscos nas pontas. O contorno escuro do shader do omadock só vale no vidro claro.
+
+O `hypr/island.lua` põe `xray` na camada `island`: o blur usa só o wallpaper. Sem isso ele puxava para dentro da barra a sombra da janela logo abaixo, um esfumaçado escuro. Em troca, as janelas atrás da ilha aberta não aparecem no vidro. O `ignore_alpha` do omadock (o desenho como máscara do blur) foi testado no lugar da região: serrilha mais e desfoca também a sombra da ilha.
+
+O vidro liga o blur sozinho e dispensa o acabamento do design (brilho e halo) e a borda. Sem o blur do Hyprland, o fundo volta a opaco e só a luz fica.
+
+### Seletor
+
+O destaque de um item selecionado ou sob o ponteiro é o `GlassSelector`, de vidro **em qualquer estilo de fundo**: película de 9% do `text` (destaque neutro) ou 22% do realce (a escolha), com a mesma luz, em fade de 150ms. Usam: botões e widgets da barra, botão de ambiente, `ChoiceButton`, abas do editor e de ambiente, ícones do ambiente, `SegmentedSwitch`, segmentado do Pomodoro, listas de Wi‑Fi e Bluetooth, notificações, controles de música, mês do calendário, mixer, `SmallButton` (a engrenagem da ilha entre eles), mudo, ícone de volume, busca de cidade, criar/excluir ambiente e o widget selecionado na edição. Dentro da ilha não há blur próprio: o compositor só borra o que está atrás da janela.
 
 ## Banner
 
@@ -141,7 +159,7 @@ O `HyprOptionsSource` lê o `decoration:rounding` (`parseIntOption`: inteiro nã
 
 ## Shaders
 
-`plugin/shaders/gradient.frag` e `grain.frag`, do omadock (MIT; specs/14-spikes.md, S10), com os `.qsb` commitados ao lado. O `make lint` roda `scripts/shaders-in-sync.sh`, que recompila cada `.frag` com o `qsb` (`--glsl "100 es,120,150" --hlsl 50 --msl 12`) e falha se o binário commitado for diferente. Na CI o `qt6-shadertools` é instalado e `REQUIRE_QSB=1` faz a falta do `qsb` falhar em vez de pular. Depois de editar um `.frag`: `scripts/shaders-in-sync.sh --write`.
+`plugin/shaders/gradient.frag`, `grain.frag` e `liquidglass.frag`, do omadock (MIT; specs/14-spikes.md, S10), com os `.qsb` commitados ao lado. O `make lint` roda `scripts/shaders-in-sync.sh`, que recompila cada `.frag` com o `qsb` (`--glsl "100 es,120,150" --hlsl 50 --msl 12`) e falha se o binário commitado for diferente. Na CI o `qt6-shadertools` é instalado e `REQUIRE_QSB=1` faz a falta do `qsb` falhar em vez de pular. Depois de editar um `.frag`: `scripts/shaders-in-sync.sh --write`.
 
 ## Persistência
 
@@ -178,7 +196,7 @@ Grava `barSize` (spec 13), fora de `appearance`: o preset Padrão não mexe no t
 
 | Linha | Controle | Visível se |
 |---|---|---|
-| Estilo — "Padrão desfaz todos os ajustes. Vidro: Aurora com grão." | Padrão · Vidro (os presets); fica marcado o igual à aparência atual (`matchingPreset`), e nenhum depois de um ajuste | sempre |
+| Estilo — "Padrão desfaz todos os ajustes. Vidro: transparente, com luz nas bordas. Aurora: gradiente com grão." | Padrão · Vidro · Aurora (os presets); fica marcado o igual à aparência atual (`matchingPreset`), e nenhum depois de um ajuste | sempre |
 
 Escolher um preset grava o preset inteiro (`applyAppearancePreset`).
 
@@ -191,11 +209,11 @@ As linhas Tema (Padrão · Alto contraste) e Realce (Roxo · Branco) da spec 17,
 | Linha | Controle | Visível se |
 |---|---|---|
 | Fundo — "Desligado, sobram só os ícones e o texto." | switch | sempre |
-| Preenchimento — "Uma cor, ou cores que se misturam, como nos temas do Zen e do Arc." | Sólido · Gradiente | fundo ligado |
-| Cor — "A do tema, nenhuma ou uma cor fixa." | Tema · Nenhuma, e as 10 cores sólidas embaixo | fundo ligado, sólido |
+| Preenchimento — "Uma cor, cores que se misturam, ou vidro que borra o que está atrás." | Sólido · Gradiente · Vidro | fundo ligado |
+| Cor — "A do tema, nenhuma ou uma cor fixa." | Tema · Nenhuma, e as 10 cores sólidas embaixo | fundo ligado, sólido ou vidro |
 | Paleta — "A Tema vem do acento e das cores do tema do Omarchy." | as 12 paletas (`GradientTile`), Tema primeiro, com as cores que ela tem agora | fundo ligado, gradiente |
 | Força — "Quanto as cores cobrem o fundo. Cede o necessário para os textos continuarem legíveis." | slider 0–100% | fundo ligado, gradiente |
-| Opacidade do tema — "Opaca, ou 82% com o blur ligado, como no design." | switch | fundo ligado e cor diferente de Nenhuma |
+| Opacidade do tema — "Opaca, 82% com o blur ligado, ou a película clara do vidro." | switch | fundo ligado e cor diferente de Nenhuma |
 | Opacidade | slider 0–100% | idem, com "Opacidade do tema" desligada |
 
 **Forma**
@@ -214,7 +232,7 @@ As linhas Tema (Padrão · Alto contraste) e Realce (Roxo · Branco) da spec 17,
 
 A `SurfaceShadow` usa o alfa de `shadow` no `SOFT_OUT` e o de `shadowExpanded` no `--isl-drop`; com alfa 0, a sombra não é desenhada.
 
-**Borda**
+**Borda** (some no vidro)
 
 | Linha | Controle | Visível se |
 |---|---|---|
@@ -229,7 +247,7 @@ A borda fica por dentro da superfície (um `Rectangle` com `border` sobre o fund
 
 | Linha | Controle | Visível se |
 |---|---|---|
-| Blur — "Vidro fosco atrás da barra. A força é a do blur do Hyprland." (sem o blur do sistema: "O blur do Hyprland está desligado (decoration:blur:enabled): não tem efeito.") | switch | fundo ligado |
+| Blur — "Vidro fosco atrás da barra. A força é a do blur do Hyprland." (sem o blur do sistema: "O blur do Hyprland está desligado (decoration:blur:enabled): não tem efeito.") | switch | fundo ligado, sem vidro |
 | Grão — "Granulado de filme sobre o fundo, sólido, translúcido ou com blur." | slider 0–100% | fundo ligado |
 
 ## Critérios de aceite

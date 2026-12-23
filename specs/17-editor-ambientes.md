@@ -23,7 +23,7 @@ Cabeçalho do painel (não existe no design): quatro abas, **Ambientes** (as lin
 ## Linha 1: ambientes
 
 - Uma aba por ambiente: 30px, padding 0 12px, raio 15, gap 7px, ícone 14px + nome 12.5px.
-  - Ativa: `accent-900`, anel `accent-700`, texto `accent-100`.
+  - Ativa: seletor de vidro (spec 19 "Seletor"), texto `accent-100`.
   - Inativa: `neutral-900`, texto `neutral-300`, hover `neutral-800`.
   - Sem o chip `Alt+N` do design (não há atalho numerado, spec 15).
   - Clique troca de ambiente (com animação e modo `env`, spec 15).
@@ -32,7 +32,7 @@ Cabeçalho do painel (não existe no design): quatro abas, **Ambientes** (as lin
 ## Linha 2: ambiente ativo
 
 - Nome: campo de 34px na largura livre (240px no design), raio 10, `neutral-900`, anel `neutral-800`, `ph ph-pencil-simple` 14px `neutral-400`, 12.5px, placeholder "Nome do ambiente", até 20 caracteres. Grava enquanto digita. Vazio aparece como "Sem nome".
-- Ícones, numa linha própria embaixo (ao lado do nome, no design; não cabe em 660px): os 9 de `ENV_ICONS`, 32×32 raio 10. Escolhido: `accent-900`, anel `accent-700`, `accent-200`. Outros: transparente, `neutral-300`, hover `neutral-900`.
+- Ícones, numa linha própria embaixo (ao lado do nome, no design; não cabe em 660px): os 9 de `ENV_ICONS`, 32×32 raio 10. Escolhido: seletor de vidro (spec 19 "Seletor"), `accent-200`. Outros: transparente, `neutral-300`, hover `neutral-900`.
 - **Excluir ambiente** à direita: `ph ph-trash` 14px + texto 12px `#ff958d`, hover `neutral-900`. Some no Padrão. Exclui na hora, sem confirmação, e vai para o ambiente anterior.
 
 ## Linha 3: seleção
@@ -47,7 +47,7 @@ Faixa de 40px (cresce se a dica quebrar em duas linhas), raio 12, `neutral-900`,
 
 ## Linha 4: catálogo
 
-- Cabeçalho: "Widgets" 13px/500 + chip "N em uso" (11px, padding 1 7, raio 9, `neutral-900`). À direita, "Adicionar em" 11.5px `neutral-300` + seletor de duas opções **Esquerda | Direita** (22px, raio 11; escolhida `accent-800`/`accent-100`, outra `neutral-400`) que define a **pílula-alvo**.
+- Cabeçalho: "Widgets" 13px/500 + chip "N em uso" (11px, padding 1 7, raio 9, `neutral-900`). À direita, "Adicionar em" 11.5px `neutral-300` + seletor de duas opções **Esquerda | Direita** (22px, raio 11; escolhida no seletor de vidro (spec 19 "Seletor") com texto `accent-100`, outra `neutral-400`) que define a **pílula-alvo**.
 - Grade de 2 colunas (4 no design), gap 6px, um cartão por widget do catálogo (spec 16):
   - Cartão: padding 9px 10px, raio 12, `neutral-900`, hover `neutral-800`.
   - Conteúdo: bloco 30×30 raio 9 `accent-900` com ícone 16px `accent-300` · nome 12.5px/500 e descrição 11px `neutral-500` em até 2 linhas, ambos com reticências; cartões da mesma linha têm a mesma altura · marca 13px.
@@ -65,7 +65,7 @@ Ainda não existe: o auto-ocultar (spec 18) não está implementado na barra, e 
 
 ## Tema
 
-Fica na aba Aparência (spec 19, seção Tema), não na aba Ambientes. Linha com "Tema" 12.5px/500 e duas opções de 30px (`ChoiceButton`, ativa `accent-900` com anel `accent-700`): Padrão e Alto contraste. Vale para a barra inteira, não por ambiente; troca na hora (spec 01 "Temas"). Não existe no design, onde o tema é uma opção do protótipo.
+Fica na aba Aparência (spec 19, seção Tema), não na aba Ambientes. Linha com "Tema" 12.5px/500 e duas opções de 30px (`ChoiceButton`, ativa seletor de vidro (spec 19 "Seletor")): Padrão e Alto contraste. Vale para a barra inteira, não por ambiente; troca na hora (spec 01 "Temas"). Não existe no design, onde o tema é uma opção do protótipo.
 
 Logo abaixo, a linha "Realce" com as mesmas opções de 30px: Roxo e Branco (spec 01 "Realce"). Também vale para a barra inteira e troca na hora. Os rótulos "Tema" e "Realce" têm a mesma largura, então as opções das duas linhas alinham.
 
@@ -77,7 +77,7 @@ Logo abaixo, a linha "Realce" com as mesmas opções de 30px: Roxo e Branco (spe
 
 ## Barra durante a edição
 
-- Widgets: anel 1px `neutral-800` e cursor de arrastar. Clique **seleciona** (não executa a ação do widget). Selecionado: `accent-900` + anel `accent`.
+- Widgets: anel 1px `neutral-800` e cursor de arrastar. Clique **seleciona** (não executa a ação do widget). Selecionado: seletor de vidro (spec 19 "Seletor") + anel `accent`.
 - Pílula-alvo: anel 1px `accent` com brilho `accent` 22% de 18px. A outra: anel 1px `neutral-700`. Clique no espaço vazio de uma pílula a torna alvo e limpa a seleção.
 - Pílula vazia: "Solte widgets aqui" 11.5px `neutral-500`, padding 0 10px.
 - A pílula-alvo começa na esquerda a cada abertura.

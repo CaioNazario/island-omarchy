@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Segmentado Global/Individual (specs/20 "Modo de duração"): trilho rebaixado
-// de ponta a ponta, duas opções de largura igual, a ativa mais clara.
+// de ponta a ponta, duas opções de largura igual, a ativa num seletor de vidro.
 // `options`: `[{id, label}]`.
 Rectangle {
   id: segmented
@@ -37,15 +37,14 @@ Rectangle {
         Layout.fillWidth: true
         Layout.fillHeight: true
         radius: height / 2
-        color: picked ? Qt.alpha(Tokens.text, 0.12) : "transparent"
+        color: "transparent"
         Accessible.role: Accessible.RadioButton
         Accessible.name: modelData.label
         Accessible.checked: picked
 
-        Behavior on color {
-          ColorAnimation {
-            duration: 160
-          }
+        GlassSelector {
+          shown: option.picked
+          radius: option.radius
         }
 
         IslandText {

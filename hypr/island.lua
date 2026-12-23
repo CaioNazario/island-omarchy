@@ -1,4 +1,4 @@
--- Atalhos e gestos da Island (specs 03, 04 e 15). O install.sh copia este
+-- Atalhos, gestos e regra de blur da Island (specs 03, 04, 15 e 19). O install.sh copia este
 -- arquivo para ~/.config/hypr/island.lua e liga com `require("hypr.island")`
 -- no fim do hyprland.lua; a próxima instalação sobrescreve. Ajustes pessoais
 -- vão em ~/.config/hypr/bindings.lua ou input.lua, não aqui.
@@ -17,6 +17,10 @@ for _, button in ipairs({ 272, 273, 274 }) do
     hl.dispatch(hl.dsp.event(string.format("island-pointer-press,%.3f,%.3f", pos.x, pos.y)))
   end, { non_consuming = true, ignore_mods = true, description = "Island: clique fora" })
 end
+
+-- Vidro (spec 19): o blur da Island usa só o wallpaper. Sem o `xray`, a sombra da
+-- janela logo abaixo entrava no blur e a barra ficava com um esfumaçado escuro.
+hl.layer_rule({ match = { namespace = "^island$" }, xray = true })
 
 -- `Super+Ctrl+Alt+←/→` não tem bind padrão no Omarchy (spec 15).
 o.bind("SUPER + CTRL + ALT + RIGHT", "Island: próximo ambiente", "omarchy-shell island nextEnvironment")

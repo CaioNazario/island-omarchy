@@ -22,7 +22,7 @@ Widgets ocupam as pílulas laterais conforme o ambiente ativo (spec 15). Visual 
 
 - **Esquerda**: botão de ambiente (spec 15), gap 4px, e a área de widgets **encostada à direita** (junto da ilha).
 - **Direita**: área de widgets **encostada à esquerda** (junto da ilha) e depois os botões fixos (sino, Wi‑Fi, volume, bateria, seta; spec 02).
-- Widgets com gap 2px. Moldura de cada um: raio 11, fundo transparente, hover `neutral-900` (150ms), cursor de mão só se o widget tiver ação de clique.
+- Widgets com gap 2px. Moldura de cada um: raio 11, fundo transparente, hover de vidro (spec 19 "Seletor") (150ms), cursor de mão só se o widget tiver ação de clique.
 
 ### Quando não cabe
 

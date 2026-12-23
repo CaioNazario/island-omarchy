@@ -5,7 +5,7 @@
 // reproduz o design quando as opções estão no padrão.
 
 import type { Appearance } from './appearance.js';
-import { contrastRatio, fromHsl, hslOf, mix, parseHex, toHex, type Rgb } from './color.js';
+import { contrastRatio, fromHsl, hslOf, isLight, mix, parseHex, toHex, type Rgb } from './color.js';
 
 /** Uma cor de texto sobre a superfície e o contraste mínimo que ela precisa. */
 export interface Ink {
@@ -30,13 +30,24 @@ export interface SurfaceGradient {
   strength: number;
 }
 
+/** Uniforms do `liquidglass.frag`: a luz nas bordas do vidro. */
+export interface SurfaceGlass {
+  strength: number;
+  refraction: number;
+  /** Vidro claro (fundo claro) ou escuro. */
+  light: boolean;
+}
+
 export interface SurfaceStyle {
   visible: boolean;
   /** `#AARRGGBB`; transparente quando o shader do gradiente pinta o fundo. */
   fill: string;
+  /** O `fill` da ilha aberta e do banner: no vidro, mais denso por causa do texto. */
+  fillExpanded: string;
   /** Brilho e halo do design. */
   finish: boolean;
   gradient: SurfaceGradient | null;
+  glass: SurfaceGlass | null;
   /** 0 = sem borda. */
   borderWidth: number;
   borderColor: string;
@@ -54,6 +65,19 @@ const NONE_ALPHA = 0.25;
 const DESIGN_RIM = 0.05;
 const STRONG_RIM = 0.48;
 const WEAK_FILL = 0.25;
+// Vidro com os valores do Liquid Glass do omadock: a película da dock,
+// `opacity × (0.12 + 0.52 × glassTint)`, e a dos popups dela, `0.54 + 0.26 ×
+// glassTint` (`DockStyleLogic.surfaceBody` e `popupSurface`), com opacidade
+// 0.77 e tinta 0.34. A ilha aberta tem texto corrido: usa a dos popups.
+// A da dock daria 0.23, mas a barra tem texto pequeno: sobre um wallpaper claro
+// ele ficava abaixo do contraste mínimo.
+const GLASS_TINT = 0.45;
+const GLASS_TINT_EXPANDED = 0.63;
+/** Vidro escuro com a força da dock; o seletor (`GlassSelector`) usa sempre este. */
+export const LIQUID_GLASS: SurfaceGlass = { strength: 0.9, refraction: 0.72, light: false };
+// Preto puro apaga o vidro: o omadock troca por este azul-escuro.
+const GLASS_NEAR_BLACK = 0.04;
+const GLASS_DARK_BASE = '#141822';
 // `--isl-drop` (0.6) sobre o `SOFT_OUT` (0.5) do design.
 const EXPANDED_SHADOW = 1.2;
 // O omadock estima a cor atrás dos ícones com 75% da força do gradiente.
@@ -68,11 +92,13 @@ function withAlphaOf(color: Rgb, a: number): Rgb {
 }
 
 function blurOn(input: SurfaceInput): boolean {
-  return input.look.blur && input.blurAvailable && input.look.background;
+  const wanted = input.look.blur || input.look.fill === 'glass';
+  return wanted && input.blurAvailable && input.look.background;
 }
 
-function fillOpacity(look: Appearance, blur: boolean): number {
+function fillOpacity(look: Appearance, blur: boolean, expanded: boolean): number {
   if (!look.opacityFromTheme) return look.opacity;
+  if (blur && look.fill === 'glass') return expanded ? GLASS_TINT_EXPANDED : GLASS_TINT;
   return blur ? TRANSLUCENT_THEME : 1;
 }
 
@@ -80,7 +106,18 @@ function fillOpacity(look: Appearance, blur: boolean): number {
 function fillColor(look: Appearance, base: string, opacity: number): Rgb {
   if (look.color === 'none') return { r: 0, g: 0, b: 0, a: NONE_ALPHA };
   const rgb = parseHex(look.color === 'theme' ? base : look.color);
-  return withAlphaOf(rgb, look.background ? opacity : 0);
+  const nearBlack = Math.max(rgb.r, rgb.g, rgb.b) < GLASS_NEAR_BLACK;
+  const body = look.fill === 'glass' && nearBlack ? parseHex(GLASS_DARK_BASE) : rgb;
+  return withAlphaOf(body, look.background ? opacity : 0);
+}
+
+function glassOf(look: Appearance, fill: Rgb): SurfaceGlass | null {
+  if (look.fill !== 'glass' || !look.background) return null;
+  return {
+    strength: LIQUID_GLASS.strength,
+    refraction: LIQUID_GLASS.refraction,
+    light: isLight(fill),
+  };
 }
 
 function rimAlpha(look: Appearance, opacity: number): number {
@@ -164,16 +201,21 @@ function shadowOf(look: Appearance): number {
 export function surfaceStyle(input: SurfaceInput): SurfaceStyle {
   const look = input.look;
   const blur = blurOn(input);
-  const opacity = fillOpacity(look, blur);
+  const opacity = fillOpacity(look, blur, false);
   const fill = fillColor(look, input.base, opacity);
+  const fillExpanded = fillColor(look, input.base, fillOpacity(look, blur, true));
   const gradient = gradientOf(input, fill);
+  const glass = glassOf(look, fill);
   const shadow = shadowOf(look);
   return {
     visible: look.background,
     fill: toHex(gradient ? withAlphaOf(fill, 0) : fill),
-    finish: look.background && look.color !== 'none',
+    fillExpanded: toHex(gradient ? withAlphaOf(fill, 0) : fillExpanded),
+    // No vidro, o brilho da borda faz o papel do acabamento e do anel.
+    finish: look.background && look.color !== 'none' && !glass,
     gradient,
-    borderWidth: look.border ? look.borderWidth : 0,
+    glass,
+    borderWidth: look.border && !glass ? look.borderWidth : 0,
     borderColor: toHex({ r: 1, g: 1, b: 1, a: rimAlpha(look, opacity) }),
     shadow,
     shadowExpanded: round2(Math.min(1, shadow * EXPANDED_SHADOW)),
