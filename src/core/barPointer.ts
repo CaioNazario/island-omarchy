@@ -7,12 +7,17 @@ export interface BarSurfaceRect {
   height: number;
 }
 
-export function outsideBarPress(event: string, surfaces: readonly BarSurfaceRect[]): boolean {
-  const parts = event.split(',');
-  if (parts.length !== 3 || parts[0] !== 'island-pointer-press') return false;
-  if (!parts[1]?.trim() || !parts[2]?.trim()) return false;
-  const x = Number(parts[1]);
-  const y = Number(parts[2]);
+/** Aviso de clique do `hypr/island.lua`. O módulo até a 0.11.5 mandava `,x,y` junto. */
+export function isPressEvent(data: string): boolean {
+  return data.split(',')[0] === 'island-pointer-press';
+}
+
+/** `cursor` é a saída do `hyprctl cursorpos`: `x, y`. */
+export function outsideBarPress(cursor: string, surfaces: readonly BarSurfaceRect[]): boolean {
+  const parts = cursor.trim().split(',');
+  if (parts.length !== 2 || parts.some((part) => part.trim() === '')) return false;
+  const x = Number(parts[0]);
+  const y = Number(parts[1]);
   if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
   return !surfaces.some(
     (rect) => x >= rect.x && x < rect.x + rect.width && y >= rect.y && y < rect.y + rect.height,

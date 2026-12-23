@@ -127,6 +127,14 @@ log_errors() {
 # Island subia com os iniciais depois de cada reinício (AGENTS.md "Hurdles").
 # Só o motor real pega isso: o Vitest não tem o JsonAdapter. A aparência
 # (spec 19) vai junto: um objeto aninhado do arquivo, com uma opção inválida.
+# Clique fora como os binds do hypr/island.lua publicam: só com a Island
+# aberta (ela liga `island_watch_clicks`) e sem coordenadas.
+press_outside() {
+  wait_for 'hyprctl -i "$NESTED_INSTANCE" eval "assert(_G.island_watch_clicks == true)" | grep -qx ok' "the Island to watch for clicks"
+  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.cursor.move({ x = 40, y = 700 })' >/dev/null
+  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.event("island-pointer-press")' >/dev/null
+}
+
 seed_settings() {
   mkdir -p "$DIST/xdg/config/island"
   printf '{"environments": [["Semente","coffee",["pomodoro","note"],["hw","plugin:dev.fake"]],["Faixa","code",["plugin:dev.fake","music"],["hw"]]], "environmentIndex": 0, "appearance": {"shape": "square", "fill": "xadrez"}, "pomodoro": {"cycleLen": 2, "durationMode": "individual", "plan": [{"focusMin": 45, "breakMin": 9}, {"focusMin": 15, "breakMin": 3}]}}\n' \
@@ -183,14 +191,15 @@ smoke() {
   notify -u critical -t 0 "crash-like notice" >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"entries\":3"* ]]' "a critical notification to reach the Island"
   # Clique fora fecha só a apresentação: a crítica continua no histórico.
-  # O evento é o mesmo que os binds não consumidores publicam no compositor.
+  # O evento é o mesmo que os binds não consumidores publicam.
   wait_for '[[ "$(harness_ipc mode)" == notif ]]' "the critical notification to open"
-  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.event("island-pointer-press,-10000,-10000")' >/dev/null
+  press_outside
   wait_for '[[ "$(harness_ipc mode)" == compact ]]' "an outside press to hide the notification"
   [[ "$(harness_ipc takeover status)" == *"\"entries\":3"* ]]
   harness_ipc open quick >/dev/null
-  hyprctl -i "$NESTED_INSTANCE" dispatch 'hl.dsp.event("island-pointer-press,-10000,-10000")' >/dev/null
+  press_outside
   wait_for '[[ "$(harness_ipc mode)" == compact ]]' "an outside press to close a fixed panel"
+  wait_for 'hyprctl -i "$NESTED_INSTANCE" eval "assert(_G.island_watch_clicks == false)" | grep -qx ok' "the Island to stop watching for clicks"
   harness_ipc takeover handback >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"status\":\"builtin\""*"\"claimsNotifications\":false"*"\"claimsOsd\":false"* ]]' "the Island to give the targets back"
   # Ao devolver, o servidor que nasce no lugar (o do Omarchy) não pode receber de

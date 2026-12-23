@@ -35,19 +35,18 @@ Scope {
     return { x: screen.x + pos.x, y: screen.y + pos.y, width: item.width * zoom, height: item.height * zoom };
   }
 
-  function outsidePress(event) {
-    if (!isTarget || underFullscreen || event.name !== "custom") return;
+  function outsidePress(cursor) {
+    if (!isTarget || underFullscreen) return;
     const surfaces = [barRow.leftPill, barRow.island, barRow.rightPill];
     if (barRow.banner.visible) surfaces.push(barRow.banner);
-    if (!BarPointerCore.outsideBarPress(event.data, surfaces.map(item => surfaceRect(item)))) return;
+    if (!BarPointerCore.outsideBarPress(cursor, surfaces.map(item => surfaceRect(item)))) return;
     bar.hideBanner();
     bar.closeAll();
   }
 
   Connections {
-    target: Hyprland
-    enabled: screenBar.isTarget && (screenBar.holdsFocus || screenBar.mode === "notif" || screenBar.bar.bannerEntry !== null)
-    function onRawEvent(event) { screenBar.outsidePress(event); }
+    target: screenBar.bar.outsideClick
+    function onPressed(cursor) { screenBar.outsidePress(cursor); }
   }
 
   // Tela de pausa do Pomodoro (spec 20): uma janela por monitor, só enquanto

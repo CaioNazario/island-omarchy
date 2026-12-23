@@ -709,6 +709,11 @@ Item {
     }
   }
 
+  // Um clique fora fecha: painel fixo, cartão, notificação ou banner.
+  readonly property OutsideClickSource outsideClick: OutsideClickSource {
+    watching: root.fixed || root.mode === "notif" || root.bannerEntry !== null
+  }
+
   Variants {
     model: Quickshell.screens
 

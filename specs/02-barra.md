@@ -79,7 +79,7 @@ A faixa reserva 28px no topo de cada monitor (2px de margem + 26px) no tamanho m
 
 Com modo fixo, cartão central, `notif` ou banner aberto, um clique fora das três pílulas e do banner fecha o conteúdo aberto e esconde o banner, sem apagar as notificações do histórico. O clique continua chegando à janela embaixo. A máscara da camada cobre somente as superfícies visíveis: a rolagem fora delas chega normalmente às janelas, inclusive com painel fixo aberto. Só o editor de ambientes mantém a máscara de tela inteira e o fundo modal.
 
-Os cliques esquerdo, direito e do meio são observados por binds `non_consuming` + `ignore_mods` em `hypr/island.lua`. O compositor publica `custom>>island-pointer-press,x,y` pelo dispatcher `event`, sem subprocesso. A barra compara o ponto global com as superfícies animadas e com zoom (`src/core/barPointer.ts`), apenas no monitor-alvo. Modos fixos e cartão continuam com foco de teclado exclusivo; `notif` e banner não tomam teclado. Os binds fazem parte da instalação, também no harness aninhado.
+Os cliques esquerdo, direito e do meio são observados por binds `non_consuming` + `ignore_mods` em `hypr/island.lua`. Eles publicam `custom>>island-pointer-press`, sem coordenadas e só enquanto há algo da Island que o clique fecha (`OutsideClickSource` liga e desliga `_G.island_watch_clicks` por `hyprctl eval`): o socket de eventos é lido por qualquer programa da sessão. A barra pega o ponto global com `hyprctl cursorpos` e o compara com as superfícies animadas e com zoom (`src/core/barPointer.ts`), apenas no monitor-alvo. Modos fixos e cartão continuam com foco de teclado exclusivo; `notif` e banner não tomam teclado. Os binds fazem parte da instalação, também no harness aninhado.
 
 ## Critérios de aceite
 

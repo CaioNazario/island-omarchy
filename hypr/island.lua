@@ -8,13 +8,14 @@ hl.unbind("SUPER + S")
 o.bind("SUPER + S", "Island: controles", "omarchy-shell island toggleQuick")
 
 -- A máscara da Island cobre só as superfícies: capturar a tela inteira
--- bloqueia a rolagem das janelas. `event` publica no socket do Hyprland sem
--- subprocesso; `non_consuming` preserva o clique original (Hyprland 0.57.2,
--- LuaBindingsToplevel.cpp e LuaBindingsDispatchers.cpp).
+-- bloqueia a rolagem das janelas. `non_consuming` preserva o clique original
+-- (Hyprland 0.57.2, LuaBindingsToplevel.cpp). O evento sai no socket que toda a
+-- sessão lê: só enquanto há algo da Island aberto (ela liga e desliga a
+-- variável), e sem a posição do clique.
+_G.island_watch_clicks = false
 for _, button in ipairs({ 272, 273, 274 }) do
   hl.bind("mouse:" .. button, function()
-    local pos = hl.get_cursor_pos()
-    hl.dispatch(hl.dsp.event(string.format("island-pointer-press,%.3f,%.3f", pos.x, pos.y)))
+    if _G.island_watch_clicks then hl.dispatch(hl.dsp.event("island-pointer-press")) end
   end, { non_consuming = true, ignore_mods = true, description = "Island: clique fora" })
 end
 

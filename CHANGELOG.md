@@ -19,6 +19,7 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 ### Fixed
 
 - The rounded ends of the pills and the island are smooth again on monitors with fractional scaling, and a gradient background no longer has a gray line along the top.
+- The outside-click shortcuts no longer publish click coordinates on the Hyprland event socket, and stay silent while nothing of the Island is open. If you load a copied `island.lua`, update it with `./install.sh`.
 
 ## [0.11.5] - 2026-12-19
 
