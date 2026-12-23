@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Changed
+
+- The environment editor opens inside the island instead of in a separate window over a dimmed screen. It grows to fit each tab, and long tabs scroll.
+
 ## [0.11.5] - 2026-12-19
 
 ### Changed

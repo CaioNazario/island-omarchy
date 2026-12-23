@@ -80,7 +80,7 @@ SettingsSection {
       clip: true
       // Espera uma pausa na digitação para não consultar a cada tecla.
       onTextEdited: debounce.restart()
-      Keys.onEscapePressed: page.bar.closeEditor()
+      Keys.onEscapePressed: page.bar.closeAll()
 
       IslandText {
         visible: field.text === ""

@@ -15,6 +15,8 @@ Item {
   required property var bar
   // O que este monitor mostra: o modo do alvo, ou `compact` nos demais.
   required property string displayMode
+  // Proxy de arraste do editor (spec 17), da camada da barra.
+  property var dragProxy: null
 
   signal clicked
 
@@ -266,6 +268,15 @@ Item {
         value: root.bar.osd.percent
         message: root.bar.osd.text
         interactive: false
+      }
+    }
+
+    Layer {
+      layerId: "editor"
+
+      EditorPanel {
+        bar: root.bar
+        dragProxy: root.dragProxy
       }
     }
 

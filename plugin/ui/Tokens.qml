@@ -125,8 +125,6 @@ QtObject {
   readonly property color btnGhostHover: Qt.alpha(accent, 0.10)
   readonly property color btnGhostActive: Qt.alpha(accent, 0.18)
   readonly property color editorTargetGlow: Qt.alpha(accent, 0.22)
-  readonly property color editorBg: panelBg
-  readonly property color editorDim: Qt.alpha(bg, 0.50)
   readonly property color divider: Qt.alpha(text, 0.16)
   readonly property color dividerFadeEnd: Qt.alpha(neutral800, 0)
 

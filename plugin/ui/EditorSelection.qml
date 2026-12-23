@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import "../core/environments.mjs" as EnvironmentsCore
 import "../core/environmentEditor.mjs" as EditorCore
 
-// Linha 3 do editor (specs/17 "Linha 3: seleção"): faixa de 40px, raio 12,
+// Linha 3 do editor (specs/17 "Linha 3: seleção"): faixa de 40px (a dica cresce em duas linhas), raio 12,
 // `neutral-900`, padding 0 8px 0 12px. Sem seleção, a dica; com seleção, o
 // widget, onde ele está e ‹ › · mover de pílula · remover.
 Rectangle {
@@ -16,7 +16,7 @@ Rectangle {
   readonly property var place: selected !== "" ? EnvironmentsCore.findWidget(bar.environment, selected) : null
   readonly property var info: selected !== "" ? bar.widgetInfo(selected) : null
 
-  implicitHeight: 40
+  implicitHeight: Math.max(40, place === null ? hint.implicitHeight + 16 : 0)
   radius: 12
   color: Tokens.neutral900
 
@@ -34,12 +34,14 @@ Rectangle {
     }
 
     IslandText {
+      id: hint
+
       Layout.fillWidth: true
       text: I18n.tr("Click a widget on the bar to move or remove it. Drag from the list onto a pill, or reorder by dragging on the bar itself.")
       px: 12
       font.weight: Tokens.weightBody
       color: Tokens.neutral400
-      elide: Text.ElideRight
+      wrapMode: Text.WordWrap
     }
   }
 

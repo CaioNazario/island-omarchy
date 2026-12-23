@@ -82,3 +82,13 @@ export function dropIndex(boxes: readonly SlotBox[], x: number): number | null {
   const hit = boxes.findIndex((box) => x >= box.x && x < box.x + box.width);
   return hit === -1 ? null : hit;
 }
+
+/** Anel 2 + padding 2×16 + cabeçalho com as abas 30 + gap 14 (EditorPanel.qml). */
+const PANEL_CHROME = 78;
+/** Folga até o fim da tela: a ilha nunca encosta na borda de baixo. */
+const PANEL_SCREEN_RESERVE = 48;
+
+/** Altura da ilha no modo `editor`: a da aba, até o fim da tela; daí a aba rola. */
+export function editorPanelHeight(pageHeight: number, screenHeight: number): number {
+  return Math.min(PANEL_CHROME + pageHeight, screenHeight - PANEL_SCREEN_RESERVE);
+}

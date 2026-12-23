@@ -97,7 +97,7 @@ Omarchy's own widgets (clock, audio, Bluetooth…) aren't offered: they expect O
 
 ### Environment editor
 
-Click the environment button, at the start of the left pill, to open the editor. In the **Environments** tab you can:
+Click the environment button, at the start of the left pill, to open the editor inside the island. In the **Environments** tab you can:
 
 - Create, rename, change the icon of and delete environments
 - Add widgets by clicking them in the catalog, or by dragging them onto a pill
@@ -106,7 +106,7 @@ Click the environment button, at the start of the left pill, to open the editor.
 
 ![The environment editor](https://raw.githubusercontent.com/CaioNazario/island-omarchy/dev/docs/screenshots/editor.png)
 
-Every change is saved right away. **Done**, `Esc`, a click on the dimmed background or another click on the environment button closes the editor.
+Every change is saved right away. **Done**, `Esc`, a click outside or another click on the environment button closes the editor.
 
 The other tabs are **Appearance** (see [Appearance](#appearance)), **Weather** (choose your city, see [Weather](#weather)) and **Settings** (who handles notifications and the OSD, see [Notifications](#notifications)).
 

@@ -139,7 +139,7 @@ ColumnLayout {
           text: page.env.name
           // Grava enquanto digita (spec 17).
           onTextEdited: page.bar.editorRename(text)
-          Keys.onEscapePressed: page.bar.closeEditor()
+          Keys.onEscapePressed: page.bar.closeAll()
 
           IslandText {
             visible: nameField.text === ""
@@ -257,7 +257,7 @@ ColumnLayout {
       px: 11.5
       font.weight: Tokens.weightBody
       color: Tokens.neutral500
-      elide: Text.ElideRight
+      wrapMode: Text.WordWrap
     }
 
     // Idioma da interface (specs/13 "Idioma"): vale para a Island inteira.

@@ -545,8 +545,39 @@ describe('IslandState music fixado', () => {
   });
 });
 
+describe('IslandState editor', () => {
+  it('specs/17: o mesmo gatilho abre e fecha, e Esc fecha', () => {
+    const state = new IslandState(new FakeScheduler());
+    state.openFromTrigger('editor');
+    expect(state.mode).toBe('editor');
+    expect(state.fixed).toBe(true);
+    state.openFromTrigger('editor');
+    expect(state.mode).toBe('compact');
+
+    state.openFromTrigger('editor');
+    expect(state.escape(false)).toBe('closed');
+    expect(state.mode).toBe('compact');
+  });
+
+  it('specs/17: trocar de ambiente e eventos automáticos não tiram a ilha do editor', () => {
+    const state = new IslandState(new FakeScheduler());
+    state.openFromTrigger('editor');
+    expect(state.environmentSwitched()).toBe(false);
+    expect(state.openAutomatic('music')).toBe(false);
+    expect(state.mode).toBe('editor');
+  });
+
+  it('specs/17: a altura acompanha a aba, medida pela UI', () => {
+    expect(getSize('editor', { editorHeight: 512 })).toEqual({
+      width: 660,
+      height: 512,
+      radius: 24,
+    });
+  });
+});
+
 describe('isFixedMode', () => {
-  it('só stack, calendar, quick, wifi, bt, ai, note e pomodoro tomam foco de teclado', () => {
+  it('só stack, calendar, quick, wifi, bt, ai, note, pomodoro e editor tomam foco de teclado', () => {
     expect(isFixedMode('compact')).toBe(false);
     expect(isFixedMode('notif')).toBe(false);
     expect(isFixedMode('music')).toBe(false);
@@ -561,6 +592,7 @@ describe('isFixedMode', () => {
     expect(isFixedMode('ai')).toBe(true);
     expect(isFixedMode('note')).toBe(true);
     expect(isFixedMode('pomodoro')).toBe(true);
+    expect(isFixedMode('editor')).toBe(true);
   });
 });
 
@@ -584,6 +616,7 @@ describe('getSize', () => {
       'mixer',
       'display',
       'battery',
+      'editor',
     ];
     const widths = modes.map((mode) => getSize(mode).width);
     expect(Math.max(...widths)).toBe(MAX_ISLAND_WIDTH);

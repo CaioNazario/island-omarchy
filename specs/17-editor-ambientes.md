@@ -2,18 +2,19 @@
 
 Origem: `design/markup.html` bloco `editing` (`envTabs`, `envNameVal`, `envIcons`, `delEnv`, `hasSel`/`noSel`, `catalog`, `setTargetLeft`/`setTargetRight`, `toggleAutoHide`); `design/logic.js` `placeW`, `openEditor`/`closeEditor`, `selPrev`/`selNext`/`selMove`/`selRemove`, `addEnv`, `delEnv`, `laneSh`.
 
-Painel na camada da barra (a mesma `PanelWindow` de tela cheia onde a ilha cresce) para criar, editar e excluir ambientes e escolher os widgets (specs 15 e 16). As regras de mover e inserir widget ficam em `src/core/environments.ts` (`placeWidget` segue `placeW`) e `src/core/environmentEditor.ts` (renomear, ícone, ‹ ›, trocar de pílula, rótulo da seleção, índice do soltar). O estado (aberto, pílula-alvo, selecionado) mora no `Bar.qml`; a UI em `EditorPanel.qml` (moldura), `EnvironmentsPage.qml` (as linhas abaixo), `EditorSelection.qml`, `EditorCatalog.qml`, `EditorDragArea.qml` e `EditorDragProxy.qml`.
+Modo `editor` da ilha (spec 03) para criar, editar e excluir ambientes e escolher os widgets (specs 15 e 16). As regras de mover e inserir widget ficam em `src/core/environments.ts` (`placeWidget` segue `placeW`) e `src/core/environmentEditor.ts` (renomear, ícone, ‹ ›, trocar de pílula, rótulo da seleção, índice do soltar). O estado (pílula-alvo, selecionado, aba) mora no `Bar.qml`; a UI em `EditorPanel.qml` (cabeçalho e rolagem), `EnvironmentsPage.qml` (as linhas abaixo), `EditorSelection.qml`, `EditorCatalog.qml`, `EditorDragArea.qml` e `EditorDragProxy.qml`.
 
 ## Abrir e fechar
 
-- Abre pelo clique no botão de ambiente (spec 15), no monitor daquela barra. Ao abrir, a ilha volta a `compact` e fecha tudo que estiver aberto.
-- Fecha por "Concluir", Esc, clique no fundo escurecido ou novo clique no botão de ambiente.
-- Toma o foco de teclado (`WlrKeyboardFocus.Exclusive` e a camada inteira como máscara, como um modo fixo) enquanto aberto. A barra continua clicável por cima do fundo. Esc com um modo da ilha aberto fecha o modo; com a ilha em `compact`, fecha o editor.
+- Abre pelo clique no botão de ambiente (spec 15), no monitor daquela barra: a ilha cresce para o modo fixo `editor`, no lugar do que estiver aberto.
+- Fecha por "Concluir", Esc, clique fora ou novo clique no botão de ambiente, como os outros modos fixos (spec 03). Clique na barra não fecha: é onde se seleciona e arrasta widget.
+- Trocar de ambiente com o editor aberto não abre o modo `env`.
 
-## Fundo e painel
+## Painel
 
-- Fundo: tela inteira, `bg` com 50% de opacidade, sem o blur de 2px do design.
-- Painel: centralizado, 880px, `top: 48px`, padding 16px, raio 20, `bg` com 94% de opacidade, anel 1px `neutral-800`, sem blur e sem sombra (spec 03, "Animação"). Colunas com gap 14px.
+- 660px (`MAX_ISLAND_WIDTH`), padding 16px, raio 24, com o fundo e a sombra da ilha. No design era um painel solto de 880px sobre fundo escurecido.
+- Altura: a da aba aberta + 78px de moldura, até 48px antes do fim da tela (`editorPanelHeight`); daí a aba rola e o cabeçalho fica. Colunas com gap 14px.
+- Com a ilha larga as pílulas encolhem, e os widgets que não cabem seguem a regra da spec 16 "Quando não cabe".
 
 ## Abas
 
@@ -47,7 +48,7 @@ Faixa de 40px, raio 12, `neutral-900`, padding 0 8px 0 12px.
 ## Linha 4: catálogo
 
 - Cabeçalho: "Widgets" 13px/500 + chip "N em uso" (11px, padding 1 7, raio 9, `neutral-900`). À direita, "Adicionar em" 11.5px `neutral-400` + seletor de duas opções **Esquerda | Direita** (22px, raio 11; escolhida `accent-800`/`accent-100`, outra `neutral-400`) que define a **pílula-alvo**.
-- Grade de 4 colunas, gap 6px, um cartão por widget do catálogo (spec 16):
+- Grade de 3 colunas (4 no design), gap 6px, um cartão por widget do catálogo (spec 16):
   - Cartão: padding 9px 10px, raio 12, `neutral-900`, hover `neutral-800`.
   - Conteúdo: bloco 30×30 raio 9 `accent-900` com ícone 16px `accent-300` · nome 12.5px/500 e descrição 11px `neutral-500`, ambos com reticências · marca 13px.
   - Fora do ambiente: marca `ph ph-plus` `neutral-400`, arrastável. Clique adiciona ao fim da pílula-alvo.

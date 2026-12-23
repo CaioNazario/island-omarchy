@@ -8,6 +8,7 @@ import {
   setEnvironmentIcon,
   stepWidget,
   usedCount,
+  editorPanelHeight,
 } from './environmentEditor.js';
 
 const env: Environment = {
@@ -88,5 +89,15 @@ describe('dropIndex', () => {
   it('no espaço livre (antes ou depois), vai para o fim', () => {
     expect(dropIndex(boxes, 20)).toBeNull();
     expect(dropIndex(boxes, 300)).toBeNull();
+  });
+});
+
+describe('editorPanelHeight', () => {
+  it('soma a moldura (anel, padding e cabeçalho com as abas) à altura da aba', () => {
+    expect(editorPanelHeight(400, 1080)).toBe(478);
+  });
+
+  it('para antes do fim da tela; o que sobra da aba rola', () => {
+    expect(editorPanelHeight(2000, 720)).toBe(672);
   });
 });

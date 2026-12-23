@@ -24,7 +24,8 @@ export type Mode =
   | 'osd'
   | 'mixer'
   | 'display'
-  | 'battery';
+  | 'battery'
+  | 'editor';
 
 const TRANSIENT_MS: Partial<Record<Mode, number>> = {
   notif: NOTIFICATION_MS,
@@ -42,7 +43,7 @@ function isTransient(mode: Mode): boolean {
   return mode in TRANSIENT_MS;
 }
 
-/** Modos fixos (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `pomodoro`, `mixer`, `display`, `battery`) tomam o foco de teclado (specs/03-ilha.md). */
+/** Modos fixos (`stack`, `calendar`, `quick`, `wifi`, `bt`, `ai`, `note`, `pomodoro`, `mixer`, `display`, `battery`, `editor`) tomam o foco de teclado (specs/03-ilha.md). */
 export function isFixedMode(mode: Mode): boolean {
   return mode !== 'compact' && !isTransient(mode);
 }
@@ -81,6 +82,8 @@ export interface SizeContext {
   pomodoroSettingsOpen?: boolean;
   /** Altura do modo `pomodoro`, de `pomodoroPanelHeight` em pomodoroPanel.ts. */
   pomodoroHeight?: number;
+  /** Altura do modo `editor`, de `editorPanelHeight` em environmentEditor.ts. */
+  editorHeight?: number;
 }
 
 /** Largura do maior modo; a barra mede o espaço das laterais com ela. */
@@ -134,6 +137,8 @@ export function getSize(mode: Mode, ctx: SizeContext = {}): Size {
       return { width: 440, height: ctx.batteryProfiles === false ? 142 : 225, radius: 24 };
     case 'ai':
       return { width: 480, height: ctx.aiHeight ?? 56, radius: 24 };
+    case 'editor':
+      return { width: MAX_ISLAND_WIDTH, height: ctx.editorHeight ?? 480, radius: 24 };
   }
 }
 
