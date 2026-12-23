@@ -5,7 +5,7 @@
 // reproduz o design quando as opções estão no padrão.
 
 import type { Appearance } from './appearance.js';
-import { contrastRatio, mix, parseHex, toHex, type Rgb } from './color.js';
+import { contrastRatio, fromHsl, hslOf, mix, parseHex, toHex, type Rgb } from './color.js';
 
 /** Uma cor de texto sobre a superfície e o contraste mínimo que ela precisa. */
 export interface Ink {
@@ -17,7 +17,7 @@ export interface SurfaceInput {
   look: Appearance;
   /** Fundo do tema da Island para esta superfície (`lane` ou `island`). */
   base: string;
-  gradientColors: [string, string, string];
+  gradientColors: string[];
   inks: Ink[];
   /** `decoration:blur:enabled` do Hyprland (spec 14, S9). */
   blurAvailable: boolean;
@@ -26,7 +26,7 @@ export interface SurfaceInput {
 export interface SurfaceGradient {
   /** Cor e opacidade sob as cores do gradiente: o shader pinta o fundo. */
   base: string;
-  colors: [string, string, string];
+  colors: string[];
   strength: number;
 }
 
@@ -122,16 +122,39 @@ export function cappedStrength(
   return Math.max(0, t);
 }
 
+/**
+ * Cor de uma paleta em faixas: cada uma cobre um trecho inteiro da superfície,
+ * então vale por si, e não a média. A luminosidade desce, com o matiz e a
+ * saturação intactos, até cada tinta ter o contraste mínimo sobre ela, com a
+ * mesma folga (`BACKDROP_SHARE`) das paletas de 3 cores.
+ */
+export function readableStop(color: string, strength: number, base: string, inks: Ink[]): string {
+  const backdropBase = withAlphaOf(parseHex(base), 1);
+  const hsl = hslOf(parseHex(color));
+  let light = 1;
+  const stop = () => fromHsl({ ...hsl, l: hsl.l * light });
+  const readable = () => {
+    const backdrop = mix(backdropBase, stop(), strength * BACKDROP_SHARE);
+    return inks.every((ink) => contrastRatio(parseHex(ink.color), backdrop) >= ink.min);
+  };
+  while (light > 0 && !readable()) light = round2(light - 0.01);
+  return toHex(stop());
+}
+
 function gradientOf(input: SurfaceInput, fill: Rgb): SurfaceGradient | null {
   const look = input.look;
   if (look.fill !== 'gradient' || !look.background) return null;
-  const strength = cappedStrength(
-    look.gradientStrength,
-    input.gradientColors,
-    input.base,
-    input.inks,
-  );
-  return { base: toHex(fill), colors: input.gradientColors, strength };
+  const { base, inks, gradientColors } = input;
+  const strength = look.gradientStrength;
+  if (gradientColors.length > 3) {
+    const colors = gradientColors.map((color) => readableStop(color, strength, base, inks));
+    return { base: toHex(fill), colors, strength };
+  }
+  return {
+    base: toHex(fill),
+    colors: gradientColors,
+    strength: cappedStrength(strength, gradientColors, base, inks),
+  };
 }
 
 function shadowOf(look: Appearance): number {

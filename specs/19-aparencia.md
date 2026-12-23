@@ -57,20 +57,22 @@ Decisões (2026-10-28):
 
 ## Gradiente
 
-`src/core/gradients.ts`. Paletas de 3 cores:
+`src/core/gradients.ts`. Tema, Aurora e Floresta têm 3 cores, que brilham nos cantos (omadock). As outras têm 5, em faixas que se fundem na ordem, da esquerda para a direita e levemente em arco (`gradient.frag`). As cores delas têm como referência os wallpapers abstratos do Rik Oostenbroek (núcleo quente, magenta e violeta, borda azul); nenhuma imagem dele entra no plugin.
 
 | id | Nome | Cores |
 |---|---|---|
 | `theme` | Tema | do tema do Omarchy (abaixo) |
 | `aurora` | Aurora | `#5dffb0` `#7fc4ff` `#c99cff` |
-| `sunset` | Pôr do sol | `#ff7a59` `#ff4f8b` `#ffc15e` |
-| `ocean` | Oceano | `#1e90ff` `#00c2c7` `#6a5cff` |
 | `forest` | Floresta | `#2e8b57` `#a3c95a` `#1f6f5c` |
-| `rose` | Rosa | `#ff9ac1` `#c86bfa` `#ffd1dc` |
-| `lavender` | Lavanda | `#b8a1ff` `#7aa2ff` `#f0b3ff` |
-| `ember` | Brasa | `#ff5e3a` `#ff9f1c` `#8b1e3f` |
-| `citrus` | Cítrico | `#ffd43b` `#94d82d` `#ff922b` |
-| `mono` | Mono | `#9aa0a6` `#5f6368` `#d0d4d8` |
+| `coral` | Coral | `#3ebbef` `#f05a09` `#f92e0d` `#fa3694` `#777af4` |
+| `flare` | Clarão | `#f4680f` `#fc6684` `#fb64ce` `#bb64ed` `#0e49cb` |
+| `neon` | Neon | `#351bc0` `#b13bea` `#e82cce` `#f55a53` `#ec9a4e` |
+| `horizon` | Horizonte | `#ea3706` `#f36f09` `#f29318` `#6ba2e6` `#0b7be8` |
+| `prism` | Prisma | `#0446c7` `#0392f0` `#71cfc3` `#c6c72a` `#f8a228` |
+| `lagoon` | Lagoa | `#031678` `#0672d5` `#6ab4e7` `#74cab2` `#8fa303` |
+| `orchid` | Orquídea | `#1d24c5` `#595df3` `#a191f4` `#e2ace1` `#f89c50` |
+| `halo` | Halo | `#4958e5` `#ac84ef` `#eba884` `#9ec48d` `#80b6f2` |
+| `dune` | Duna | `#5289d0` `#d0a3b7` `#d9925e` `#d97408` `#7d61cc` |
 
 Paleta **Tema**:
 
@@ -80,7 +82,7 @@ Paleta **Tema**:
 4. Se faltar, completa com o acento.
 5. Sem o arquivo, ou sem `accent` nele: `accent-300`, `accent-500` e `accent-700` da Island.
 
-Um id desconhecido no `settings.json` usa a paleta Tema.
+Um id desconhecido no `settings.json`, inclusive o de uma paleta que saiu (`sunset`, `ocean`, `rose`, `lavender`, `ember`, `citrus`, `mono`), usa a paleta Tema.
 
 Leitura (`OmarchyThemeColors.qml`): `~/.local/state/omarchy/current/theme/colors.toml`, no caminho fixo que o `omarchy-theme-set` usa. Na troca de tema, o `omarchy-theme-set` apaga o diretório do tema e põe o novo no lugar (`rm -rf` + `mv`), o que mataria um watch no `colors.toml`. Por isso a Island vigia o `current/theme.name`, regravado no mesmo arquivo depois do `mv`, e relê as cores quando ele muda.
 
@@ -97,6 +99,8 @@ Leitura (`OmarchyThemeColors.qml`): `~/.local/state/omarchy/current/theme/colors
 - **Sombra**: `shadowStrength`; na ilha aberta, 1.2× (até 1). Desligada ou sem fundo, 0.
 - **Gradiente**: o retângulo de fundo fica transparente e o shader pinta a base (a cor do fundo com a opacidade) e as cores por cima. A força é limitada para os textos continuarem legíveis (`cappedStrength`): a maior força, até a pedida, em que cada tinta atinge o contraste mínimo sobre o fundo médio (o tema misturado à média das 3 cores com 75% da força, como o omadock estima).
   - Em todas as superfícies: `text` a 4.5:1 e os rótulos `neutral-500` (`#9397ab`, widget de hardware e rótulos dos painéis) a 3:1. Fica entre 0.39 (Aurora) e 0.65 (Brasa). Só com o texto, as pílulas aceitariam a Aurora até 0.63, mas os rótulos do hardware sumiam sobre o verde.
+
+  - Paleta de 5 cores (`readableStop`): cada faixa cobre um trecho inteiro, então a força fica a pedida e cada cor desce de luminosidade, com matiz e saturação iguais, até as mesmas tintas lerem sobre ela, com os mesmos 75%.
 
 ### Render
 
@@ -152,7 +156,7 @@ O `Service.qml` lê `settings.json` `appearance` com `sanitizeAppearance` a cada
   - `ChoiceRow`: `ChoiceButton` de 88px.
   - `SliderRow` e `ChoiceRow` com dica põem o controle embaixo, na largura toda (`stacked`): ao lado, a dica ficava espremida na meia coluna. Quatro opções vão em grade 2×2.
 - **Cor** (`ColorSwatch`): círculo de 24px, anel `neutral-700` (hover `neutral-400`); escolhida, anel de 2px `accent`.
-- **Paleta** (`GradientTile`): faixa 64×30, raio 8, com as 3 cores em 0/50/100%, e o nome 11px embaixo. Escolhida: anel de 2px e nome `accent`.
+- **Paleta** (`GradientTile`): faixa 64×30, raio 8, com as cores em passos iguais, e o nome 11px embaixo. Escolhida: anel de 2px e nome `accent`.
 
 ### Seções
 
@@ -178,7 +182,7 @@ Escolher um preset grava o preset inteiro (`applyAppearancePreset`).
 
 **Tema**
 
-As linhas Tema (Nocturne · Alto contraste) e Realce (Roxo · Branco) da spec 17, que saíram da aba Ambientes. Valem para a barra inteira e gravam `theme` e `accent` (spec 13), fora de `appearance`.
+As linhas Tema (Padrão · Alto contraste) e Realce (Roxo · Branco) da spec 17, que saíram da aba Ambientes. Valem para a barra inteira e gravam `theme` e `accent` (spec 13), fora de `appearance`.
 
 **Fundo**
 
@@ -187,7 +191,7 @@ As linhas Tema (Nocturne · Alto contraste) e Realce (Roxo · Branco) da spec 17
 | Fundo — "Desligado, sobram só os ícones e o texto." | switch | sempre |
 | Preenchimento — "Uma cor, ou cores que se misturam, como nos temas do Zen e do Arc." | Sólido · Gradiente | fundo ligado |
 | Cor — "A do tema, nenhuma ou uma cor fixa." | Tema · Nenhuma, e as 10 cores sólidas embaixo | fundo ligado, sólido |
-| Paleta — "A Tema vem do acento e das cores do tema do Omarchy." | as 10 paletas (`GradientTile`), Tema primeiro, com as cores que ela tem agora | fundo ligado, gradiente |
+| Paleta — "A Tema vem do acento e das cores do tema do Omarchy." | as 12 paletas (`GradientTile`), Tema primeiro, com as cores que ela tem agora | fundo ligado, gradiente |
 | Força — "Quanto as cores cobrem o fundo. Cede o necessário para os textos continuarem legíveis." | slider 0–100% | fundo ligado, gradiente |
 | Opacidade do tema — "Opaca, ou 82% com o blur ligado, como no design." | switch | fundo ligado e cor diferente de Nenhuma |
 | Opacidade | slider 0–100% | idem, com "Opacidade do tema" desligada |
@@ -227,7 +231,6 @@ A borda fica por dentro da superfície (um `Rectangle` com `border` sobre o fund
 | Grão — "Granulado de filme sobre o fundo, sólido, translúcido ou com blur." | slider 0–100% | fundo ligado |
 
 ## Critérios de aceite
-
 
 - [x] Com o `settings.json` sem a chave de aparência, a barra fica igual à de antes (comparação de capturas no aninhado: só o relógio e os números de hardware mudam).
 - [x] O `make smoke` aplica o Vidro com cantos quadrados e blur e passa pelos hot-reloads sem erro no log.

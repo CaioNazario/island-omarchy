@@ -12,6 +12,8 @@
 //   3 colours: a -5 degree linear gradient (c3, 10 % -> 80 %) over two
 //              radial glows in the top corners: c2 at the top right
 //              (0 % -> 75 %) and c1 at the top left (10 % -> 70 %).
+//   5 colours (added by the Island): bands c1 -> c5 melting into each other
+//              along a 105 degree line, bent into an arc.
 //
 // Geometry follows CSS: linear gradients run along a line through the
 // centre whose length makes the corners land on 0 % and 100 %; radial ones
@@ -30,7 +32,9 @@ layout(std140, binding = 0) uniform buf {
     vec4 c1;
     vec4 c2;
     vec4 c3;
-    float count;      // 2 or 3
+    vec4 c4;
+    vec4 c5;
+    float count;      // 2, 3 or 5
     float strength;   // 0..1, how strongly the colours cover the base
     float radius;     // card corner radius, logical px
     vec2 size;        // card size, logical px
@@ -63,6 +67,15 @@ float radialT(vec2 p, vec2 c) {
     return length(p - centre) / r;
 }
 
+// Colour of the five bands at t (0..1).
+vec3 bands(float t) {
+    float s = clamp(t, 0.0, 1.0) * 4.0;
+    vec3 col = mix(c1.rgb, c2.rgb, smoothstep(0.0, 1.0, s));
+    col = mix(col, c3.rgb, smoothstep(1.0, 2.0, s));
+    col = mix(col, c4.rgb, smoothstep(2.0, 3.0, s));
+    return mix(col, c5.rgb, smoothstep(3.0, 4.0, s));
+}
+
 vec3 over(vec3 under, vec4 layer, float cover) {
     return mix(under, layer.rgb, clamp(cover * layer.a * strength, 0.0, 1.0));
 }
@@ -76,6 +89,11 @@ void main() {
     if (count < 2.5) {
         col = over(col, c2, ramp(linearT(p, -30.0), 0.3, 1.2));
         col = over(col, c1, ramp(linearT(p, 150.0), 0.3, 1.2));
+    } else if (count > 3.5) {
+        // Taller cards show more of the arc; on a pill it is a slight slant.
+        float across = p.x / size.x - 0.5;
+        float bend = 0.9 * across * across * min(1.0, size.y / size.x);
+        col = mix(col, bands(linearT(p, 105.0) + bend), strength);
     } else {
         col = over(col, c1, ramp(radialT(p, vec2(0.0, 0.0)), 0.1, 0.7));
         col = over(col, c2, ramp(radialT(p, vec2(0.95, 0.0)), 0.0, 0.75));

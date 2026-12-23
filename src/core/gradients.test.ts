@@ -29,19 +29,20 @@ magenta = "#ad8ee6"
 const ISLAND_RAMP: [string, string, string] = ['#d2cdff', '#9387dd', '#5a508f'];
 
 describe('GRADIENT_PRESETS', () => {
-  it('as 9 paletas do omadock, 3 cores cada, com nome em pt-BR', () => {
-    expect(GRADIENT_PRESETS.map((preset) => preset.id)).toEqual([
-      'aurora',
-      'sunset',
-      'ocean',
-      'forest',
-      'rose',
-      'lavender',
-      'ember',
-      'citrus',
-      'mono',
+  it('Aurora e Floresta do omadock (3 cores) e as 9 em faixas (5 cores)', () => {
+    expect(GRADIENT_PRESETS.map((preset) => [preset.id, preset.colors.length])).toEqual([
+      ['aurora', 3],
+      ['forest', 3],
+      ['coral', 5],
+      ['flare', 5],
+      ['neon', 5],
+      ['horizon', 5],
+      ['prism', 5],
+      ['lagoon', 5],
+      ['orchid', 5],
+      ['halo', 5],
+      ['dune', 5],
     ]);
-    for (const preset of GRADIENT_PRESETS) expect(preset.colors).toHaveLength(3);
     expect(GRADIENT_PRESETS[0]).toEqual({
       id: 'aurora',
       name: 'Aurora',
@@ -51,7 +52,7 @@ describe('GRADIENT_PRESETS', () => {
 
   it('a paleta Tema vem antes das fixas', () => {
     expect(GRADIENT_IDS[0]).toBe('theme');
-    expect(GRADIENT_IDS).toHaveLength(10);
+    expect(GRADIENT_IDS).toHaveLength(12);
   });
 });
 
@@ -99,7 +100,7 @@ describe('themeGradientColors', () => {
 
 describe('gradientColors', () => {
   it('paleta fixa pelo id', () => {
-    expect(gradientColors('mono', {}, ISLAND_RAMP)).toEqual(['#9aa0a6', '#5f6368', '#d0d4d8']);
+    expect(gradientColors('forest', {}, ISLAND_RAMP)).toEqual(['#2e8b57', '#a3c95a', '#1f6f5c']);
   });
 
   it('Tema e id desconhecido usam a paleta do tema', () => {
@@ -107,5 +108,7 @@ describe('gradientColors', () => {
     const theme = themeGradientColors(named, ISLAND_RAMP);
     expect(gradientColors('theme', named, ISLAND_RAMP)).toEqual(theme);
     expect(gradientColors('arco-íris', named, ISLAND_RAMP)).toEqual(theme);
+    // Paleta que saiu, ainda gravada no `settings.json`.
+    expect(gradientColors('sunset', named, ISLAND_RAMP)).toEqual(theme);
   });
 });

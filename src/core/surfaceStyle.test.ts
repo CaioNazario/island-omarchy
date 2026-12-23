@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_APPEARANCE, type Appearance } from './appearance.js';
-import { contrastRatio, mix, parseHex } from './color.js';
-import { cappedStrength, surfaceStyle, type SurfaceInput } from './surfaceStyle.js';
+import { contrastRatio, hslOf, mix, parseHex } from './color.js';
+import { cappedStrength, readableStop, surfaceStyle, type SurfaceInput } from './surfaceStyle.js';
 
 const AURORA: [string, string, string] = ['#5dffb0', '#7fc4ff', '#c99cff'];
+const CORAL = ['#3ebbef', '#f05a09', '#f92e0d', '#fa3694', '#777af4'];
 const TEXT_INK = { color: '#e9e9ed', min: 4.5 };
 // `neutral-500` do Nocturne.
 const LABEL_INK = { color: '#9397ab', min: 3 };
@@ -101,6 +102,35 @@ describe('surfaceStyle', () => {
     );
     expect(style.gradient!.strength).toBeLessThan(1);
     expect(style.gradient!.strength).toBeGreaterThan(0);
+  });
+
+  it('paleta em faixas: a força fica a pedida e cada cor escurece até os textos lerem sobre ela', () => {
+    const inks = [TEXT_INK, LABEL_INK];
+    const style = surfaceStyle(
+      input({ fill: 'gradient', gradientStrength: 0.8 }, { inks, gradientColors: CORAL }),
+    );
+    expect(style.gradient!.strength).toBe(0.8);
+    expect(style.gradient!.colors).toHaveLength(5);
+    for (const color of style.gradient!.colors) {
+      const backdrop = mix(parseHex('#161826'), parseHex(color), 0.8 * 0.75);
+      for (const ink of inks) {
+        expect(contrastRatio(parseHex(ink.color), backdrop)).toBeGreaterThanOrEqual(ink.min);
+      }
+    }
+  });
+});
+
+describe('readableStop', () => {
+  it('cor que já deixa os textos legíveis não muda', () => {
+    expect(readableStop('#0347b7', 0.3, '#161826', [TEXT_INK, LABEL_INK])).toBe('#0347b7');
+  });
+
+  it('cor clara escurece sem mudar o matiz nem a saturação', () => {
+    const before = hslOf(parseHex('#e2ace1'));
+    const after = hslOf(parseHex(readableStop('#e2ace1', 1, '#161826', [TEXT_INK, LABEL_INK])));
+    expect(after.l).toBeLessThan(before.l);
+    expect(after.h).toBeCloseTo(before.h, 1);
+    expect(after.s).toBeCloseTo(before.s, 1);
   });
 });
 

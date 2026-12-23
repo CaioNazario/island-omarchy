@@ -135,3 +135,13 @@ export function oklch(l: number, c: number, hue: number, alpha = 1): Rgb {
     a: alpha,
   };
 }
+
+/** Volta do `hslOf`; opaca. */
+export function fromHsl({ h, s, l }: Hsl): Rgb {
+  const reach = s * Math.min(l, 1 - l);
+  const channel = (n: number) => {
+    const k = (n + Math.max(0, h) * 12) % 12;
+    return l - reach * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+  };
+  return { r: channel(0), g: channel(8), b: channel(4), a: 1 };
+}

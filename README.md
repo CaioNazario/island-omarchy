@@ -122,8 +122,8 @@ The **Appearance** tab of the editor styles the pills, the Island and the notifi
 
 - **Size**: Automatic, Small, Medium or Large. It scales the whole Island UI (bar, open Island, panels and editor). On Automatic, each monitor gets its own size: small on laptops and fractional scaling, large on QHD and 4K at scale 1. On small monitors the size drops until everything fits.
 - **Style**: two presets. *Default* is the original design and undoes every tweak; *Glass* is a gradient with film grain.
-- **Theme**: Nocturne or High contrast, with a purple or white accent.
-- **Background**: on or off; solid (the theme color, none, or one of 10 dark colors) or a gradient (9 palettes, plus one taken from your Omarchy theme). The gradient strength backs off as needed to keep text readable. Opacity follows the theme or is set by hand.
+- **Theme**: Default or High contrast, with a purple or white accent.
+- **Background**: on or off; solid (the theme color, none, or one of 10 dark colors) or a gradient (11 palettes, plus one taken from your Omarchy theme). The gradient strength backs off as needed to keep text readable. Opacity follows the theme or is set by hand.
 - **Shape**: the design's corners, rounded with a chosen radius, square, or the same rounding as your Hyprland windows.
 - **Shadow** and **border**: on or off, with strength, width and opacity.
 - **Effects**: compositor blur behind the bar and film grain over the background.

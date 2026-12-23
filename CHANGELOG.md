@@ -10,6 +10,8 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ### Changed
 
+- New gradient palettes: Coral, Flare, Neon, Horizon, Prism, Lagoon, Orchid, Halo and Dune, each with five colors melting across the bar. They replace Sunset, Ocean, Rose, Lavender, Ember, Citrus and Mono; a bar using one of those falls back to the Theme palette.
+- The Nocturne theme is now called Default.
 - The environment editor opens inside the island instead of in a separate window over a dimmed screen. It grows to fit each tab, and long tabs scroll.
 
 ## [0.11.5] - 2026-12-19

@@ -78,7 +78,7 @@ Dois dos temas do design (`THEMES` em design/logic.js), escolhidos no editor de 
 
 | Tema | Base | Superfícies |
 |---|---|---|
-| Nocturne (padrão) | os tokens acima | pílulas e ilha em `bg` opaco |
+| Padrão (id `Nocturne`) | os tokens acima | pílulas e ilha em `bg` opaco |
 | Alto contraste | `bg` `#0b0c12`, `text` `#f7f8fc`, neutros do design; passos 5–7 do acento puxados para cima, `accent` = `accent-400` | `#0b0c12` |
 
 - O Alto contraste do design também aumenta a saturação do acento em 25%; a Island usa a escala normal.

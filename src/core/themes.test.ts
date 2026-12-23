@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ACCENT_IDS, THEME_IDS, themeColors, withAlpha } from './themes.js';
+import { ACCENT_IDS, THEME_IDS, THEME_NAMES, themeColors, withAlpha } from './themes.js';
 
 describe('themeColors', () => {
   it('os dois temas, todos com 9 neutros e 9 passos de acento', () => {
     expect(THEME_IDS).toEqual(['Nocturne', 'Alto contraste']);
+    // O id guardado continua `Nocturne`; na tela é Default/Padrão.
+    expect(THEME_NAMES.Nocturne).toBe('Default');
     for (const id of THEME_IDS) {
       const theme = themeColors(id);
       expect(theme.neutrals).toHaveLength(9);

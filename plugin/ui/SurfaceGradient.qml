@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 // Fundo em gradiente da `SoftSurface` (specs/19-aparencia.md "Gradiente"):
-// o shader do omadock pinta a base (a cor do fundo com a opacidade) e as 3
+// o shader pinta a base (a cor do fundo com a opacidade) e as 3 ou 5
 // cores por cima, recortado pelo raio. A força anima ao mudar pela aba.
 ShaderEffect {
   id: fill
@@ -17,7 +17,9 @@ ShaderEffect {
   property color c1: colors[0]
   property color c2: colors[1]
   property color c3: colors[2]
-  property real count: 3
+  property color c4: colors[3] || "transparent"
+  property color c5: colors[4] || "transparent"
+  property real count: colors.length
   property real strength: gradient ? gradient.strength : 0
   property real radius: cornerRadius
   property size size: Qt.size(width, height)

@@ -12,7 +12,7 @@ export const THEME_IDS = ['Nocturne', 'Alto contraste'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export const THEME_NAMES: Readonly<Record<ThemeId, string>> = {
-  Nocturne: msg('Nocturne'),
+  Nocturne: msg('Default'),
   'Alto contraste': msg('High contrast'),
 };
 
