@@ -6,7 +6,7 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ### Added
 
-- A gear on the compact island, and another next to the calendar in the center card, open the editor without a trip to the left end of the bar.
+- A gear on the compact island opens the editor without a trip to the left end of the bar.
 
 ### Changed
 

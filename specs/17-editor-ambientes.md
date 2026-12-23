@@ -6,7 +6,7 @@ Modo `editor` da ilha (spec 03) para criar, editar e excluir ambientes e escolhe
 
 ## Abrir e fechar
 
-- Abre pelo clique no botão de ambiente (spec 15), na engrenagem da ilha compacta (spec 03) ou na do cartão central (spec 06), no monitor daquela barra: a ilha cresce para o modo fixo `editor`, no lugar do que estiver aberto.
+- Abre pelo clique no botão de ambiente (spec 15) ou na engrenagem da ilha compacta (spec 03), no monitor daquela barra: a ilha cresce para o modo fixo `editor`, no lugar do que estiver aberto.
 - Fecha por "Concluir", Esc, clique fora ou novo clique no botão de ambiente, como os outros modos fixos (spec 03). Clique na barra não fecha: é onde se seleciona e arrasta widget.
 - Trocar de ambiente com o editor aberto não abre o modo `env`.
 
