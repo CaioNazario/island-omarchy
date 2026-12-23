@@ -98,17 +98,21 @@ ColumnLayout {
     Repeater {
       model: catalog.bar.pluginWidgets.catalog
 
-      // Largura de uma coluna da grade de cima: com menos cartões que colunas, o
-      // `fillWidth` esticaria um só pela linha inteira.
       CatalogCard {
         required property var modelData
 
-        Layout.fillWidth: false
-        Layout.preferredWidth: (catalog.width - (catalog.columns - 1) * 6) / catalog.columns
         bar: catalog.bar
         widgetId: modelData.id
         dragProxy: catalog.dragProxy
       }
+    }
+
+    // Um cartão sozinho fica numa coluna só. A largura dele não pode sair de
+    // `catalog.width`: vira a largura mínima da página, que não encolhe mais.
+    Item {
+      Layout.fillWidth: true
+      Layout.preferredWidth: 1
+      visible: catalog.bar.pluginWidgets.catalog.length === 1
     }
   }
 }

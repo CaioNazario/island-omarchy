@@ -45,6 +45,24 @@ ShellRoot {
             description: "Plugin de mentira do harness",
             firstParty: false
           }
+        },
+        // Dois ou mais cartões, com descrição longa: o catálogo do editor não
+        // pode passar da largura da ilha (specs/17).
+        "dev.fake.long": {
+          component: Qt.createComponent(Qt.resolvedUrl("FakePluginWidget.qml")),
+          metadata: {
+            displayName: "Descrição longa",
+            description: "One bar icon and one panel: per-provider full-year activity graph, a grid of review/assignment counts, and click-to-open queues",
+            firstParty: false
+          }
+        },
+        "dev.fake.short": {
+          component: Qt.createComponent(Qt.resolvedUrl("FakePluginWidget.qml")),
+          metadata: {
+            displayName: "Outro widget",
+            description: "Opens a window",
+            firstParty: false
+          }
         }
       })
   }
