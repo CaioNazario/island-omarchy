@@ -14,6 +14,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 - The Nocturne theme is now called Default.
 - The environment editor opens inside the island instead of in a separate window over a dimmed screen. It grows to fit each tab, and long tabs scroll.
 
+### Fixed
+
+- The rounded ends of the pills and the island are smooth again on monitors with fractional scaling, and a gradient background no longer has a gray line along the top.
+
 ## [0.11.5] - 2026-12-19
 
 ### Changed

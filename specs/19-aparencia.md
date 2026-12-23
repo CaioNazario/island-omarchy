@@ -106,9 +106,11 @@ Leitura (`OmarchyThemeColors.qml`): `~/.local/state/omarchy/current/theme/colors
 
 O gradiente é o `SurfaceGradient` (o shader), carregado por um `Loader` só quando a superfície tem gradiente, sobre o retângulo de fundo (que fica transparente) e sob o brilho e o halo. A força anima em 300ms.
 
-O grão é o `SurfaceGrain` (`grain.frag`), também num `Loader`, ativo só com grão acima de 0, sobre o fundo e o gradiente e sob o brilho e o halo: pontos cinza estáticos, um por pixel lógico, cada um com alfa aleatório até 0.27 × `grain`, interpolados entre vizinhos e recortados pelo raio.
+O grão é o `SurfaceGrain` (`grain.frag`), também num `Loader`, ativo só com grão acima de 0, sobre o fundo e o gradiente e sob o brilho e o halo: pontos cinza estáticos, um por pixel lógico, cada um com alfa aleatório até 0.27 × `grain`, interpolados entre vizinhos.
 
-O `Tokens.qml` calcula `pillStyle` e `islandStyle` com `surfaceStyle`. A `SoftSurface` escolhe o seu e pinta o fundo com `fill`, e o brilho e o halo só com `finish`. O 1px de brilho no topo (`inset 0 1px 0`) só aparece sobre fundo opaco: atrás de um fundo translúcido, o branco clarearia a superfície inteira.
+O fundo, o gradiente, o grão, o brilho e o halo entram sem raio próprio num `RoundClip`, que recorta tudo uma vez só com `roundclip.frag`: a curva suaviza em 1.4 pixel da tela, em qualquer escala de monitor e zoom. O `ClippingRectangle` do Quickshell serrilhava os cantos em escala fracionada, e arredondar também no shader endurecia a borda.
+
+O `Tokens.qml` calcula `pillStyle` e `islandStyle` com `surfaceStyle`. A `SoftSurface` escolhe o seu e pinta o fundo com `fill`, e o brilho e o halo só com `finish`. O 1px de brilho no topo (`inset 0 1px 0`) fica por cima do fundo e só aparece quando ele é opaco.
 
 ## Banner
 

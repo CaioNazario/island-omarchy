@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell.Widgets
 
 // Acabamento do design v5 (specs/01-design-tokens.md "Superfícies") das
 // pílulas e da ilha: brilho de cima para baixo, halo do acento embaixo,
@@ -32,30 +31,21 @@ Item {
     expandedStrength: soft.style.shadowExpanded
   }
 
-  // `inset 0 1px 0 rgba(255,255,255,.07)`: o fundo deixa 1px do brilho à
-  // mostra no topo, acompanhando o raio. Com fundo translúcido o branco
-  // apareceria por trás dele inteiro: o brilho só fica sobre fundo opaco.
-  ClippingRectangle {
+  RoundClip {
     anchors.fill: parent
     radius: soft.radius
-    color: soft.style.finish && soft.opaqueFill ? Qt.rgba(1, 1, 1, 0.07) : "transparent"
 
     Rectangle {
-      id: fillRect
-
       anchors.fill: parent
-      anchors.topMargin: soft.opaqueFill ? 1 : 0
-      radius: soft.radius
       color: soft.style.fill
     }
 
     Loader {
-      anchors.fill: fillRect
+      anchors.fill: parent
       active: soft.style.gradient !== null
 
       sourceComponent: SurfaceGradient {
         gradient: soft.style.gradient
-        cornerRadius: soft.radius
       }
     }
 
@@ -65,8 +55,16 @@ Item {
 
       sourceComponent: SurfaceGrain {
         strength: soft.style.grain
-        cornerRadius: soft.radius
       }
+    }
+
+    // `inset 0 1px 0 rgba(255,255,255,.07)`, por cima do fundo.
+    Rectangle {
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 1
+      visible: soft.style.finish && soft.opaqueFill
+      color: Qt.rgba(1, 1, 1, 0.07)
     }
 
     SurfaceHalo {
