@@ -116,3 +116,4 @@ WifiHeader 1.0 WifiHeader.qml
 WifiInfoArea 1.0 WifiInfoArea.qml
 WifiNetworkEntry 1.0 WifiNetworkEntry.qml
 WifiView 1.0 WifiView.qml
+YearProgress 1.0 YearProgress.qml

@@ -4,7 +4,7 @@ import QtQuick
 import "../core/calendar.mjs" as CalendarCore
 
 // Cabeçalho dos dias e semanas visíveis (specs/06-calendario.md "Grade"):
-// hoje `accent-600`/`neutral-100`/600; do mês `text`; fora do mês `neutral-700`.
+// hoje de vidro com realce/`accent-100`/600; do mês `text`; fora do mês `neutral-700`.
 // Tamanhos do modo `calendar` por padrão; o cartão passa os seus.
 Column {
   id: days
@@ -58,12 +58,15 @@ Column {
           width: days.width / 7
           height: days.cellHeight
 
-          Rectangle {
+          Item {
             anchors.centerIn: parent
             width: days.pillWidth
             height: days.pillHeight
-            radius: height / 2
-            color: cell.today ? Tokens.accent600 : "transparent"
+
+            GlassSelector {
+              shown: cell.today
+              accented: true
+            }
           }
 
           IslandText {
@@ -71,7 +74,7 @@ Column {
             text: cell.modelData.day
             px: days.numberPx
             font.weight: cell.today ? Font.DemiBold : Tokens.weightBody
-            color: cell.today ? Tokens.neutral100 : cell.modelData.kind === "in-month" ? Tokens.text : Tokens.neutral700
+            color: cell.today ? Tokens.accent100 : cell.modelData.kind === "in-month" ? Tokens.text : Tokens.neutral700
           }
         }
       }

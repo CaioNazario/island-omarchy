@@ -101,3 +101,45 @@ export function sourceGlyph(identity) {
     var _a;
     return (_a = SOURCE_GLYPHS[identity.trim().toLowerCase()]) !== null && _a !== void 0 ? _a : MUSIC_NOTE_GLYPH;
 }
+function isHyprClient(value) {
+    if (typeof value !== 'object' || value === null)
+        return false;
+    const client = value;
+    // O endereço entra num dispatch em Lua: só passa o formato do Hyprland.
+    return /^0x[0-9a-f]+$/.test(String(client.address)) && typeof client.class === 'string';
+}
+function parseClients(json) {
+    try {
+        const parsed = JSON.parse(json);
+        return Array.isArray(parsed) ? parsed.filter(isHyprClient) : [];
+    }
+    catch (_error) {
+        return [];
+    }
+}
+const MPRIS_PREFIX = 'org.mpris.MediaPlayer2.';
+/**
+ * Endereço da janela do player na saída de `hyprctl clients -j`, ou `null`.
+ * O Chromium e derivados põem o pid no nome do barramento
+ * (`brave.instance2155`); o `DesktopEntry` do Brave é `chromium-browser`, que
+ * não é a classe da janela. Os outros players são achados pela classe.
+ */
+export function findPlayerWindow(player, clientsJson) {
+    var _a, _b, _c, _d;
+    const clients = parseClients(clientsJson);
+    const bus = player.dbusName.replace(MPRIS_PREFIX, '').toLowerCase();
+    const pid = Number((_b = (_a = /\.instance(\d+)$/.exec(bus)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : 0);
+    const app = (_c = bus.split('.')[0]) !== null && _c !== void 0 ? _c : '';
+    const names = [player.identity, player.desktopEntry].map((name) => name.toLowerCase());
+    const byPid = clients.filter((client) => pid > 0 && client.pid === pid);
+    const own = byPid.length > 0
+        ? byPid
+        : clients.filter((client) => {
+            const cls = client.class.toLowerCase();
+            return cls !== '' && (names.includes(cls) || cls.split(/[^a-z0-9]+/).includes(app));
+        });
+    // A janela com a faixa no título é a da aba que toca; senão, a mais recente.
+    const playing = own.filter((client) => player.title !== '' && String(client.title).includes(player.title));
+    const [best] = (playing.length > 0 ? playing : own).sort((a, b) => a.focusHistoryID - b.focusHistoryID);
+    return (_d = best === null || best === void 0 ? void 0 : best.address) !== null && _d !== void 0 ? _d : null;
+}

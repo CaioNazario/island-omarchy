@@ -118,3 +118,16 @@ export function todayTitle(today, lang) {
     const shown = lang === 'pt-BR' ? `${day.charAt(0).toLowerCase()}${day.slice(1)}` : day;
     return tr(lang, 'Today, {day}', { day: shown });
 }
+/**
+ * Quanto do ano já passou, em dias completos: 1º de janeiro é 0% e 31 de
+ * dezembro arredonda para 100%. Mesma conta do painel de relógio do Omarchy
+ * (plugins/panels/clock/Model.js `yearProgress`).
+ */
+export function yearProgress(today) {
+    const year = today.getFullYear();
+    // Em UTC, para a troca de horário de verão não encurtar um dia.
+    const start = Date.UTC(year, 0, 1);
+    const elapsed = Date.UTC(year, today.getMonth(), today.getDate()) - start;
+    const fraction = elapsed / (Date.UTC(year + 1, 0, 1) - start);
+    return { year, fraction, percent: Math.round(fraction * 100) };
+}
