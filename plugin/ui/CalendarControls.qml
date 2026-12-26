@@ -16,13 +16,16 @@ Row {
 
   spacing: 4
 
-  Rectangle {
+  // Botão sempre de vidro (spec 19 "Seletor"); no hover, o texto acende.
+  Item {
     visible: controls.showToggle
     anchors.verticalCenter: parent.verticalCenter
     implicitWidth: toggle.implicitWidth + 16
     implicitHeight: controls.toggleHeight
-    radius: height / 2
-    color: toggleArea.containsMouse ? Tokens.neutral800 : Tokens.neutral900
+
+    GlassSelector {
+      shown: true
+    }
 
     Row {
       id: toggle
@@ -35,13 +38,14 @@ Row {
         text: controls.bar.calendarView === "week" ? I18n.tr("Month") : I18n.tr("Week")
         px: controls.textPx
         font.weight: Tokens.weightBody
+        color: toggleArea.containsMouse ? Tokens.text : Tokens.neutral300
       }
 
       PhIcon {
         anchors.verticalCenter: parent.verticalCenter
         glyph: controls.bar.calendarView === "week" ? "caret-down" : "caret-up"
         size: 10
-        color: Tokens.neutral300
+        color: toggleArea.containsMouse ? Tokens.text : Tokens.neutral300
       }
     }
 

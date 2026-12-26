@@ -128,7 +128,7 @@ O vidro liga o blur sozinho e dispensa o acabamento do design (brilho e halo) e 
 
 ### Seletor
 
-O destaque de um item selecionado ou sob o ponteiro é o `GlassSelector`, de vidro **em qualquer estilo de fundo**: película de 9% do `text` (destaque neutro) ou 22% do realce (a escolha), com a mesma luz, em fade de 150ms. Usam: botões e widgets da barra, botão de ambiente, `ChoiceButton`, abas do editor e de ambiente, ícones do ambiente, `SegmentedSwitch`, segmentado do Pomodoro, listas de Wi‑Fi e Bluetooth, notificações, controles de música, mês do calendário, mixer, `SmallButton` (a engrenagem da ilha entre eles), mudo, ícone de volume, busca de cidade, criar/excluir ambiente e o widget selecionado na edição. Dentro da ilha não há blur próprio: o compositor só borra o que está atrás da janela.
+O destaque de um item selecionado ou sob o ponteiro é o `GlassSelector`, de vidro **em qualquer estilo de fundo**: película de 9% do `text` (destaque neutro) ou 22% do realce (a escolha), com a mesma luz, em fade de 150ms. Usam: botões e widgets da barra, botão de ambiente, `ChoiceButton`, abas do editor e de ambiente, ícones do ambiente, `SegmentedSwitch`, segmentado do Pomodoro, listas de Wi‑Fi e Bluetooth, notificações, controles de música, mês do calendário, dia de hoje e botão Mês/Semana, mixer, `SmallButton` (a engrenagem da ilha entre eles), mudo, ícone de volume, busca de cidade, criar/excluir ambiente e o widget selecionado na edição. Dentro da ilha não há blur próprio: o compositor só borra o que está atrás da janela.
 
 ## Banner
 

@@ -9,6 +9,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 - Click the music island, outside its controls, to jump to the window that is playing.
 - Year progress in the calendar, in the island card and in the compact calendar, like the one in the Omarchy clock panel.
 
+### Changed
+
+- Today and the Month/Week button in the calendar are now glass, like the other highlights.
+
 ### Fixed
 
 - The Wi-Fi panel lists the networks around you again, not just the connected one: it never started the scan.
