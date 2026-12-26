@@ -4,6 +4,8 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-26
+
 ### Added
 
 - Click the music island, outside its controls, to jump to the window that is playing.
