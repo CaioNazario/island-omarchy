@@ -326,6 +326,15 @@ ShellRoot {
       return bar.mode; // qmllint disable missing-property
     }
 
+    // Busca de redes (spec 08): o que a barra pede e o que o adaptador faz;
+    // sem adaptador Wi‑Fi (CI), os dois são iguais.
+    function wifiScan(): string {
+      const bar = barLoader.item; // qmllint disable missing-property
+      if (!bar) return "no bar";
+      const wifi = bar.system.wifi; // qmllint disable missing-property
+      return wifi.scanning + " " + (wifi.device ? wifi.device.scannerEnabled : wifi.scanning) + " " + wifi.radioOn;
+    }
+
     // Widget de plugin de mentira no monitor capturado: `toggle` clica nele;
     // devolve se o painel está aberto e onde ele abre (spec 16).
     function pluginWidget(action: string): string {

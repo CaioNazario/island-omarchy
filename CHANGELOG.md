@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+
+- The Wi-Fi panel lists the networks around you again, not just the connected one: it never started the scan.
+
 ## [0.12.0] - 2026-12-23
 
 ### Added

@@ -156,6 +156,7 @@ Item {
     dictation.watching: ["quick", "wifi", "bt"].includes(root.mode)
     display.watching: root.mode === "display"
     battery.watching: root.mode === "battery"
+    wifi.scanning: root.mode === "wifi" && sources.wifi.radioOn
     wifiDetails.watching: root.mode === "wifi" && sources.wifi.radioOn
     display.screenName: root.targetScreen
     // Fontes só de widget rodam só com o widget no ambiente ativo (spec 16).

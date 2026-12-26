@@ -20,6 +20,16 @@ Scope {
   // Rede que esta ilha mandou conectar com senha: só ela volta ao painel.
   property string pendingSsid: ""
 
+  // A busca só roda com `wifi` aberto (ligado no Bar.qml), como a do Bluetooth.
+  // Sem ela, o Quickshell só entrega a rede conectada, mesmo que o
+  // NetworkManager já conheça as vizinhas.
+  property bool scanning: false
+
+  onScanningChanged: if (device) device.scannerEnabled = scanning
+  // O adaptador que some e volta (suspensão) nasce com a busca desligada.
+  onDeviceChanged: if (device && scanning) device.scannerEnabled = true
+  Component.onDestruction: if (device && scanning) device.scannerEnabled = false
+
   signal connectFailed(string ssid, string message)
 
   function findDevice() {
@@ -31,11 +41,6 @@ Scope {
 
   function setRadio(on) {
     Networking.wifiEnabled = on;
-  }
-
-  /** A busca só roda com `wifi` aberto, como a do Bluetooth. */
-  function setScanning(on) {
-    if (device) device.scannerEnabled = on;
   }
 
   function networkFor(ssid) {

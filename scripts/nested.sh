@@ -200,6 +200,14 @@ smoke() {
   press_outside
   wait_for '[[ "$(harness_ipc mode)" == compact ]]' "an outside press to close a fixed panel"
   wait_for 'hyprctl -i "$NESTED_INSTANCE" eval "assert(_G.island_watch_clicks == false)" | grep -qx ok' "the Island to stop watching for clicks"
+  # Regressão: ninguém ligava a busca de redes, e o painel só mostrava a rede
+  # conectada. Com o rádio desligado não há o que buscar.
+  if [[ "$(harness_ipc wifiScan)" == *" true" ]]; then
+    harness_ipc open wifi >/dev/null
+    wait_for '[[ "$(harness_ipc wifiScan)" == "true true true" ]]' "the Wi-Fi panel to start scanning"
+    press_outside
+    wait_for '[[ "$(harness_ipc wifiScan)" == "false false true" ]]' "the scan to stop with the Wi-Fi panel closed"
+  fi
   harness_ipc takeover handback >/dev/null
   wait_for '[[ "$(harness_ipc takeover status)" == *"\"status\":\"builtin\""*"\"claimsNotifications\":false"*"\"claimsOsd\":false"* ]]' "the Island to give the targets back"
   # Ao devolver, o servidor que nasce no lugar (o do Omarchy) não pode receber de
