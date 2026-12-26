@@ -107,7 +107,7 @@ export function getSize(mode: Mode, ctx: SizeContext = {}): Size {
     case 'osd':
       return { width: 320, height: 36, radius: 18 };
     case 'calendar':
-      return { width: 480, height: ctx.calendarView === 'month' ? 214 : 150, radius: 24 };
+      return { width: 480, height: ctx.calendarView === 'month' ? 224 : 150, radius: 24 };
     case 'quick':
       return { width: 660, height: ctx.quickEnergyOpen ? 94 : 46, radius: 23 };
     case 'wifi':

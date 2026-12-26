@@ -7,6 +7,7 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 ### Added
 
 - Click the music island, outside its controls, to jump to the window that is playing.
+- Year progress in the calendar, in the island card and in the compact calendar, like the one in the Omarchy clock panel.
 
 ### Fixed
 

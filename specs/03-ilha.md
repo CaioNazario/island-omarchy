@@ -14,7 +14,7 @@ A máquina de estados vive em `src/core/island.ts` (pura, testada). A UI só ren
 | `music` | 500 × 58 | 29 | transitório 2500ms; fixo quando aberto pelo widget Música | 05, 16 |
 | `volume` | 320 × 36 | 18 | transitório 1500ms | 08 |
 | `brightness` | 320 × 36 | 18 | transitório 1500ms | 08 |
-| `calendar` | 480 × 150 (semana) / 214 (mês) | 24 | fixo | 06 |
+| `calendar` | 480 × 150 (semana) / 224 (mês) | 24 | fixo | 06 |
 | `editor` | 660 × altura da aba (`editorPanelHeight`) | 24 | fixo | 17 |
 | `quick` | 660 × 46, com linha de energia 94 | 23 | fixo | 08, 09 |
 | `wifi` | 660 × `wifiPanelHeight` (vista, DNS, redes conhecidas e outras; +48 energia, +58/+76 senha, +38 DNS personalizado) | 24 | fixo | 08 |

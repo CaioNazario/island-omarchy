@@ -8,6 +8,7 @@ import {
   weekdayHeaders,
   type CalendarDay,
   type CalendarEvent,
+  yearProgress,
 } from './calendar.js';
 
 // 2026-09-25 é uma sexta-feira.
@@ -288,5 +289,26 @@ describe('nextEvent', () => {
   it('escolhe o que começa primeiro', () => {
     const events = [event('Tarde', at(15)), event('Manhã', at(11)), event('Meio-dia', at(12))];
     expect(nextEvent(events, now, 'pt-BR').label).toBe('Manhã');
+  });
+});
+
+describe('yearProgress', () => {
+  it('conta os dias completos sobre os dias do ano, como o painel do Omarchy', () => {
+    expect(yearProgress(new Date(2026, 0, 1, 23, 59))).toEqual({
+      year: 2026,
+      fraction: 0,
+      percent: 0,
+    });
+    expect(yearProgress(new Date(2026, 11, 26))).toEqual({
+      year: 2026,
+      fraction: 359 / 365,
+      percent: 98,
+    });
+    expect(yearProgress(new Date(2026, 11, 31)).percent).toBe(100);
+  });
+
+  it('conta 366 dias no ano bissexto', () => {
+    expect(yearProgress(new Date(2028, 11, 31)).fraction).toBe(365 / 366);
+    expect(yearProgress(new Date(2028, 2, 1)).fraction).toBe(60 / 366);
   });
 });

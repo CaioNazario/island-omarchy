@@ -145,6 +145,13 @@ Item {
       }
     }
 
+    YearProgress {
+      Layout.fillWidth: true
+      Layout.topMargin: 8
+      bar: card.bar
+      textPx: 11
+    }
+
     RowLayout {
       Layout.fillWidth: true
       Layout.topMargin: 8

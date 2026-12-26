@@ -662,7 +662,7 @@ describe('getSize', () => {
     });
     expect(getSize('calendar', { calendarView: 'month' })).toEqual({
       width: 480,
-      height: 214,
+      height: 224,
       radius: 24,
     });
   });

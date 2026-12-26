@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../core/calendar.mjs" as CalendarCore
 
-// Modo `calendar` (specs/06-calendario.md, 480 × 150/214): padding 14px 16px,
+// Modo `calendar` (specs/06-calendario.md, 480 × 150/224): padding 14px 16px,
 // gap 16px, duas colunas separadas por divisor vertical em degradê.
 Item {
   id: view
@@ -38,6 +38,11 @@ Item {
         CalendarControls {
           bar: view.bar
         }
+      }
+
+      YearProgress {
+        Layout.fillWidth: true
+        bar: view.bar
       }
 
       CalendarDays {
