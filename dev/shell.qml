@@ -335,6 +335,14 @@ ShellRoot {
       return wifi.scanning + " " + (wifi.device ? wifi.device.scannerEnabled : wifi.scanning) + " " + wifi.radioOn;
     }
 
+    // Clique no modo `music` fora dos controles (spec 05).
+    function openPlayer(): string {
+      const bar = barLoader.item; // qmllint disable missing-property
+      if (!bar) return "no bar";
+      bar.system.music.openPlayer(); // qmllint disable missing-property
+      return bar.system.music.title; // qmllint disable missing-property
+    }
+
     // Widget de plugin de mentira no monitor capturado: `toggle` clica nele;
     // devolve se o painel está aberto e onde ele abre (spec 16).
     function pluginWidget(action: string): string {

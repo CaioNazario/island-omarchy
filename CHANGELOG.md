@@ -4,6 +4,10 @@ Island releases, the Omarchy bar plugin. Format from [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+
+- Click the music island, outside its controls, to jump to the window that is playing.
+
 ### Fixed
 
 - The Wi-Fi panel lists the networks around you again, not just the connected one: it never started the scan.

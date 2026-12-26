@@ -32,6 +32,7 @@ Música tocando em aba de navegador mostra título/artista/capa que o MPRIS entr
 - Padding 0 14px 0 9px, gap 12px: capa 40×40 raio 20 (círculo) · bloco de texto · ondas (5 barras 3×20) · controles · ícone da fonte 19px `accent-400`.
 - Texto: artista 13px/500, título 12px `neutral-400`. Progresso (margin-top 3px, 10px `neutral-500`): posição · barra 3px (`accent` sobre `neutral-800`) · duração. Tempo em `m:ss`.
 - Controles: anterior 30×30 (`ph-fill ph-skip-back` 17px), tocar/pausar 34×34 (`ph-fill ph-play`/`ph-pause` 22px), próxima 30×30 (`ph-fill ph-skip-forward` 17px); hover de vidro (spec 19 "Seletor"). Qualquer controle rearma o timer. Botão desabilitado quando `CanGo*` é falso.
+- **Clique fora dos controles** (capa, textos, ondas ou ícone da fonte): foca a janela do player, no workspace dela, e fecha a ilha. Vale para o `music` transitório e o fixado. A janela sai de `hyprctl clients -j` (`findPlayerWindow`): pelo pid no nome do barramento (Chromium e derivados) ou pela classe; com mais de uma, a que tem a faixa no título e depois a focada por último. Sem janela, usa o `Raise` do MPRIS se o player aceitar. A Island foca a janela, não a aba: o MPRIS não diz qual é.
 
 ### Ondas
 
@@ -67,3 +68,4 @@ Barras `accent` com raio igual à largura e brilho `0 0 8px accent 45%` (`MusicW
 - [ ] Dois players: o último a tocar é o exibido.
 - [x] O cartão central abre com 440px de largura e raio 26 (captura no `make dev`).
 - [ ] Clicar no widget Música abre `music` sem timer; trocar de faixa atualiza sem fechar; clicar de novo fecha.
+- [ ] Com o Brave tocando em outro workspace, clicar na capa do `music` leva à janela dele e fecha a ilha; os controles continuam só controlando.

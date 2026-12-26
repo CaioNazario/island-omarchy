@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   artistLine,
+  findPlayerWindow,
   formatTrackTime,
   MUSIC_NOTE_GLYPH,
   PlayerTracker,
@@ -243,5 +244,62 @@ describe('sourceGlyph', () => {
     ['VLC media player', MUSIC_NOTE_GLYPH],
   ])('%s usa %s', (identity, glyph) => {
     expect(sourceGlyph(identity)).toBe(glyph);
+  });
+});
+
+describe('findPlayerWindow', () => {
+  const brave = {
+    dbusName: 'org.mpris.MediaPlayer2.brave.instance2155',
+    identity: 'Brave',
+    desktopEntry: 'chromium-browser',
+    title: 'What I Need',
+  };
+  const client = (address: string, cls: string, pid: number, title = '', focusHistoryID = 0) => ({
+    address,
+    class: cls,
+    pid,
+    title,
+    focusHistoryID,
+  });
+
+  it('acha o navegador pelo pid do nome no barramento', () => {
+    const clients = [client('0xa', 'orca-ide', 4490), client('0xb', 'brave-browser', 2155)];
+    expect(findPlayerWindow(brave, JSON.stringify(clients))).toBe('0xb');
+  });
+
+  it('entre janelas do mesmo player, prefere a que tem a faixa no título', () => {
+    const clients = [
+      client('0xa', 'brave-browser', 2155, 'LinkedIn - Brave', 0),
+      client('0xb', 'brave-browser', 2155, 'What I Need - YouTube - Brave', 3),
+    ];
+    expect(findPlayerWindow(brave, JSON.stringify(clients))).toBe('0xb');
+  });
+
+  it('sem a faixa em nenhum título, fica com a focada por último', () => {
+    const clients = [
+      client('0xa', 'brave-browser', 2155, 'Mail', 4),
+      client('0xb', 'brave-browser', 2155, 'LinkedIn', 1),
+    ];
+    expect(findPlayerWindow({ ...brave, title: '' }, JSON.stringify(clients))).toBe('0xb');
+  });
+
+  it.each([
+    ['Mozilla firefox', 'firefox', 'firefox.instance_1_23', 'firefox'],
+    ['Spotify', '', 'spotify', 'Spotify'],
+    ['Brave', '', 'brave', 'brave-browser'],
+    ['VLC media player', 'org.videolan.vlc', 'vlc', 'vlc'],
+  ])('sem pid, acha %s pela classe', (identity, desktopEntry, bus, cls) => {
+    const player = { dbusName: `org.mpris.MediaPlayer2.${bus}`, identity, desktopEntry, title: '' };
+    const clients = [client('0xa', 'com.mitchellh.ghostty', 1), client('0xb', cls, 2)];
+    expect(findPlayerWindow(player, JSON.stringify(clients))).toBe('0xb');
+  });
+
+  it('sem janela do player ou com resposta inválida, devolve null', () => {
+    expect(findPlayerWindow(brave, JSON.stringify([client('0xa', 'foot', 1)]))).toBeNull();
+    expect(findPlayerWindow(brave, 'erro')).toBeNull();
+    expect(findPlayerWindow(brave, '{}')).toBeNull();
+    expect(
+      findPlayerWindow(brave, JSON.stringify([null, client('x")', 'brave', 2155)])),
+    ).toBeNull();
   });
 });

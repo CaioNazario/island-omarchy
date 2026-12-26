@@ -134,3 +134,69 @@ export const MUSIC_NOTE_GLYPH = 'music-note-fill';
 export function sourceGlyph(identity: string): string {
   return SOURCE_GLYPHS[identity.trim().toLowerCase()] ?? MUSIC_NOTE_GLYPH;
 }
+
+/** O que identifica a janela de um player MPRIS. */
+export interface PlayerIdentity {
+  dbusName: string;
+  identity: string;
+  desktopEntry: string;
+  title: string;
+}
+
+interface HyprClient {
+  address: string;
+  class: string;
+  pid: number;
+  title: string;
+  focusHistoryID: number;
+}
+
+function isHyprClient(value: unknown): value is HyprClient {
+  if (typeof value !== 'object' || value === null) return false;
+  const client = value as Partial<HyprClient>;
+  // O endereço entra num dispatch em Lua: só passa o formato do Hyprland.
+  return /^0x[0-9a-f]+$/.test(String(client.address)) && typeof client.class === 'string';
+}
+
+function parseClients(json: string): HyprClient[] {
+  try {
+    const parsed: unknown = JSON.parse(json);
+    return Array.isArray(parsed) ? parsed.filter(isHyprClient) : [];
+  } catch (_error) {
+    return [];
+  }
+}
+
+const MPRIS_PREFIX = 'org.mpris.MediaPlayer2.';
+
+/**
+ * Endereço da janela do player na saída de `hyprctl clients -j`, ou `null`.
+ * O Chromium e derivados põem o pid no nome do barramento
+ * (`brave.instance2155`); o `DesktopEntry` do Brave é `chromium-browser`, que
+ * não é a classe da janela. Os outros players são achados pela classe.
+ */
+export function findPlayerWindow(player: PlayerIdentity, clientsJson: string): string | null {
+  const clients = parseClients(clientsJson);
+  const bus = player.dbusName.replace(MPRIS_PREFIX, '').toLowerCase();
+  const pid = Number(/\.instance(\d+)$/.exec(bus)?.[1] ?? 0);
+  const app = bus.split('.')[0] ?? '';
+  const names = [player.identity, player.desktopEntry].map((name) => name.toLowerCase());
+
+  const byPid = clients.filter((client) => pid > 0 && client.pid === pid);
+  const own =
+    byPid.length > 0
+      ? byPid
+      : clients.filter((client) => {
+          const cls = client.class.toLowerCase();
+          return cls !== '' && (names.includes(cls) || cls.split(/[^a-z0-9]+/).includes(app));
+        });
+
+  // A janela com a faixa no título é a da aba que toca; senão, a mais recente.
+  const playing = own.filter(
+    (client) => player.title !== '' && String(client.title).includes(player.title),
+  );
+  const [best] = (playing.length > 0 ? playing : own).sort(
+    (a, b) => a.focusHistoryID - b.focusHistoryID,
+  );
+  return best?.address ?? null;
+}

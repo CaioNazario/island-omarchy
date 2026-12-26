@@ -12,7 +12,18 @@ Item {
   required property var bar
   readonly property var music: bar.system.music
 
+  // Clicar fora dos controles leva à janela do player.
+  component OpenArea: MouseArea {
+    cursorShape: Qt.PointingHandCursor
+    onClicked: {
+      row.music.openPlayer();
+      row.bar.closeAll();
+    }
+  }
+
   RowLayout {
+    id: layout
+
     anchors.fill: parent
     anchors.leftMargin: 9
     anchors.rightMargin: 14
@@ -59,6 +70,8 @@ Item {
     }
 
     MusicControls {
+      id: controls
+
       music: row.music
       small: 30
       big: 34
@@ -70,6 +83,16 @@ Item {
       glyph: row.music.sourceGlyph
       size: 19
       color: Tokens.accent400
+
+      OpenArea {
+        anchors.fill: parent
+      }
     }
+  }
+
+  // Para antes dos controles: um botão desabilitado deixa o clique passar.
+  OpenArea {
+    width: layout.x + controls.x
+    height: parent.height
   }
 }

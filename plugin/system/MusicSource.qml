@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Io
 import Quickshell.Services.Mpris
 import "../core/music.mjs" as MusicCore
 
@@ -54,6 +56,35 @@ Scope {
 
   function togglePlaying() {
     if (player && player.canTogglePlaying) player.togglePlaying();
+  }
+
+  /**
+   * Leva à janela do player. O `Raise` do MPRIS não basta: o Brave responde
+   * `CanRaise` falso. Ele fica para o player sem janela (Spotify na bandeja).
+   */
+  function openPlayer() {
+    if (player && !clientsProc.running) clientsProc.running = true;
+  }
+
+  function focusWindow(clientsJson) {
+    if (!player) return;
+    const address = MusicCore.findPlayerWindow({
+      dbusName: player.dbusName,
+      identity: player.identity || "",
+      desktopEntry: player.desktopEntry || "",
+      title: title
+    }, clientsJson);
+    if (address !== null) Hyprland.dispatch(`hl.dsp.focus({ window = "address:${address}" })`);
+    else if (player.canRaise) player.raise();
+  }
+
+  Process {
+    id: clientsProc
+
+    command: ["hyprctl", "clients", "-j"]
+    stdout: StdioCollector {
+      onStreamFinished: music.focusWindow(text)
+    }
   }
 
   onPlayersChanged: update()
